@@ -1,0 +1,38 @@
+{% from 'icons.html' import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10253a">
+  <title>{% block title %}Ledger · Account workspace{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+{% if signed_in %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="{{ url_for('overview') }}" class="brand"><span class="brand-mark">{{ icon('wallet') }}</span><span>ledger<span class="brand-period">.</span></span></a>
+    <span class="workspace-label">ACCOUNT WORKSPACE</span>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="{{ url_for('overview') }}" class="nav-link {% if request.endpoint == 'overview' %}active{% endif %}">{{ icon('grid') }} Overview</a>
+      <a href="{{ url_for('overview') }}#accounts" class="nav-link {% if request.endpoint in ['account','posting'] %}active{% endif %}">{{ icon('wallet') }} Accounts</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="demo-card">{{ icon('shield') }}<strong>Your demo workspace</strong><p>Explore accounts and keep track of every transaction.</p></div><div class="sidebar-foot">Simple accounts. Clear records.</div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> <strong>{% block breadcrumb %}Overview{% endblock %}</strong></span><div class="topbar-right"><span class="demo-badge">Demo</span><div class="user-chip"><span class="avatar">D</span><span>{{ username }}</span></div><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button" aria-label="Sign out" title="Sign out">{{ icon('logout') }}</button></form></div></header>
+    <main id="main" class="main-content">
+      {% for category, message in get_flashed_messages(with_categories=true) %}<div class="notice success" role="status">{{ icon('check') }}<span>{{ message }}</span></div>{% endfor %}
+      {% block content %}{% endblock %}
+      <footer class="page-footer"><span>Ledger · Demo account workspace</span><span>All amounts shown in demo currency</span></footer>
+    </main>
+  </div>
+</div>
+{% else %}
+<main id="main">{% block public_content %}{% endblock %}</main>
+{% endif %}
+</body>
+</html>

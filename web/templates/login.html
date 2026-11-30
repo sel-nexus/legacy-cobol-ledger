@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · Ledger{% endblock %}
+{% block public_content %}
+<div class="login-shell">
+  <section class="login-story"><a class="brand" href="{{ url_for('login') }}"><span class="brand-mark">{{ icon('wallet') }}</span><span>ledger<span class="brand-period">.</span></span></a><div class="login-story-copy"><span class="eyebrow light">A LITTLE CLARITY GOES A LONG WAY</span><h1>Your accounts.<br>Your everyday<br><em>in balance.</em></h1><p>A simple place to view balances, make transactions, and see the whole story.</p><div class="story-detail"><span class="story-line"></span> Clear balances. Complete records.</div></div><span class="login-story-footer">THE ACCOUNT WORKSPACE</span></section>
+  <section class="login-panel"><div class="login-form-wrap"><div class="small-icon">{{ icon('lock') }}</div><span class="eyebrow">WELCOME TO LEDGER</span><h2>Good to see you.</h2><p class="muted">Sign in to your shared demo workspace.</p>
+    {% if error %}<div class="notice error" role="alert">{{ icon('info') }}<span>{{ error }}</span></div>{% endif %}
+    <form method="post" action="{{ url_for('login') }}" class="stacked-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="username">Username</label><input id="username" name="username" autocomplete="username" required maxlength="128" placeholder="Enter your username" autofocus>
+      <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Enter your password">
+      <button class="button primary wide" type="submit">Sign in to workspace</button>
+    </form><p class="login-help">Use the demo credentials provided by your workspace owner.</p><div class="login-note">{{ icon('shield') }}<span>A shared workspace with fictional accounts and demonstration data.</span></div>
+  </div><div class="login-panel-footer">Ledger account workspace</div></section>
+</div>
+{% endblock %}

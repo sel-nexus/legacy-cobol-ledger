@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% macro error_body() %}<section class="error-page"><div class="empty-icon">{{ icon('info') }}</div><span class="eyebrow">{{ code }}</span><h1>{{ title }}</h1><p class="muted">{{ detail }}</p><a class="button primary" href="{{ url_for('overview') if signed_in else url_for('login') }}">{{ 'Return to overview' if signed_in else 'Return to sign in' }}</a></section>{% endmacro %}
+{% block content %}{{ error_body() }}{% endblock %}
+{% block public_content %}<div class="public-error">{{ error_body() }}</div>{% endblock %}
