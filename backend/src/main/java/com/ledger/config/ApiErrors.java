@@ -41,6 +41,6 @@ public class ApiErrors {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> status(ResponseStatusException exception) {
         return ResponseEntity.status(exception.getStatusCode())
-            .body(new ErrorResponse(exception.getReason(), (exception.getStatusCode().value() == 409 ? Map.of("email", "This email is already registered") : Map.of())));
+            .body(new ErrorResponse(exception.getReason(), (exception.getStatusCode().value() == 409 && "This email is already registered".equals(exception.getReason()) ? Map.of("email", "This email is already registered") : Map.of())));
     }
 }

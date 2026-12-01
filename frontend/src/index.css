@@ -55,6 +55,15 @@ input[aria-invalid='true'] { border-color: var(--error); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; } }
 
+/* Keep posting controls on the same ledger rhythm, without native fieldset chrome. */
+.movement { margin-top: 32px; }
+.movement fieldset { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.movement fieldset label:not(:first-child) { margin-top: 16px; }
+.movement select { width: 100%; min-width: 0; }
+.movement [role='status'] { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.movement [role='status'] .button { margin-top: 16px; }
+.account-card > a { display: inline-block; margin-top: 16px; }
+
 /* Extend the inherited ledger grammar with precise overview hierarchy, not decorative charts. */
 select { font: inherit; min-height: 48px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); color: var(--foreground); }
 .site-header nav { flex-wrap: wrap; gap: 12px 20px; }

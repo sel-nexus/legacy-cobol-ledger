@@ -1,5 +1,6 @@
 /** Render owned balances and provenance in quiet, noninteractive account cards. */
 import type { Account } from '../types';
+import { Link } from 'react-router-dom';
 const statuses = { ACTIVE: 'account-active', FROZEN: 'account-frozen' };
 
 /** Differentiate frozen and zero-balance accounts without implying unavailable actions. */
@@ -16,6 +17,7 @@ export function AccountCard({ account }: { account: Account }) {
       <p className="help">Legacy customer {account.customerId} · {account.customerName}</p>
       {account.status === 'FROZEN' && <p className="help">Frozen account · balance retained</p>}
       {account.balance === '0.00' && <p className="help">No funds held</p>}
+      <Link to={`/transactions/new?accountId=${encodeURIComponent(account.id)}`}>Move money · {account.name}</Link>
     </article>
   );
 }

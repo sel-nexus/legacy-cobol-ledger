@@ -17,3 +17,24 @@ export interface Account {
   status: 'ACTIVE' | 'FROZEN';
   balance: string;
 }
+
+/** Submit exact posting intent; retain the key for uncertain unchanged retries. */
+export interface MovementRequest {
+  accountId: string;
+  type: 'DEPOSIT' | 'WITHDRAW';
+  amount: string;
+  reference: string;
+  requestKey: string;
+}
+/** Receive an immutable successful journal result and snapshot balance. */
+export interface Movement {
+  id: string;
+  accountId: string;
+  type: 'DEPOSIT' | 'WITHDRAW';
+  amount: string;
+  reference: string;
+  status: 'SUCCESS';
+  date: string;
+  createdAt: string;
+  balances: Record<string, string>;
+}

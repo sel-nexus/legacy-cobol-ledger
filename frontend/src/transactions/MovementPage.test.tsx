@@ -1,0 +1,161 @@
+/** Exercise posting UI through actual transport validation and visible user interactions. */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import MovementPage from './MovementPage';
+import type { MovementRequest } from '../types';
+
+const accounts = [
+  { id: 'A1001', name: 'Everyday', customerId: 'C1', customerName: 'Ada', status: 'ACTIVE', balance: '100.00' },
+  { id: 'A1002', name: 'Reserve', customerId: 'C1', customerName: 'Ada', status: 'FROZEN', balance: '50.00' },
+];
+let postings: MovementRequest[];
+let send: (request: MovementRequest) => Promise<Response>;
+/** Return an exact successful snapshot matching the submitted intent. */
+function success(request: MovementRequest) {
+  return new Response(JSON.stringify({ id: 'journal', accountId: request.accountId, type: request.type,
+    amount: '1.00', reference: request.reference, status: 'SUCCESS', date: '2026-01-01',
+    createdAt: '2026-01-01T00:00:00Z', balances: { [request.accountId]: '101.00' } }), { status: 201 });
+}
+/** Mount with real router semantics and editable labeled controls. */
+function setup(path = '/transactions/new') {
+  render(<MemoryRouter initialEntries={[path]}><MovementPage /></MemoryRouter>);
+  return userEvent.setup();
+}
+/** Populate a valid posting after its owned accounts load. */
+async function fill(user: ReturnType<typeof userEvent.setup>) {
+  await screen.findByLabelText('Account');
+  await user.type(screen.getByLabelText('Amount'), '1');
+  await user.type(screen.getByLabelText('Reference'), 'unique-ref');
+}
+
+beforeEach(() => {
+  postings = [];
+  send = async request => success(request);
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, options) => {
+    if (String(input).includes('/accounts')) return new Response(JSON.stringify({ items: accounts }));
+    const request = JSON.parse(options!.body as string) as MovementRequest;
+    postings.push(request);
+    return send(request);
+  });
+});
+
+describe('MovementPage', () => {
+  it('loads owned accounts, submits deposit and renders reference/balance confirmation', async () => {
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByText('Posting confirmed')).toBeVisible();
+    expect(screen.getByText('unique-ref')).toBeVisible();
+    expect(screen.getByText('101.00')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Return to dashboard' })).toHaveAttribute('href', '/dashboard');
+    expect(postings[0]).toMatchObject({ accountId: 'A1001', type: 'DEPOSIT', amount: '1', reference: 'unique-ref' });
+    expect(postings[0].requestKey).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Confirm posting' })).not.toBeInTheDocument();
+  });
+  it('selects an owned account from the URL and submits a withdrawal', async () => {
+    const user = setup('/transactions/new?accountId=A1002'); await fill(user);
+    expect(screen.getByLabelText('Account')).toHaveValue('A1002');
+    await user.selectOptions(screen.getByLabelText('Posting type'), 'WITHDRAW');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await screen.findByText('Posting confirmed');
+    expect(postings[0]).toMatchObject({ accountId: 'A1002', type: 'WITHDRAW' });
+    expect(screen.queryByRole('option', { name: 'Transfer' })).not.toBeInTheDocument();
+  });
+  it('ignores foreign URL selection and validates missing fields', async () => {
+    const user = setup('/transactions/new?accountId=foreign'); await screen.findByLabelText('Account');
+    expect(screen.getByLabelText('Account')).toHaveValue('A1001');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(screen.getByLabelText('Amount')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Reference')).toHaveAttribute('aria-invalid', 'true');
+    expect(postings).toHaveLength(0);
+  });
+  it.each(['0', '-1', '1e2', '1.001', '10000000000'])('blocks invalid amount %s before transport', async amount => {
+    const user = setup(); await screen.findByLabelText('Amount');
+    await user.type(screen.getByLabelText('Amount'), amount);
+    await user.type(screen.getByLabelText('Reference'), 'valid');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('positive amount');
+    expect(postings).toHaveLength(0);
+  });
+  it('blocks non-ASCII reference with a labeled field error', async () => {
+    const user = setup(); await fill(user);
+    await user.clear(screen.getByLabelText('Reference')); await user.type(screen.getByLabelText('Reference'), 'café');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('ASCII'); expect(postings).toHaveLength(0);
+  });
+  it('disables duplicate submission and all payload edits while pending', async () => {
+    let finish!: (response: Response) => void;
+    send = () => new Promise(resolve => { finish = resolve; });
+    const user = setup(); await fill(user);
+    await user.dblClick(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(screen.getByRole('button', { name: 'Posting…' })).toBeDisabled();
+    expect(screen.getByLabelText('Amount')).toBeDisabled(); expect(postings).toHaveLength(1);
+    finish(success(postings[0])); await screen.findByText('Posting confirmed');
+  });
+  it('retains one key for an explicit unchanged uncertain retry, without silent retry', async () => {
+    send = async () => { throw new TypeError('offline'); };
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Outcome uncertain');
+    expect(postings).toHaveLength(1);
+    send = async request => success(request);
+    await user.click(screen.getByRole('button', { name: 'Retry unchanged posting' }));
+    await screen.findByText('Posting confirmed'); expect(postings[1]).toEqual(postings[0]);
+  });
+  it.each(['Amount', 'Reference', 'Account', 'Posting type'])('generates a new key after editing %s following uncertainty', async label => {
+    send = async () => { throw new TypeError('offline'); };
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    if (label === 'Account') await user.selectOptions(screen.getByLabelText(label), 'A1002');
+    else if (label === 'Posting type') await user.selectOptions(screen.getByLabelText(label), 'WITHDRAW');
+    else { await user.clear(screen.getByLabelText(label)); await user.type(screen.getByLabelText(label), label === 'Amount' ? '1.00' : 'new-ref'); }
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    expect(postings).toHaveLength(2); expect(postings[1].requestKey).not.toEqual(postings[0].requestKey);
+  });
+  it('invalidates a saved key even after edits return to the original payload', async () => {
+    send = async () => { throw new TypeError('offline'); };
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    await user.clear(screen.getByLabelText('Amount')); await user.type(screen.getByLabelText('Amount'), '2');
+    await user.clear(screen.getByLabelText('Amount')); await user.type(screen.getByLabelText('Amount'), '1');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    expect(postings[1].amount).toBe(postings[0].amount);
+    expect(postings[1].requestKey).not.toEqual(postings[0].requestKey);
+  });
+  it('treats malformed success as uncertain and retries with the original key', async () => {
+    send = async () => new Response('{}', { status: 201 });
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Outcome uncertain');
+    send = async request => success(request);
+    await user.click(screen.getByRole('button', { name: 'Retry unchanged posting' }));
+    await screen.findByText('Posting confirmed'); expect(postings[1]).toEqual(postings[0]);
+  });
+  it.each([409, 422])('shows explicit rejection %s without a confirmation or false balance update', async status => {
+    send = async () => new Response(JSON.stringify({ message: status === 422 ? 'Account frozen' : 'Reference reused', errors: {} }), { status });
+    const user = setup(); await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Posting rejected');
+    expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
+    expect(screen.getByText(/Current balance: 100.00/)).toBeVisible();
+  });
+  it('starts a separate intent after a confirmed posting', async () => {
+    const user = setup(); await fill(user); await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await screen.findByText('Posting confirmed'); await user.click(screen.getByRole('button', { name: 'New posting' }));
+    await user.type(screen.getByLabelText('Amount'), '1'); await user.type(screen.getByLabelText('Reference'), 'next-ref');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByText('Posting confirmed');
+    expect(postings[1].requestKey).not.toEqual(postings[0].requestKey);
+  });
+  it('shows empty accounts with creation navigation', async () => {
+    vi.mocked(globalThis.fetch).mockResolvedValue(new Response(JSON.stringify({ items: [] })));
+    setup(); expect(await screen.findByText(/No accounts yet/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/accounts/new');
+  });
+  it('shows loading and recovers a failed owned-account query on explicit reload', async () => {
+    vi.mocked(globalThis.fetch).mockRejectedValueOnce(new TypeError('offline'));
+    const user = setup(); expect(screen.getByRole('status')).toHaveTextContent('Loading your accounts');
+    await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Reload accounts' }));
+    await waitFor(() => expect(screen.getByLabelText('Account')).toBeEnabled());
+  });
+});

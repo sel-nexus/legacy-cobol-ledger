@@ -33,6 +33,18 @@ public class AccountRepository {
             ROW, owner, status, status, query, query);
     }
 
+    /** Lock an owned account for serialized financial decisions inside a service transaction. */
+    public Optional<Account> lock(UUID owner, String id) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM accounts WHERE owner_id = ? AND id = ? ORDER BY id FOR UPDATE",
+            ROW, owner, id).stream().findFirst();
+    }
+
+    /** Replace the balance of an already locked owned account without changing opening provenance. */
+    public void updateBalance(UUID owner, String id, java.math.BigDecimal balance) {
+        if (jdbc.update("UPDATE accounts SET balance = ?, updated_at = now() WHERE owner_id = ? AND id = ?",
+            balance, owner, id) != 1) throw new IllegalStateException("Locked account disappeared");
+    }
+
     /** Return no record for either a foreign ID or a nonexistent ID. */
     public Optional<Account> find(UUID owner, String id) {
         return jdbc.query("SELECT " + COLUMNS + " FROM accounts WHERE owner_id = ? AND id = ?", ROW, owner, id)
