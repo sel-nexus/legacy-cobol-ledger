@@ -3,6 +3,7 @@ import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useNavigate } fr
 import HomePage from './HomePage';
 import SignupPage from './identity/SignupPage';
 import LoginPage from './identity/LoginPage';
+import DashboardPage from './accounts/DashboardPage';
 import { useEffect, useState } from 'react';
 import { ApiError, me, logout } from './api';
 import { getToken, subscribeSession } from './identity/session';
@@ -20,7 +21,8 @@ export default function App() {
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/signup">Sign up</NavLink>
             <NavLink to="/login">Sign in</NavLink>
-            <NavLink to="/dashboard">Your profile</NavLink>
+            <NavLink to="/dashboard">Accounts</NavLink>
+            <NavLink to="/me">Your profile</NavLink>
           </nav>
         </header>
         <main id="main" tabIndex={-1}>
@@ -28,7 +30,8 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/dashboard" element={<SessionHome />} />
+            <Route path="/dashboard" element={<SessionHome overview />} />
+            <Route path="/me" element={<SessionHome />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
@@ -39,7 +42,7 @@ export default function App() {
 }
 
 /** Verify browser access before showing the owner's identity, never fabricated financial data. */
-function SessionHome() {
+function SessionHome({ overview = false }: { overview?: boolean }) {
   const navigate = useNavigate();
   const [token, setToken] = useState(getToken);
   const [user, setUser] = useState<User | null>(null);
@@ -79,9 +82,9 @@ function SessionHome() {
   }
   if (!token) return <Navigate to="/login" replace />;
   return (
-    <section className="home" aria-labelledby="session-title">
-      <p className="eyebrow">Private profile</p>
-      <h1 id="session-title">Your session</h1>
+    <section className={overview ? 'private-workspace' : 'home'} aria-labelledby="session-title">
+      {!overview && <p className="eyebrow">Private profile</p>}
+      {!overview && <h1 id="session-title">Your session</h1>}
       {loading && <p role="status">Verifying your session…</p>}
       {error && (
         <div>
@@ -91,12 +94,13 @@ function SessionHome() {
       )}
       {user && (
         <div>
-          <h2>Welcome, {user.name}.</h2>
+          <h2 id={overview ? 'session-title' : undefined}>Welcome, {user.name}.</h2>
           <p>Signed in as <strong>{user.email}</strong>.</p>
           <p className="help">Your registered identity is verified. Sign out to revoke this tab’s access.</p>
         </div>
       )}
-      <button className="button" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>
+      {overview && user && <DashboardPage />}
+      <button className="button button-quiet" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>
     </section>
   );
 }

@@ -54,3 +54,33 @@ input[aria-invalid='true'] { border-color: var(--error); }
   .card { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; } }
+
+/* Extend the inherited ledger grammar with precise overview hierarchy, not decorative charts. */
+select { font: inherit; min-height: 48px; border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); color: var(--foreground); }
+.site-header nav { flex-wrap: wrap; gap: 12px 20px; }
+.private-workspace > button { margin-top: 32px; }
+.dashboard { margin-top: 40px; }
+.dashboard-heading { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; margin-bottom: 40px; }
+.dashboard-heading h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.dashboard-heading .eyebrow { margin-bottom: 16px; }
+.balance-summary { border-left: 1px solid var(--border); padding-left: 32px; }
+.summary-number { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 8px 0; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.account-filters { display: grid; grid-template-columns: 1fr 200px auto; align-items: end; gap: 16px; margin-bottom: 32px; }
+.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.account-card { padding: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow-wrap: anywhere; }
+.account-frozen { background: var(--surface-raised); border-style: dashed; }
+.account-empty { border-top: 3px solid var(--border); }
+.account-topline { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.account-card h3 { font-size: 1.125rem; font-weight: 500; margin: 0 0 16px; }
+.account-balance { font-size: 2rem; line-height: 1.2; font-variant-numeric: tabular-nums; margin-bottom: 24px; }
+.account-status { font-size: .75rem; color: var(--foreground-muted); border: 1px solid var(--border); padding: 2px 8px; border-radius: var(--radius); }
+.account-feedback { padding: 32px 0; }
+.account-feedback button { margin-top: 16px; }
+.button-quiet { background: transparent; color: var(--primary); border-color: var(--border); }
+.button-quiet:hover { background: var(--surface-raised); }
+@media (max-width: 700px) {
+  .site-header { align-items: flex-start; padding: 20px 0; }
+  .site-header nav { justify-content: flex-end; }
+  .dashboard-heading, .account-grid, .account-filters { grid-template-columns: 1fr; }
+  .balance-summary { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; }
+}

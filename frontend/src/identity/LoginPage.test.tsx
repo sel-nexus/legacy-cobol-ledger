@@ -51,7 +51,8 @@ describe('LoginPage', () => {
   it('stores issued access, preserves password whitespace and displays only the verified backend owner', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ token, user: { ...owner, name: 'Unverified login name' } }))
-      .mockResolvedValueOnce(json(owner));
+      .mockResolvedValueOnce(json(owner))
+      .mockResolvedValueOnce(json({ items: [] }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
@@ -67,7 +68,8 @@ describe('LoginPage', () => {
     vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ message: 'Email or password is incorrect', errors: { email: 'Check your credentials' } }, 401))
       .mockResolvedValueOnce(json({ token, user: owner }))
-      .mockResolvedValueOnce(json(owner));
+      .mockResolvedValueOnce(json(owner))
+      .mockResolvedValueOnce(json({ items: [] }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
@@ -95,7 +97,8 @@ describe('LoginPage', () => {
     let resolve!: (response: Response) => void;
     const fetch = vi.spyOn(globalThis, 'fetch')
       .mockReturnValueOnce(new Promise<Response>(done => { resolve = done; }))
-      .mockResolvedValueOnce(json(owner));
+      .mockResolvedValueOnce(json(owner))
+      .mockResolvedValueOnce(json({ items: [] }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
@@ -125,7 +128,7 @@ describe('LoginPage', () => {
 describe('private profile routing and logout', () => {
   it('redirects unauthenticated direct access to login without requesting private identity', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch');
-    setup('/dashboard');
+    setup('/me');
     expect(await screen.findByRole('heading', { name: 'Your Ledger, privately.' })).toBeVisible();
     expect(window.location.pathname).toBe('/login');
     expect(screen.queryByRole('heading', { name: 'Your session' })).not.toBeInTheDocument();
@@ -136,7 +139,7 @@ describe('private profile routing and logout', () => {
     setToken(token);
     let resolve!: (response: Response) => void;
     vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise<Response>(done => { resolve = done; }));
-    setup('/dashboard');
+    setup('/me');
     expect(screen.getByRole('status')).toHaveTextContent('Verifying your session…');
     expect(screen.queryByText(owner.email)).not.toBeInTheDocument();
     resolve(json(owner));
@@ -147,7 +150,7 @@ describe('private profile routing and logout', () => {
   it('clears expired access and redirects even when the protected 401 body is unreadable', async () => {
     setToken(token);
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('unauthorized', { status: 401 }));
-    setup('/dashboard');
+    setup('/me');
     expect(await screen.findByRole('heading', { name: 'Your Ledger, privately.' })).toBeVisible();
     expect(getToken()).toBeNull();
     expect(window.location.pathname).toBe('/login');
@@ -157,7 +160,7 @@ describe('private profile routing and logout', () => {
   it('offers a private verification retry without discarding access on a network outage', async () => {
     setToken(token);
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('offline')).mockResolvedValueOnce(json(owner));
-    const user = setup('/dashboard');
+    const user = setup('/me');
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to connect. Please try again.');
     expect(screen.queryByText(owner.email)).not.toBeInTheDocument();
     expect(getToken()).toBe(token);
@@ -170,7 +173,7 @@ describe('private profile routing and logout', () => {
     setToken(token);
     let resolve!: (response: Response) => void;
     vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise<Response>(done => { resolve = done; }));
-    setup('/dashboard');
+    setup('/me');
     act(() => clearSession());
     expect(await screen.findByRole('heading', { name: 'Your Ledger, privately.' })).toBeVisible();
     await act(async () => { resolve(json(owner)); });
@@ -183,7 +186,7 @@ describe('private profile routing and logout', () => {
     let resolve!: (response: Response) => void;
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(json(owner))
       .mockReturnValueOnce(new Promise<Response>(done => { resolve = done; }));
-    const user = setup('/dashboard');
+    const user = setup('/me');
     await screen.findByRole('heading', { name: 'Welcome, Ada Customer.' });
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(screen.getByRole('button', { name: 'Signing out…' })).toBeDisabled();
@@ -201,7 +204,7 @@ describe('private profile routing and logout', () => {
   it('clears browser access and honestly reports unconfirmed remote revocation on network failure', async () => {
     setToken(token);
     vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(json(owner)).mockRejectedValueOnce(new TypeError('offline'));
-    const user = setup('/dashboard');
+    const user = setup('/me');
     await screen.findByRole('heading', { name: 'Welcome, Ada Customer.' });
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Browser access cleared. Remote revocation could not be confirmed.');

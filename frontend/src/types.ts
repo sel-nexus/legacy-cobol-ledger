@@ -7,3 +7,13 @@ export interface ApiErrorResponse { message: string; errors: Record<string, stri
 export interface LoginRequest { email: string; password: string }
 /** Receive a token issued by the backend and its safe owner. */
 export interface LoginResponse { token: string; user: User }
+
+/** Receive safe account display data with exact decimal balances and original customer provenance. */
+export interface Account {
+  id: string;
+  name: string;
+  customerId: string;
+  customerName: string;
+  status: 'ACTIVE' | 'FROZEN';
+  balance: string;
+}
