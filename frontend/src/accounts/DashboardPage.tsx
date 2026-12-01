@@ -5,6 +5,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import type { AccountOverview } from '../types';
 import { useSession } from '../auth/useSession';
 import { listAccounts } from './accountsApi';
+import { ActivityList } from '../transactions/ActivityList';
 
 /** Display exact cents in the ledger's fictional units, without inventing a currency. */
 function units(cents: number): string {
@@ -49,6 +50,13 @@ export default function DashboardPage() {
     if (value) next.set('status', value); else next.delete('status');
     setParams(next);
   }
+  /** Clear account filters while retaining the independently shareable activity view. */
+  function clearFilters() {
+    const next = new URLSearchParams(params);
+    next.delete('q');
+    next.delete('status');
+    setParams(next);
+  }
   const filtered = Boolean(q || status);
   return (
     <main className="page dashboard">
@@ -83,7 +91,7 @@ export default function DashboardPage() {
           </select>
         </div>
         <button className="button button-secondary" type="submit">Search</button>
-        {filtered && <button className="button button-secondary" type="button" onClick={() => setParams({})}>Clear filters</button>}
+        {filtered && <button className="button button-secondary" type="button" onClick={clearFilters}>Clear filters</button>}
       </form>
       <section aria-label="Owned accounts" aria-busy={loading}>
         {loading && (
@@ -121,6 +129,7 @@ export default function DashboardPage() {
                 <p className="account-balance">{units(account.balanceCents)}</p>
                 <p className="hint">Opening balance: {units(account.openingCents)}</p>
                 {account.status === 'FROZEN' && <p className="hint">Frozen account. Money movements are unavailable.</p>}
+                <p><Link to={`/accounts/${encodeURIComponent(account.id)}`}>View details for {account.id}</Link></p>
               </article>
             ))}
           </div>
@@ -129,6 +138,7 @@ export default function DashboardPage() {
       {!loading && overview && (overview.items.length > 0 || filtered) && (
         <p><Link className="button button-primary" to="/accounts/new">Create account</Link></p>
       )}
+      {!loading && overview && <ActivityList title="Recent activity" prefix="activity_" timeline />}
     </main>
   );
 }

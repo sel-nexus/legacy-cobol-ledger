@@ -16,6 +16,15 @@ const full: AccountOverview = { items: [original, savings], totalBalanceCents: 1
 function response(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), { status });
 }
+/** Dispatch additional dashboard activity reads without consuming account response bodies. */
+function mockDashboard(loadAccounts: (url: string) => Response | Promise<Response>, user = identity) {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+    const url = String(input);
+    if (url.endsWith('/auth/me')) return response(user);
+    if (url.includes('/transactions?')) return response({ items: [], page: 0, size: 20, totalElements: 0, totalPages: 0 });
+    return loadAccounts(url);
+  });
+}
 /** Render through the actual session boundary and BrowserRouter at a saved URL. */
 function setup(path = '/dashboard') {
   window.history.replaceState({}, '', path);
@@ -28,7 +37,7 @@ beforeEach(() => {
 
 describe('owned account overview', () => {
   it('renders owned total, separate cards and statuses without dead account actions', async () => {
-    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response(identity)).mockResolvedValueOnce(response(full));
+    const fetch = mockDashboard(() => response(full));
     setup();
     expect(await screen.findByRole('heading', { name: 'Account overview' })).toBeVisible();
     const card = await screen.findByRole('article', { name: 'Account A1001' });
@@ -40,16 +49,14 @@ describe('owned account overview', () => {
     expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/accounts/new');
     expect(screen.getByRole('link', { name: 'Deposit or withdraw' })).toHaveAttribute('href', '/movements/new');
     expect(screen.getByRole('link', { name: /^Transfer between accounts$/ })).toHaveAttribute('href', '/transfers/new');
-    expect(screen.queryByRole('link', { name: /view details/i })).not.toBeInTheDocument();
-    expect(fetch).toHaveBeenLastCalledWith(expect.stringMatching(/\/accounts\?q=&status=$/), {
+    expect(within(card).getByRole('link', { name: /^View details for A1001$/ })).toHaveAttribute('href', '/accounts/A1001');
+    expect(fetch).toHaveBeenCalledWith(expect.stringMatching(/\/accounts\?q=&status=$/), {
       method: 'GET', headers: { Authorization: 'Bearer owned-session' }, body: undefined,
     });
   });
 
   it('restores URL filters and updates search and status without changing the owned total', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
-      const url = String(input);
-      if (url.endsWith('/auth/me')) return response(identity);
+    mockDashboard(url => {
       const params = new URL(url, window.location.origin).searchParams;
       return response({ items: params.get('status') === 'FROZEN' ? [] : [savings], totalBalanceCents: 100000 });
     });
@@ -73,8 +80,7 @@ describe('owned account overview', () => {
   });
 
   it('distinguishes a first-account empty state from a filtered empty result', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response(identity))
-      .mockImplementation(async () => response({ items: [], totalBalanceCents: 0 }));
+    mockDashboard(() => response({ items: [], totalBalanceCents: 0 }));
     const { user } = setup();
     await screen.findByRole('heading', { name: 'Your first account starts here' });
     expect(screen.getByRole('region', { name: 'Total owned balance' })).toHaveTextContent('0.00 units');
@@ -87,9 +93,9 @@ describe('owned account overview', () => {
 
   it('shows no fabricated balances while loading and discards an obsolete search response', async () => {
     let resolveFirst!: (value: Response) => void;
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response(identity))
-      .mockImplementationOnce(() => new Promise<Response>(done => { resolveFirst = done; }))
-      .mockResolvedValueOnce(response({ items: [savings], totalBalanceCents: 100000 }));
+    mockDashboard(url => new URL(url, window.location.origin).searchParams.get('q')
+      ? response({ items: [savings], totalBalanceCents: 100000 })
+      : new Promise<Response>(done => { resolveFirst = done; }));
     const { user } = setup();
     await screen.findByText('Loading your accounts…');
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
@@ -103,10 +109,13 @@ describe('owned account overview', () => {
   });
 
   it('offers a real retry after transport failure and displays server rejection safely', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response(identity))
-      .mockRejectedValueOnce(new TypeError('network'))
-      .mockResolvedValueOnce(response({ code: 'UNAVAILABLE', message: 'Accounts are temporarily unavailable.', fields: {} }, 503))
-      .mockResolvedValueOnce(response(full));
+    let attempt = 0;
+    mockDashboard(() => {
+      attempt++;
+      if (attempt === 1) return Promise.reject(new TypeError('network'));
+      if (attempt === 2) return response({ code: 'UNAVAILABLE', message: 'Accounts are temporarily unavailable.', fields: {} }, 503);
+      return response(full);
+    });
     const { user } = setup();
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to reach Ledger. Check your connection and try again.');
     expect(screen.queryByRole('article')).not.toBeInTheDocument();
@@ -118,8 +127,7 @@ describe('owned account overview', () => {
   });
 
   it('renders frozen state and retained opening balance precisely', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response({ ...identity, name: 'Dina Patel' }))
-      .mockResolvedValueOnce(response({ items: [{ ...original, id: 'A1004', customerName: 'Dina Patel', status: 'FROZEN', openingCents: 500000, balanceCents: 500000 }], totalBalanceCents: 500000 }));
+    mockDashboard(() => response({ items: [{ ...original, id: 'A1004', customerName: 'Dina Patel', status: 'FROZEN', openingCents: 500000, balanceCents: 500000 }], totalBalanceCents: 500000 }), { ...identity, name: 'Dina Patel' });
     setup();
     const card = await screen.findByRole('article', { name: 'Account A1004' });
     expect(within(card).getByRole('status')).toHaveTextContent('Frozen');

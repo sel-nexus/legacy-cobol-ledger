@@ -4,6 +4,7 @@ import com.ledger.accounts.AccountService.AccountResponse;
 import java.time.LocalDate;
 
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -64,5 +65,25 @@ public class LedgerRepository {
         if (jdbc.update("update operations set result=cast(? as jsonb) where id=?", json, operation) != 1) {
             throw new IllegalStateException("Operation disappeared.");
         }
+    }
+
+    /** Keep identical owner and literal-search predicates for count and page queries. */
+    private static final String HISTORY_SCOPE = " from journal j join operations o on o.id=j.operation_id and o.owner_id=j.owner_id"
+            + " where j.owner_id=? and (?='' or j.account_id=?) and (?='' or j.type=?)"
+            + " and (strpos(lower(o.reference),lower(?))>0 or strpos(lower(j.account_id),lower(?))>0)";
+
+    /** Count only matching owned legs; SQL wildcard characters are ordinary search text. */
+    public long historyCount(UUID owner, String account, String search, String type) {
+        return jdbc.queryForObject("select count(*)" + HISTORY_SCOPE, Long.class,
+                owner, account, account, type, type, search, search);
+    }
+
+    /** Return descending physical journal sequence, never a date-sorted approximation. */
+    public List<PostingService.Leg> history(UUID owner, String account, String search, String type, int size, long offset) {
+        return jdbc.query("select j.id,j.account_id,j.type,j.amount_cents,o.reference,j.date,j.status,j.balance_after_cents"
+                        + HISTORY_SCOPE + " order by j.id desc limit ? offset ?",
+                (rs, row) -> new PostingService.Leg(rs.getLong(1), rs.getString(2), rs.getString(3), rs.getLong(4),
+                        rs.getString(5), rs.getDate(6).toLocalDate(), rs.getString(7), rs.getLong(8)),
+                owner, account, account, type, type, search, search, size, offset);
     }
 }

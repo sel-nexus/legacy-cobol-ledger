@@ -1,5 +1,14 @@
 # Changelog
 
+## Modernization — searchable activity and statements
+
+- Added owned transaction-history API with bounded zero-based paging, literal search, type/account filters and nondisclosing ownership checks.
+- Preserves full seed and new-posting history fields and orders recent activity by journal sequence, not historical dates; count/page use a consistent PostgreSQL snapshot.
+- Added account details, complete statement rows and recent dashboard timeline with URL-based filters, responsive layouts, loading/empty/error/retry states and working account/movement navigation.
+- Verified five real-PostgreSQL history cases, seven activity/detail component cases, eight dashboard cases and strict TypeScript/Vite production build. Live history journeys are written but not yet executed.
+
+All seven feature slices are implemented. Cross-feature integration, live browser/visual verification, container verification and publication remain release gates, not claimed results.
+
 ## Modernization — atomic own-account transfers
 
 - Added owned-account transfer API and form with distinct source/destination validation and protections for frozen states, insufficient funds and destination balance capacity.

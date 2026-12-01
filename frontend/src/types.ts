@@ -35,3 +35,6 @@ export interface PostingResult { reference: string; transactions: TransactionLeg
 
 /** Move exact decimal text between two distinct server-owned accounts. */
 export interface TransferRequest { sourceAccountId: string; destinationAccountId: string; amount: string; reference: string }
+
+/** Receive bounded zero-based history in descending journal sequence. */
+export interface HistoryPage { items: TransactionLeg[]; page: number; size: number; totalElements: number; totalPages: number }
