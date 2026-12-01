@@ -46,7 +46,9 @@ describe('account creation', () => {
   it('disables repeated submission while pending, confirms server data, then freshly reads the dashboard', async () => {
     let resolve!: (value: Response) => void;
     const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValueOnce(new Promise(done => { resolve = done; }))
-      .mockResolvedValueOnce(response({ items: [account] }, 200));
+      .mockResolvedValueOnce(response({ items: [account] }, 200))
+      // Dashboard now reads recent activity independently after its account read.
+      .mockResolvedValueOnce(response({ items: [], total: 0, page: 0, size: 5 }, 200));
     const user = setup();
     await user.type(screen.getByLabelText('Account name'), '  Rainy day  ');
     await user.click(screen.getByRole('button', { name: 'Create account' }));

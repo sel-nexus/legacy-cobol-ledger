@@ -34,6 +34,26 @@ public class MovementRepository {
             movement.id(), owner, request.accountId(), request.destinationId(), request.type(), movement.amount(), request.reference(),
             movement.date(), request.requestKey(), hash, encode(movement), java.sql.Timestamp.from(movement.createdAt()));
     }
+    /** Count and page the same owner-bound predicate without joining transfers into duplicate rows. */
+    public HistoryPage history(UUID owner, String account, String query, String type, int page, int size) {
+        String predicate = " FROM transactions t WHERE t.owner_id = ? "
+            + "AND (? = '' OR t.account_id = ? OR t.destination_id = ?) "
+            + "AND (? = '' OR t.type = ?) "
+            + "AND (? = '' OR strpos(lower(t.reference), lower(?)) > 0 "
+            + "OR EXISTS (SELECT 1 FROM accounts a WHERE a.owner_id = t.owner_id "
+            + "AND (a.id = t.account_id OR a.id = t.destination_id) "
+            + "AND strpos(lower(a.id || ' ' || a.name), lower(?)) > 0))";
+        Object[] filters = {owner, account, account, account, type, type, query, query, query};
+        long total = jdbc.queryForObject("SELECT count(*)" + predicate, Long.class, filters);
+        var args = new java.util.ArrayList<Object>(java.util.Arrays.asList(filters));
+        args.add(size); args.add((long) page * size);
+        var items = jdbc.query("SELECT t.id, t.date, t.type, t.amount, t.reference, t.status, t.account_id, t.destination_id"
+            + predicate + " ORDER BY t.created_at DESC, t.id DESC LIMIT ? OFFSET ?",
+            (row, index) -> new HistoryRecord(row.getObject("id", UUID.class), row.getDate("date").toLocalDate(),
+                row.getString("type"), row.getBigDecimal("amount").setScale(2).toPlainString(), row.getString("reference"),
+                row.getString("status"), row.getString("account_id"), row.getString("destination_id")), args.toArray());
+        return new HistoryPage(items, total, page, size);
+    }
     /** Encode results with the application's date/time configuration. */
     private String encode(Movement movement) {
         try { return json.writeValueAsString(movement); }

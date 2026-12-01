@@ -40,3 +40,17 @@ export interface Movement {
   createdAt: string;
   balances: Record<string, string>;
 }
+
+/** Receive only safe journal facts, never posting payloads or owner identifiers. */
+export interface HistoryRecord {
+  id: string;
+  date: string;
+  type: MovementRequest['type'];
+  amount: string;
+  reference: string;
+  status: 'SUCCESS';
+  accountId: string;
+  destinationId: string | null;
+}
+/** Share bounded zero-based pagination across history views. */
+export interface HistoryPage { items: HistoryRecord[]; total: number; page: number; size: number }

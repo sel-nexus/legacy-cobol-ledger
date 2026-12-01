@@ -2,12 +2,18 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getToken } from '../identity/session';
-import type { Account } from '../types';
+import type { Account, HistoryPage } from '../types';
 import { listAccounts, totalBalance } from './api';
 import { AccountCard } from './AccountCard';
+import { listHistory } from '../transactions/historyApi';
+import { ActivityList } from '../transactions/ActivityList';
 
 /** Fetch the current URL selection; suppress stale responses after filter or authority changes. */
 export default function DashboardPage() {
+  const [activity, setActivity] = useState<HistoryPage | null>(null);
+  const [activityError, setActivityError] = useState('');
+  const [activityLoading, setActivityLoading] = useState(true);
+  const [activityAttempt, setActivityAttempt] = useState(0);
   const [params, setParams] = useSearchParams();
   const query = params.get('query') ?? '';
   const status = params.get('status') ?? '';
@@ -30,6 +36,17 @@ export default function DashboardPage() {
     }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [query, status, attempt]);
+  useEffect(() => {
+    let active = true;
+    const token = getToken();
+    setActivity(null); setActivityError(''); setActivityLoading(true);
+    listHistory('', '', '', 0, 5).then(value => {
+      if (active && getToken() === token) setActivity(value);
+    }).catch(failure => {
+      if (active && getToken() === token) setActivityError(failure instanceof Error ? failure.message : 'Unable to load recent activity.');
+    }).finally(() => { if (active) setActivityLoading(false); });
+    return () => { active = false; };
+  }, [activityAttempt]);
   /** Preserve unrelated URL parameters while changing a navigable filter. */
   function filter(key: string, value: string) {
     const next = new URLSearchParams(params);
@@ -90,6 +107,22 @@ export default function DashboardPage() {
           </div>
         )}
       </div>
+      <section className="recent-activity" aria-labelledby="recent-title" aria-busy={activityLoading}>
+        <div className="activity-heading">
+          <h2 id="recent-title">Recent activity</h2>
+          <Link to="/transactions">View all history</Link>
+        </div>
+        <p className="help">Your latest five successful movements, across all accounts.</p>
+        {activityLoading && <p role="status">Loading recent activity…</p>}
+        {activityError && (
+          <div className="account-feedback">
+            <p role="alert" className="error">{activityError}</p>
+            <button className="button button-quiet" onClick={() => setActivityAttempt(value => value + 1)}>Retry recent activity</button>
+          </div>
+        )}
+        {activity && <ActivityList items={activity.items} label="Recent activity" />}
+        {activity && !activity.items.length && <Link to="/transactions/new">Make a money movement</Link>}
+      </section>
     </section>
   );
 }

@@ -93,3 +93,28 @@ select { font: inherit; min-height: 48px; border: 1px solid var(--border); borde
   .dashboard-heading, .account-grid, .account-filters { grid-template-columns: 1fr; }
   .balance-summary { border-left: 0; padding-left: 0; border-top: 1px solid var(--border); padding-top: 24px; }
 }
+
+/* Keep history readable within the existing paper-and-hairline workspace. */
+.history, .account-detail { margin-top: 40px; min-width: 0; }
+.history h1, .account-detail h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0; align-items: end; }
+.history-filters .field { min-width: 0; }
+.history-filters select { width: 100%; }
+.activity-overflow { max-width: 100%; overflow-x: auto; margin-top: 24px; }
+.activity-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.activity-table caption { text-align: left; color: var(--foreground-muted); padding-bottom: 16px; }
+.activity-table th, .activity-table td { text-align: left; padding: 16px 12px; border-bottom: 1px solid var(--border); }
+.activity-table th { color: var(--foreground-muted); font-weight: 500; }
+.activity-table .activity-amount { text-align: right; white-space: nowrap; }
+.transaction-type { border-left: 2px solid var(--border); padding-left: 8px; white-space: nowrap; }
+.type-deposit { border-color: var(--success); }
+.type-withdraw { border-left-style: dashed; }
+.type-transfer { border-left-style: double; border-left-width: 4px; }
+.history-pagination, .activity-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+.recent-activity { margin-top: 56px; min-width: 0; }
+.account-detail > a { display: inline-block; margin-bottom: 24px; }
+@media (max-width: 700px) {
+  .history-filters { grid-template-columns: 1fr; }
+  .history-pagination, .activity-heading { flex-wrap: wrap; }
+  .history-pagination .button { padding-inline: 16px; }
+}

@@ -6,6 +6,8 @@ import LoginPage from './identity/LoginPage';
 import DashboardPage from './accounts/DashboardPage';
 import CreateAccountPage from './accounts/CreateAccountPage';
 import MovementPage from './transactions/MovementPage';
+import HistoryPage from './transactions/HistoryPage';
+import AccountDetailPage from './accounts/AccountDetailPage';
 import { useEffect, useState } from 'react';
 import { ApiError, me, logout } from './api';
 import { getToken, subscribeSession } from './identity/session';
@@ -26,6 +28,7 @@ export default function App() {
             <NavLink to="/dashboard">Accounts</NavLink>
             <NavLink to="/accounts/new">Create account</NavLink>
             <NavLink to="/transactions/new">Move money</NavLink>
+            <NavLink to="/transactions" end>History</NavLink>
             <NavLink to="/me">Your profile</NavLink>
           </nav>
         </header>
@@ -37,6 +40,8 @@ export default function App() {
             <Route path="/dashboard" element={<SessionHome overview />} />
             <Route path="/accounts/new" element={<SessionHome creation />} />
             <Route path="/transactions/new" element={<SessionHome posting />} />
+            <Route path="/transactions" element={<SessionHome history />} />
+            <Route path="/accounts/:accountId" element={<SessionHome detail />} />
             <Route path="/me" element={<SessionHome />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
@@ -48,7 +53,7 @@ export default function App() {
 }
 
 /** Verify browser access before showing the owner's identity, never fabricated financial data. */
-function SessionHome({ overview = false, creation = false, posting = false }: { overview?: boolean; creation?: boolean; posting?: boolean }) {
+function SessionHome({ overview = false, creation = false, posting = false, history = false, detail = false }: { overview?: boolean; creation?: boolean; posting?: boolean; history?: boolean; detail?: boolean }) {
   const navigate = useNavigate();
   const [token, setToken] = useState(getToken);
   const [user, setUser] = useState<User | null>(null);
@@ -88,9 +93,9 @@ function SessionHome({ overview = false, creation = false, posting = false }: { 
   }
   if (!token) return <Navigate to="/login" replace />;
   return (
-    <section className={overview ? 'private-workspace' : 'home'} aria-labelledby="session-title">
-      {!overview && !creation && !posting && <p className="eyebrow">Private profile</p>}
-      {!overview && !creation && !posting && <h1 id="session-title">Your session</h1>}
+    <section className={overview || history || detail ? 'private-workspace' : 'home'} aria-labelledby="session-title">
+      {!overview && !creation && !posting && !history && !detail && <p className="eyebrow">Private profile</p>}
+      {!overview && !creation && !posting && !history && !detail && <h1 id="session-title">Your session</h1>}
       {loading && <p role="status">Verifying your session…</p>}
       {error && (
         <div>
@@ -100,7 +105,7 @@ function SessionHome({ overview = false, creation = false, posting = false }: { 
       )}
       {user && (
         <div>
-          <h2 id={overview || creation || posting ? 'session-title' : undefined}>Welcome, {user.name}.</h2>
+          <h2 id={overview || creation || posting || history || detail ? 'session-title' : undefined}>Welcome, {user.name}.</h2>
           <p>Signed in as <strong>{user.email}</strong>.</p>
           <p className="help">Your registered identity is verified. Sign out to revoke this tab’s access.</p>
         </div>
@@ -108,6 +113,8 @@ function SessionHome({ overview = false, creation = false, posting = false }: { 
       {overview && user && <DashboardPage />}
       {creation && user && <CreateAccountPage />}
       {posting && user && <MovementPage />}
+      {history && user && <HistoryPage />}
+      {detail && user && <AccountDetailPage />}
       <button className="button button-quiet" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>
     </section>
   );

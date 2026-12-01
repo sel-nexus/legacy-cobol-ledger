@@ -20,6 +20,12 @@ function Location() {
 }
 /** Mount the standalone overview within the application's router contract. */
 function setup(path = '/dashboard') {
+  // Recent activity is an independent new GET; keep existing account fixtures and failures untouched.
+  const fetch = vi.mocked(globalThis.fetch);
+  const accountMock = fetch.getMockImplementation();
+  fetch.mockImplementation((url, options) => String(url).includes('/transactions?')
+    ? Promise.resolve(new Response(JSON.stringify({ items: [], total: 0, page: 0, size: 5 })))
+    : accountMock!(url, options));
   render(
     <MemoryRouter initialEntries={[path]}>
       <DashboardPage />
@@ -72,10 +78,11 @@ describe('account overview', () => {
     await waitFor(() => expect(screen.getByLabelText('Current filters')).toHaveTextContent('?query=Asha'));
     await user.selectOptions(screen.getByLabelText('Account status'), 'ACTIVE');
     await waitFor(() => expect(screen.getByLabelText('Current filters')).toHaveTextContent('?query=Asha&status=ACTIVE'));
-    await waitFor(() => expect(fetch.mock.calls.at(-1)?.[0]).toBe('/api/v1/accounts?query=Asha&status=ACTIVE'));
+    await waitFor(() => expect(fetch.mock.calls.filter(([url]) => String(url).includes('/accounts')).at(-1)?.[0]).toBe('/api/v1/accounts?query=Asha&status=ACTIVE'));
   });
   it('reports a network failure honestly and retries without losing URL state', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('offline')).mockResolvedValueOnce(response([account]));
+    let requests = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => { if (++requests === 1) throw new TypeError('offline'); return response([account]); });
     const user = setup('/dashboard?query=Asha');
     expect(await screen.findByRole('alert')).toHaveTextContent('Unable to connect');
     expect(screen.queryByText('1000.00')).not.toBeInTheDocument();
@@ -109,5 +116,40 @@ describe('account overview', () => {
     expect(await listAccounts('Asha & Rao', 'ACTIVE')).toEqual([account]);
     expect(fetch.mock.calls[0][0]).toBe('/api/v1/accounts?query=Asha+%26+Rao&status=ACTIVE');
     expect(new Headers(fetch.mock.calls[0][1]?.headers).get('Authorization')).toBe(`Bearer ${'A'.repeat(43)}`);
+  });
+});
+
+// Exercise the new activity GET separately; legacy account assertions above are retained.
+describe('dashboard recent activity', () => {
+  it('shows exactly the latest five API rows and card detail links, independently of account filters', async () => {
+    const items = Array.from({ length: 5 }, (_, index) => ({ id: String(index), accountId: 'A1001', destinationId: null, date: '2026-01-01', type: 'DEPOSIT', amount: '0.01', reference: `RECENT${index}`, status: 'SUCCESS' }));
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async url => String(url).includes('/transactions?')
+      ? new Response(JSON.stringify({ items, total: 10, page: 0, size: 5 })) : response([account]));
+    render(<MemoryRouter initialEntries={['/dashboard?query=Asha']}><DashboardPage /></MemoryRouter>);
+    const region = await screen.findByRole('region', { name: 'Recent activity' });
+    expect(within(region).getAllByRole('row')).toHaveLength(6);
+    expect(within(region).getByText('RECENT0')).toBeVisible();
+    expect(fetch.mock.calls.some(([url]) => url === '/api/v1/transactions?page=0&size=5')).toBe(true);
+    expect(screen.getByRole('link', { name: account.name })).toHaveAttribute('href', '/accounts/A1001');
+    expect(screen.getByRole('link', { name: 'View all history' })).toHaveAttribute('href', '/transactions');
+  });
+  it('reports and retries activity failure while retaining account balances, then shows useful empty feedback', async () => {
+    let historyRequests = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async url => {
+      if (String(url).includes('/transactions?')) {
+        if (++historyRequests === 1) throw new TypeError('offline');
+        return new Response(JSON.stringify({ items: [], total: 0, page: 0, size: 5 }));
+      }
+      return response([account]);
+    });
+    render(<MemoryRouter><DashboardPage /></MemoryRouter>);
+    const user = userEvent.setup();
+    expect(screen.getByText('Loading recent activity…')).toHaveAttribute('role', 'status');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Unable to connect');
+    expect(await screen.findByRole('article', { name: account.name })).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'Retry recent activity' }));
+    expect(await screen.findByText(/Successful money movements will appear/)).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Make a money movement' })).toHaveAttribute('href', '/transactions/new');
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 });

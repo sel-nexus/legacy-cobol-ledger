@@ -52,7 +52,9 @@ describe('LoginPage', () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValueOnce(json({ token, user: { ...owner, name: 'Unverified login name' } }))
       .mockResolvedValueOnce(json(owner))
-      .mockResolvedValueOnce(json({ items: [] }));
+      .mockResolvedValueOnce(json({ items: [] }))
+      // Preserve login/account fixtures; satisfy only the new dashboard activity GET.
+      .mockResolvedValueOnce(json({ items: [], total: 0, page: 0, size: 5 }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
@@ -69,7 +71,9 @@ describe('LoginPage', () => {
       .mockResolvedValueOnce(json({ message: 'Email or password is incorrect', errors: { email: 'Check your credentials' } }, 401))
       .mockResolvedValueOnce(json({ token, user: owner }))
       .mockResolvedValueOnce(json(owner))
-      .mockResolvedValueOnce(json({ items: [] }));
+      .mockResolvedValueOnce(json({ items: [] }))
+      // Preserve login/account fixtures; satisfy only the new dashboard activity GET.
+      .mockResolvedValueOnce(json({ items: [], total: 0, page: 0, size: 5 }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
@@ -98,7 +102,9 @@ describe('LoginPage', () => {
     const fetch = vi.spyOn(globalThis, 'fetch')
       .mockReturnValueOnce(new Promise<Response>(done => { resolve = done; }))
       .mockResolvedValueOnce(json(owner))
-      .mockResolvedValueOnce(json({ items: [] }));
+      .mockResolvedValueOnce(json({ items: [] }))
+      // Preserve login/account fixtures; satisfy only the new dashboard activity GET.
+      .mockResolvedValueOnce(json({ items: [], total: 0, page: 0, size: 5 }));
     const user = setup();
     await fill(user);
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
