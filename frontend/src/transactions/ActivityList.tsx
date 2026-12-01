@@ -80,7 +80,9 @@ export function ActivityList({ accountId = '', title = 'Account statement', pref
           <label htmlFor={`${id}-type`}>Transaction type</label>
           <select id={`${id}-type`} value={type} onChange={event => update('type', event.target.value)}>
             <option value="">All types</option>
-            {Object.entries(labels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            {Object.entries(labels).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
           </select>
         </div>
         <button className="button button-secondary" type="submit">Search activity</button>
@@ -95,7 +97,11 @@ export function ActivityList({ accountId = '', title = 'Account statement', pref
       )}
       {!loading && data && data.items.length === 0 && (
         <p role="status" className="account-state muted">
-          {filtered ? 'No matching activity. Try a different search or clear the filters.' : page > 0 ? 'No activity on this page. Return to the previous page.' : 'No history yet. Completed movements will appear here.'}
+          {filtered
+            ? 'No matching activity. Try a different search or clear the filters.'
+            : page > 0
+              ? 'No activity on this page. Return to the previous page.'
+              : 'No history yet. Completed movements will appear here.'}
         </p>
       )}
       {data && data.items.length > 0 && (
@@ -111,7 +117,9 @@ export function ActivityList({ accountId = '', title = 'Account statement', pref
                 <dl className="activity-fields">
                   <div>
                     <dt>Account</dt>
-                    <dd><Link to={`/accounts/${encodeURIComponent(leg.accountId)}`}>{leg.accountId}</Link></dd>
+                    <dd>
+                      <Link to={`/accounts/${encodeURIComponent(leg.accountId)}`}>{leg.accountId}</Link>
+                    </dd>
                   </div>
                   <div>
                     <dt>Reference</dt>
@@ -149,7 +157,9 @@ export function ActivityList({ accountId = '', title = 'Account statement', pref
           <div>
             <label htmlFor={`${id}-size`}>Entries per page</label>
             <select id={`${id}-size`} value={size} onChange={event => update('size', event.target.value)}>
-              {[...new Set([1, 20, 50, 100, size])].sort((a, b) => a - b).map(value => <option key={value} value={value}>{value}</option>)}
+              {[...new Set([1, 20, 50, 100, size])].sort((a, b) => a - b).map(value => (
+                <option key={value} value={value}>{value}</option>
+              ))}
             </select>
           </div>
         </nav>

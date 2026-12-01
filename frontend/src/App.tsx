@@ -13,8 +13,19 @@ import { SessionProvider, useSession } from './auth/useSession';
 /** Deny protected rendering until saved sessions have been validated server-side. */
 function ProtectedHome({ dashboard = false, createAccount = false, movement = false, transfer = false, detail = false }: { dashboard?: boolean; createAccount?: boolean; movement?: boolean; transfer?: boolean; detail?: boolean }) {
   const session = useSession();
-  if (session.user) return detail ? <AccountDetailPage /> : transfer ? <TransferPage /> : movement ? <MovementPage /> : createAccount ? <CreateAccountPage /> : dashboard ? <DashboardPage /> : <HomePage {...session} />;
-  if (session.loading) return <main className="page"><p role="status">Checking your session…</p></main>;
+  if (session.user) return (
+    detail ? <AccountDetailPage />
+      : transfer ? <TransferPage />
+      : movement ? <MovementPage />
+      : createAccount ? <CreateAccountPage />
+      : dashboard ? <DashboardPage />
+      : <HomePage {...session} />
+  );
+  if (session.loading) return (
+    <main className="page">
+      <p role="status">Checking your session…</p>
+    </main>
+  );
   if (session.error) {
     return (
       <main className="page">
@@ -51,12 +62,15 @@ export default function App() {
           <Route path="/accounts/:accountId" element={<ProtectedHome detail />} />
           <Route path="/movements/new" element={<ProtectedHome movement />} />
           <Route path="/transfers/new" element={<ProtectedHome transfer />} />
-          <Route path="*" element={
-            <main className="page">
-              <h1>Page not found</h1>
-              <Link to="/">Return to Ledger</Link>
-            </main>
-          } />
+          <Route
+            path="*"
+            element={
+              <main className="page">
+                <h1>Page not found</h1>
+                <Link to="/">Return to Ledger</Link>
+              </main>
+            }
+          />
         </Routes>
       </SessionProvider>
     </BrowserRouter>

@@ -19,12 +19,21 @@
       "_origin": "ast"
     },
     {
+      "id": "changelog_modernization_searchable_activity_and_statements",
+      "label": "Modernization \u2014 searchable activity and statements",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
       "id": "changelog_modernization_atomic_own_account_transfers",
       "label": "Modernization \u2014 atomic own-account transfers",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L3",
+      "source_location": "L12",
       "_origin": "ast"
     },
     {
@@ -33,7 +42,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L13",
+      "source_location": "L22",
       "_origin": "ast"
     },
     {
@@ -42,7 +51,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L23",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -51,7 +60,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L32",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -60,7 +69,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L42",
+      "source_location": "L51",
       "_origin": "ast"
     },
     {
@@ -69,7 +78,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L52",
+      "source_location": "L61",
       "_origin": "ast"
     },
     {
@@ -78,7 +87,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L61",
+      "source_location": "L70",
       "_origin": "ast"
     },
     {
@@ -1916,7 +1925,7 @@
       "_origin": "ast"
     },
     {
-      "id": "exceptionhandler",
+      "id": "backend_src_main_java_com_ledger_common_errorhandler_java_exceptionhandler",
       "label": "ExceptionHandler",
       "file_type": "code",
       "source_file": "",
@@ -2514,6 +2523,150 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "label": "HistoryController.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "label": "HistoryController",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L16",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_historycontroller",
+      "label": ".HistoryController()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L23",
+      "_java_ret": "HistoryPage",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "label": ".malformedPage()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "_java_ret": "ResponseEntity",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "badRequest",
+            "receiver_type": "ResponseEntity",
+            "lang": "java",
+            "line": "L36"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "Map",
+            "lang": "java",
+            "line": "L37"
+          },
+          {
+            "callee": "getName",
+            "receiver_type": "MethodArgumentTypeMismatchException",
+            "lang": "java",
+            "line": "L37"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "label": "HistoryService.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "label": "HistoryService",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L16",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_historyservice",
+      "label": ".HistoryService()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L21",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "label": "HistoryPage",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L26",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "label": ".list()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L32",
+      "_java_ret": "HistoryPage",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "of",
+            "receiver_type": "Map",
+            "lang": "java",
+            "line": "L34"
+          },
+          {
+            "callee": "put",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L38"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "Set",
+            "lang": "java",
+            "line": "L41"
+          },
+          {
+            "callee": "isEmpty",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L44"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
       "id": "backend_src_main_java_com_ledger_transactions_ledgerrepository",
       "label": "LedgerRepository.java",
       "file_type": "code",
@@ -2526,7 +2679,7 @@
       "label": "LedgerRepository",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L12",
+      "source_location": "L13",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2536,7 +2689,7 @@
       "label": ".LedgerRepository()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L16",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast"
     },
@@ -2545,7 +2698,7 @@
       "label": "Saved",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L19",
+      "source_location": "L20",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -2555,7 +2708,7 @@
       "label": ".lockKey()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L24",
+      "source_location": "L25",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2563,7 +2716,7 @@
             "callee": "query",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L25"
+            "line": "L26"
           }
         ]
       },
@@ -2574,7 +2727,7 @@
       "label": ".saved()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L28",
+      "source_location": "L29",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2582,7 +2735,7 @@
             "callee": "query",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L29"
+            "line": "L30"
           }
         ]
       },
@@ -2593,7 +2746,7 @@
       "label": ".lockAccount()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L33",
+      "source_location": "L34",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2601,7 +2754,7 @@
             "callee": "query",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L34"
+            "line": "L35"
           }
         ]
       },
@@ -2612,7 +2765,7 @@
       "label": ".insertOperation()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L39",
+      "source_location": "L40",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2620,7 +2773,7 @@
             "callee": "update",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L44"
+            "line": "L45"
           }
         ]
       },
@@ -2631,7 +2784,7 @@
       "label": ".balance()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L48",
+      "source_location": "L49",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2639,7 +2792,7 @@
             "callee": "update",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L49"
+            "line": "L50"
           }
         ]
       },
@@ -2650,7 +2803,7 @@
       "label": ".journal()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L54",
+      "source_location": "L55",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2658,7 +2811,7 @@
             "callee": "queryForObject",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L59"
+            "line": "L60"
           }
         ]
       },
@@ -2669,7 +2822,7 @@
       "label": ".result()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L63",
+      "source_location": "L64",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -2677,7 +2830,45 @@
             "callee": "update",
             "receiver_type": "JdbcTemplate",
             "lang": "java",
-            "line": "L64"
+            "line": "L65"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_historycount",
+      "label": ".historyCount()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
+      "source_location": "L76",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "queryForObject",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L77"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_history",
+      "label": ".history()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
+      "source_location": "L82",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "query",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L83"
           }
         ]
       },
@@ -4958,6 +5149,391 @@
       "_origin": "ast"
     },
     {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest",
+      "label": "HistoryTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "label": "HistoryTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L24",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_java_mockmvc",
+      "label": "MockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "label": ".user()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L41",
+      "_java_ret": "UserResponse",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L42"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "label": ".bearer()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L45",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "label": ".ref()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L47",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L47"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_fixture",
+      "label": ".fixture()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L49",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_rejected",
+      "label": ".rejected()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L55",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "label": ".seedStatementsPreserveEveryFieldAndOriginalJournalOrder()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L61",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L68"
+          },
+          {
+            "callee": "token",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L68"
+          },
+          {
+            "callee": "readTree",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L73"
+          },
+          {
+            "callee": "getResponse",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L73"
+          },
+          {
+            "callee": "size",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L74"
+          },
+          {
+            "callee": "get",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L75"
+          },
+          {
+            "callee": "parseLong",
+            "receiver_type": "Long",
+            "lang": "java",
+            "line": "L87"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "label": ".serviceOrderLiteralSearchTypesAndPagingHaveIndependentReadback()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L96",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L99"
+          },
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L99"
+          },
+          {
+            "callee": "update",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L102"
+          },
+          {
+            "callee": "items",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L105"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "LocalDate",
+            "lang": "java",
+            "line": "L106"
+          },
+          {
+            "callee": "reference",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L111"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L112"
+          },
+          {
+            "callee": "totalElements",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L115"
+          },
+          {
+            "callee": "page",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L119"
+          },
+          {
+            "callee": "size",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L120"
+          },
+          {
+            "callee": "totalPages",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L122"
+          },
+          {
+            "callee": "queryForObject",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L126"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "label": ".serviceOwnershipAndValidationDenyWithoutLeaks()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L131",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L134"
+          },
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L134"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L144"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "label": ".httpReadbackIncludesBothTransferLegsAndScopedFilters()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L148",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L152"
+          },
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L152"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L155"
+          },
+          {
+            "callee": "reference",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L155"
+          },
+          {
+            "callee": "readTree",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L157"
+          },
+          {
+            "callee": "getResponse",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L157"
+          },
+          {
+            "callee": "get",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L158"
+          },
+          {
+            "callee": "writeValueAsString",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L158"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L158"
+          },
+          {
+            "callee": "transactions",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L158"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "label": ".httpSecurityInvalidFiltersAndPagingReturnExplicitStatuses()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L170",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L174"
+          },
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L174"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L177"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L177"
+          },
+          {
+            "callee": "entry",
+            "receiver_type": "Map",
+            "lang": "java",
+            "line": "L183"
+          },
+          {
+            "callee": "transactions",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L189"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
       "id": "backend_src_test_java_com_ledger_transactions_legacyparitytest",
       "label": "LegacyParityTest.java",
       "file_type": "code",
@@ -6856,6 +7432,176 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_e2e_history_spec",
+      "label": "history.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L1",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L77"
+          },
+          {
+            "callee": "waitForResponse",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L86"
+          },
+          {
+            "callee": "url",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L99"
+          },
+          {
+            "callee": "getByLabel",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L101"
+          },
+          {
+            "callee": "evaluate",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L123"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_errorsfor",
+      "label": "errorsFor()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L9",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "on",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L11"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_units",
+      "label": "units()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L16",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_historyresponse",
+      "label": "historyResponse()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L20",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "waitForResponse",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L21"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_login",
+      "label": "login()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L28",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "goto",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L29"
+          },
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L30"
+          },
+          {
+            "callee": "getByLabel",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L31"
+          },
+          {
+            "callee": "waitForResponse",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L33"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_detail",
+      "label": "detail()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L44",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "waitForResponse",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L45"
+          },
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L47"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_e2e_history_spec_assertleg",
+      "label": "assertLeg()",
+      "file_type": "code",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L62",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "getByRole",
+            "receiver_type": "Page",
+            "lang": "typescript",
+            "line": "L63"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_posting_spec",
       "label": "posting.spec.ts",
       "file_type": "code",
@@ -7495,7 +8241,7 @@
       "label": "ProtectedHome()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7504,7 +8250,7 @@
       "label": "PublicHome()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7513,7 +8259,7 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7541,6 +8287,32 @@
       "file_type": "code",
       "source_file": "frontend/src/HomePage.tsx",
       "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_accountdetailpage",
+      "label": "AccountDetailPage.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_accountdetailpage_units",
+      "label": "units()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "label": "AccountDetailPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L14",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7662,11 +8434,20 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_accounts_dashboardpage_test_mockdashboard",
+      "label": "mockDashboard()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_accounts_dashboardpage_test_setup",
       "label": "setup()",
       "file_type": "code",
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
-      "source_location": "L20",
+      "source_location": "L29",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7683,7 +8464,7 @@
       "label": "units()",
       "file_type": "code",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7692,7 +8473,7 @@
       "label": "DashboardPage()",
       "file_type": "code",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7701,7 +8482,7 @@
       "label": "submit()",
       "file_type": "code",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "_callable": true,
       "_origin": "ast"
     },
@@ -7710,7 +8491,16 @@
       "label": "filter()",
       "file_type": "code",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_dashboardpage_dashboardpage_clearfilters",
+      "label": "clearFilters()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/DashboardPage.tsx",
+      "source_location": "L54",
       "_callable": true,
       "_origin": "ast"
     },
@@ -8093,6 +8883,126 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_src_transactions_activitylist_test",
+      "label": "ActivityList.test.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_identity",
+      "label": "identity",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_account",
+      "label": "account",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_legs",
+      "label": "legs",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_response",
+      "label": "response()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_history",
+      "label": "history()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L22",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_test_setup",
+      "label": "setup()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L26",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist",
+      "label": "ActivityList.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_labels",
+      "label": "labels",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_units",
+      "label": "units()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_activitylist",
+      "label": "ActivityList()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L20",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_activitylist_update",
+      "label": "update()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L51",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_activitylist_submit",
+      "label": "submit()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L58",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_activitylist_activitylist_clear",
+      "label": "clear()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L63",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_src_transactions_movementpage_test",
       "label": "MovementPage.test.tsx",
       "file_type": "code",
@@ -8209,6 +9119,15 @@
       "file_type": "code",
       "source_file": "frontend/src/transactions/transactionsApi.ts",
       "source_location": "L6",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_transactions_transactionsapi_listhistory",
+      "label": "listHistory()",
+      "file_type": "code",
+      "source_file": "frontend/src/transactions/transactionsApi.ts",
+      "source_location": "L11",
       "_callable": true,
       "_origin": "ast"
     },
@@ -8473,6 +9392,16 @@
       "file_type": "code",
       "source_file": "frontend/src/types.ts",
       "source_location": "L37",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_types_historypage",
+      "label": "HistoryPage",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L40",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -12067,6 +12996,30 @@
       "_origin": "ast"
     },
     {
+      "id": "org_springframework_web_bind_annotation_exceptionhandler",
+      "label": "org.springframework.web.bind.annotation.ExceptionHandler",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_web_method_annotation_methodargumenttypemismatchexception",
+      "label": "org.springframework.web.method.annotation.MethodArgumentTypeMismatchException",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_web_bind_annotation_requestmapping",
+      "label": "org.springframework.web.bind.annotation.RequestMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
       "id": "org_junit_jupiter_api_test",
       "label": "org.junit.jupiter.api.Test",
       "file_type": "code",
@@ -12144,7 +13097,7 @@
     },
     {
       "source": "changelog_changelog",
-      "target": "changelog_modernization_atomic_own_account_transfers",
+      "target": "changelog_modernization_searchable_activity_and_statements",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
@@ -12154,11 +13107,21 @@
     },
     {
       "source": "changelog_changelog",
+      "target": "changelog_modernization_atomic_own_account_transfers",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
       "target": "changelog_modernization_atomic_deposits_and_withdrawals",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L13",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12168,7 +13131,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L23",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12178,7 +13141,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L32",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12188,7 +13151,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L42",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12198,7 +13161,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L52",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -12208,7 +13171,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L61",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -14636,6 +15599,17 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_sessionfilter",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/auth/SessionFilter.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_sessionfilter",
       "target": "org_springframework_web_filter_onceperrequestfilter",
       "relation": "imports",
       "context": "import",
@@ -15418,7 +16392,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_business",
-      "target": "exceptionhandler",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_java_exceptionhandler",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
@@ -15483,7 +16457,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_validation",
-      "target": "exceptionhandler",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_java_exceptionhandler",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
@@ -15548,7 +16522,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_malformed",
-      "target": "exceptionhandler",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_java_exceptionhandler",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
@@ -15602,7 +16576,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_unexpected",
-      "target": "exceptionhandler",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_java_exceptionhandler",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
@@ -15846,6 +16820,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/config/SecurityConfig.java",
       "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_config_securityconfig",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/config/SecurityConfig.java",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16441,6 +17426,416 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_http_responseentity",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_web_bind_annotation_exceptionhandler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_web_method_annotation_methodargumenttypemismatchexception",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_web_bind_annotation_getmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_web_bind_annotation_requestmapping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "org_springframework_web_bind_annotation_restcontroller",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "org_springframework_web_bind_annotation_restcontroller",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "org_springframework_web_bind_annotation_requestmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_historycontroller",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "target": "org_springframework_web_bind_annotation_getmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller",
+      "target": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "target": "org_springframework_web_method_annotation_methodargumenttypemismatchexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "target": "org_springframework_http_responseentity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "target": "org_springframework_web_bind_annotation_exceptionhandler",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_malformedpage",
+      "target": "org_springframework_web_method_annotation_methodargumenttypemismatchexception",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "org_springframework_stereotype_service",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "org_springframework_transaction_annotation_transactional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "org_springframework_stereotype_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_historyservice",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_leg",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "org_springframework_transaction_annotation_transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historypage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository",
       "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
       "relation": "imports",
@@ -16458,7 +17853,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16469,7 +17864,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16479,7 +17874,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16489,7 +17884,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -16500,7 +17895,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -16511,7 +17906,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16521,7 +17916,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -16532,7 +17927,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16542,7 +17937,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L24",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16552,7 +17947,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16562,7 +17957,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -16573,7 +17968,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16583,7 +17978,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -16594,7 +17989,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16604,7 +17999,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L39",
+      "source_location": "L40",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -16615,7 +18010,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16625,7 +18020,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16635,7 +18030,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16645,7 +18040,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -16656,7 +18051,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L58",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16666,8 +18061,39 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L63",
+      "source_location": "L64",
       "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_historycount",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_history",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_history",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_leg",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
+      "source_location": "L82",
+      "weight": 1.0,
+      "context": "generic_arg",
       "_origin": "ast"
     },
     {
@@ -16677,7 +18103,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16688,7 +18114,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16699,7 +18125,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/transactions/LedgerRepository.java",
-      "source_location": "L55",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20292,6 +21718,556 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_springframework_jdbc_core_jdbctemplate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "org_springframework_test_context_activeprofiles",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "org_springframework_test_context_activeprofiles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "org_springframework_jdbc_core_jdbctemplate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L36",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_java_mockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_fixture",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_rejected",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L96",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L131",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L148",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L148",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L170",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_fixture",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_rejected",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_ref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L176",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_transactions_legacyparitytest",
       "target": "com_fasterxml_jackson_databind_jsonnode",
       "relation": "imports",
@@ -23245,6 +25221,244 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_e2e_history_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_src_types_account",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_src_types_historypage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_src_types_postingresult",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_src_types_transactionleg",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_errorsfor",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_units",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_historyresponse",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_login",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_detail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_assertleg",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec_login",
+      "target": "frontend_e2e_history_spec_historyresponse",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec_detail",
+      "target": "frontend_e2e_history_spec_historyresponse",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec_detail",
+      "target": "frontend_e2e_history_spec_units",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec_assertleg",
+      "target": "frontend_e2e_history_spec_units",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_errorsfor",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_detail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_historyresponse",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_e2e_history_spec",
+      "target": "frontend_e2e_history_spec_assertleg",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/history.spec.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_e2e_posting_spec",
       "target": "ref_playwright_test",
       "relation": "imports_from",
@@ -24039,7 +26253,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_transactions_movementpage",
+      "target": "frontend_src_accounts_accountdetailpage",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -24050,7 +26264,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_transfers_transferpage",
+      "target": "frontend_src_transactions_movementpage",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -24061,7 +26275,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_auth_usesession",
+      "target": "frontend_src_transfers_transferpage",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -24072,12 +26286,23 @@
     },
     {
       "source": "frontend_src_app",
+      "target": "frontend_src_auth_usesession",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
       "target": "frontend_src_auth_usesession_sessionprovider",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24088,7 +26313,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24098,7 +26323,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24108,7 +26333,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24118,7 +26343,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24129,7 +26354,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24140,7 +26365,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L46",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24195,6 +26420,126 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/HomePage.tsx",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_types_account",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_accounts_accountsapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_accounts_accountsapi_getaccount",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_transactions_activitylist",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_accounts_accountdetailpage_units",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage",
+      "target": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "target": "frontend_src_accounts_accountdetailpage_units",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24677,11 +27022,32 @@
     },
     {
       "source": "frontend_src_accounts_dashboardpage_test",
-      "target": "frontend_src_accounts_dashboardpage_test_setup",
+      "target": "frontend_src_accounts_dashboardpage_test_mockdashboard",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
       "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage_test",
+      "target": "frontend_src_accounts_dashboardpage_test_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage_test_mockdashboard",
+      "target": "frontend_src_accounts_dashboardpage_test_response",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24692,7 +27058,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
-      "source_location": "L22",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage_test",
+      "target": "frontend_src_accounts_dashboardpage_test_mockdashboard",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24703,7 +27080,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
-      "source_location": "L31",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24714,7 +27091,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
-      "source_location": "L32",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24821,11 +27198,33 @@
     },
     {
       "source": "frontend_src_accounts_dashboardpage",
+      "target": "frontend_src_transactions_activitylist",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage",
       "target": "frontend_src_accounts_dashboardpage_units",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24835,7 +27234,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24845,7 +27244,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24855,7 +27254,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L47",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage_dashboardpage",
+      "target": "frontend_src_accounts_dashboardpage_dashboardpage_clearfilters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/DashboardPage.tsx",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24866,7 +27275,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L67",
+      "source_location": "L75",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26128,6 +28537,437 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "ref_testing_library_user_event",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_api_session_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_types_account",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_types_historypage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_types_transactionleg",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_identity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_account",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_legs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_response",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_history",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test_setup",
+      "target": "frontend_src_transactions_activitylist_test_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_response",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_transactions_activitylist_test_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_types_historypage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_types_transactionleg",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_transactions_transactionsapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_transactions_transactionsapi_listhistory",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_transactions_activitylist_labels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_transactions_activitylist_units",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_activitylist_activitylist_update",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_activitylist_activitylist_submit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_activitylist_activitylist_clear",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_activitylist_activitylist_update",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_activitylist_units",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_activitylist_submit",
+      "target": "frontend_src_transactions_activitylist_activitylist_update",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_transactions_movementpage_test",
       "target": "ref_testing_library_react",
       "relation": "imports_from",
@@ -26563,6 +29403,17 @@
     },
     {
       "source": "frontend_src_transactions_transactionsapi",
+      "target": "frontend_src_types_historypage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/transactionsApi.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_transactionsapi",
       "target": "frontend_src_types_postingrequest",
       "relation": "imports",
       "context": "import",
@@ -26590,6 +29441,16 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/transactions/transactionsApi.ts",
       "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_transactionsapi",
+      "target": "frontend_src_transactions_transactionsapi_listhistory",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/transactionsApi.ts",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27218,6 +30079,16 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/types.ts",
       "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_types",
+      "target": "frontend_src_types_historypage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31260,7 +34131,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_transactions_movementpage_movementpage",
+      "target": "frontend_src_accounts_accountdetailpage_accountdetailpage",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -31271,12 +34142,23 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_transfers_transferpage_transferpage",
+      "target": "frontend_src_transactions_movementpage_movementpage",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
+      "target": "frontend_src_transfers_transferpage_transferpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31332,6 +34214,17 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/main.tsx",
       "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test",
+      "target": "frontend_src_app_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31419,7 +34312,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31430,7 +34323,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "target": "frontend_src_accounts_accountsapi_getaccount",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L25",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31452,7 +34356,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31463,7 +34367,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/DashboardPage.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31600,6 +34504,17 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_transactions_activitylist_activitylist",
+      "target": "frontend_src_transactions_transactionsapi_listhistory",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/ActivityList.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_transactions_movementpage_movementpage",
       "target": "frontend_src_accounts_accountsapi_listaccounts",
       "relation": "calls",
@@ -31629,6 +34544,17 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/transactions/transactionsApi.ts",
       "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_transactionsapi_listhistory",
+      "target": "frontend_src_api_requestjson",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/transactions/transactionsApi.ts",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31875,6 +34801,50 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller",
+      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice",
+      "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository",
       "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
       "relation": "imports",
@@ -32073,6 +35043,28 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest",
+      "target": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_transactions_legacyparitytest",
       "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
       "relation": "imports",
@@ -32170,8 +35162,8 @@
       "target": "backend_src_main_java_com_ledger_common_errorhandler_errorresponse",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/ledger/auth/SessionFilter.java",
       "source_location": "L41",
       "weight": 1.0,
@@ -32182,8 +35174,8 @@
       "target": "backend_src_main_java_com_ledger_common_errorhandler_errorresponse",
       "relation": "calls",
       "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/ledger/config/SecurityConfig.java",
       "source_location": "L51",
       "weight": 1.0,
@@ -32502,6 +35494,150 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "target": "backend_src_main_java_com_ledger_auth_registrationrequest_registrationrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_loginrequest_loginrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "target": "backend_src_main_java_com_ledger_auth_loginrequest_loginrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest_realnativeactionsmatchbalancesrejectionsandcompletephysicalhistory",
       "target": "backend_src_main_java_com_ledger_auth_registrationrequest_registrationrequest",
       "relation": "calls",
@@ -32707,13 +35843,25 @@
     },
     {
       "source": "frontend_src_app_protectedhome",
+      "target": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_protectedhome",
       "target": "frontend_src_transfers_transferpage_transferpage",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32725,7 +35873,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32737,7 +35885,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32749,7 +35897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32761,7 +35909,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32773,7 +35921,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32785,7 +35933,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32797,7 +35945,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L44",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32809,7 +35957,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountdetailpage_accountdetailpage",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/accounts/AccountDetailPage.tsx",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32845,7 +36005,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/accounts/DashboardPage.test.tsx",
-      "source_location": "L22",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_dashboardpage_dashboardpage",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/accounts/DashboardPage.tsx",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32906,6 +36078,18 @@
       "confidence_score": 1.0,
       "source_file": "frontend/src/auth/useSession.ts",
       "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_transactions_activitylist_test_setup",
+      "target": "frontend_src_transactions_activitylist_activitylist",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/transactions/ActivityList.test.tsx",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33150,6 +36334,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_detail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
       "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_lockkey",
       "relation": "calls",
@@ -33302,6 +36498,18 @@
       "confidence_score": 1.0,
       "source_file": "backend/src/test/java/com/ledger/auth/AuthenticationTest.java",
       "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "target": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder_seed",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33590,6 +36798,42 @@
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
       "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historycontroller_historycontroller_list",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryController.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_historycount",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "target": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_history",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/transactions/HistoryService.java",
+      "source_location": "L48",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34242,6 +37486,186 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_user",
+      "target": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice_register",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_rejected",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_seedstatementspreserveeveryfieldandoriginaljournalorder",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceorderliteralsearchtypesandpaginghaveindependentreadback",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_serviceownershipandvalidationdenywithoutleaks",
+      "target": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L152",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpreadbackincludesbothtransferlegsandscopedfilters",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L153",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_transactions_historytest_historytest_httpsecurityinvalidfiltersandpagingreturnexplicitstatuses",
+      "target": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest_realnativeactionsmatchbalancesrejectionsandcompletephysicalhistory",
       "target": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice_register",
       "relation": "calls",
@@ -34791,7 +38215,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
       "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice"
     },
     {
@@ -34843,8 +38280,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_lockaccount",
-      "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse"
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository_lockaccount"
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
@@ -34856,7 +38293,20 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_result",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_result"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_updated",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L93",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_updated",
       "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse"
     },
     {
@@ -34960,7 +38410,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest",
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
       "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
     },
     {
@@ -34999,7 +38462,20 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingcontroller_postingcontroller_post",
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_identity",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingcontroller_postingcontroller_post"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_authservice_identity",
+      "target": "backend_src_main_java_com_ledger_transfers_transfercontroller_transfercontroller_transfer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferController.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transfercontroller_transfercontroller_transfer",
       "_tgt": "backend_src_main_java_com_ledger_auth_authservice_identity"
     },
     {
@@ -35077,8 +38553,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest",
-      "_tgt": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice"
+      "_src": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
@@ -35090,7 +38566,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest",
+      "_src": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
       "_tgt": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice"
     },
     {
@@ -35298,8 +38787,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_bearer",
-      "_tgt": "backend_src_main_java_com_ledger_auth_userresponse_userresponse"
+      "_src": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_bearer"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
@@ -35311,7 +38800,46 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_user",
+      "_src": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_user"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_account",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L58",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_account",
+      "_tgt": "backend_src_main_java_com_ledger_auth_userresponse_userresponse"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_bearer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L41",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_bearer",
+      "_tgt": "backend_src_main_java_com_ledger_auth_userresponse_userresponse"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_user",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L37",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_user",
       "_tgt": "backend_src_main_java_com_ledger_auth_userresponse_userresponse"
     },
     {
@@ -35337,47 +38865,21 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_error",
+      "_src": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_error"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_error",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L114",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_error",
       "_tgt": "backend_src_main_java_com_ledger_common_apiexception_apiexception"
-    },
-    {
-      "source": "exceptionhandler",
-      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_malformed",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
-      "source_location": "L29",
-      "weight": 1.0,
-      "context": "attribute",
-      "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_malformed",
-      "_tgt": "exceptionhandler"
-    },
-    {
-      "source": "exceptionhandler",
-      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_unexpected",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
-      "source_location": "L34",
-      "weight": 1.0,
-      "context": "attribute",
-      "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_unexpected",
-      "_tgt": "exceptionhandler"
-    },
-    {
-      "source": "exceptionhandler",
-      "target": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_validation",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
-      "source_location": "L22",
-      "weight": 1.0,
-      "context": "attribute",
-      "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_validation",
-      "_tgt": "exceptionhandler"
     },
     {
       "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
@@ -35402,8 +38904,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository"
+      "_src": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
@@ -35415,7 +38917,33 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_postingservice",
+      "_src": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_postingservice"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transferservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transferservice",
       "_tgt": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository"
     },
     {
@@ -35428,8 +38956,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest"
+      "_src": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice_post"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
@@ -35441,8 +38969,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_attempt",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest"
+      "_src": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_attempt"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
@@ -35454,8 +38982,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_rejected",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest"
+      "_src": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest_rejected"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
@@ -35467,8 +38995,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice"
+      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_legacyparitytest_legacyparitytest"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
@@ -35480,7 +39008,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest",
+      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_postingtest_postingtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
       "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_postingservice"
     },
     {
@@ -35493,8 +39034,86 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_result",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_leg"
+      "_src": "backend_src_main_java_com_ledger_transactions_postingservice_leg",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_result"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_postingservice_result",
+      "target": "backend_src_main_java_com_ledger_transfers_transfercontroller_transfercontroller_transfer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferController.java",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transfercontroller_transfercontroller_transfer",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_result"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transactions_postingservice_result",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
+      "_tgt": "backend_src_main_java_com_ledger_transactions_postingservice_result"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest",
+      "target": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/transfers/TransferService.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice_transfer",
+      "_tgt": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_attempt",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L276",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_attempt",
+      "_tgt": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_rejected",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L51",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest_rejected",
+      "_tgt": "backend_src_main_java_com_ledger_transfers_transferrequest_transferrequest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice",
+      "target": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transfers/TransferTest.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest",
+      "_tgt": "backend_src_main_java_com_ledger_transfers_transferservice_transferservice"
     },
     {
       "source": "scripts_parity_py_path",
@@ -35519,15 +39138,15 @@
       "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast",
-      "_src": "scripts_parity_snapshot",
-      "_tgt": "scripts_parity_py_path"
+      "_src": "scripts_parity_py_path",
+      "_tgt": "scripts_parity_snapshot"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-01T12:54:51.227692+00:00",
+    "built_at": "2026-12-01T13:06:33.059905+00:00",
     "version": "graph_update-v1",
     "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T76digiai0000740930112621104614/developer",
     "force": true,
-    "files_scanned": 104
+    "files_scanned": 111
   }
 }

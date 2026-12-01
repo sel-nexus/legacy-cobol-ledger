@@ -26,6 +26,7 @@ public class SecurityConfig {
     @Bean public PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(12); }
     /** Apply stateless, fail-closed HTTP authorization with safe JSON errors. */
     @Bean
+    @org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication
     public SecurityFilterChain securityFilterChain(HttpSecurity http, ObjectMapper json, Environment env, AuthService auth) throws Exception {
         var cors = new CorsConfiguration();
         cors.setAllowedOrigins(Arrays.stream(env.getProperty("ledger.cors-origins", "").split(","))

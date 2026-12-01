@@ -1,5 +1,16 @@
 # Changelog
 
+## Release verification and deployment
+
+- Added separate backend/frontend container builds, nginx same-origin API proxy and SPA history fallback, explicit modern `docker-compose.yml`, and persistent PostgreSQL volume. Legacy `compose.yaml` remains available explicitly.
+- Added guarded offline demo restoration and tests proving independent customer preservation; added real application restart/retry proof.
+- Updated README with modern native/container setup, per-tier environment contracts, exact demo credentials/scenarios, safe restoration, API behavior and legacy rollback limitations.
+- Expanded security, replay corruption, field-omission and browser isolation coverage; reformatted JSX without behavior changes.
+- Final verification passed: 94 backend cases, 98 frontend cases, 32 desktop/mobile live journeys, Maven package, frontend production build and compose build. Twelve desktop/mobile images and accessibility/style/HTML evidence were inspected. Restart proof passed without duplicate movement.
+
+### Breaking changes and migration notes
+The new live application uses per-customer identities and PostgreSQL instead of shared legacy credentials and file journals. Original five accounts and eight records are imported only with explicit demo seeding, assigned to named owners; no ongoing file/database synchronization exists. New movements require UUID retry keys, and transfers are own-account only. Use the explicit modern compose filename, change local demo secrets before hosting, and stop writers before confirmed restoration. Original source/fixtures remain unchanged for parity and rollback. This fictional ledger does not claim payment-network integration or regulated-bank compliance.
+
 ## Modernization — searchable activity and statements
 
 - Added owned transaction-history API with bounded zero-based paging, literal search, type/account filters and nondisclosing ownership checks.

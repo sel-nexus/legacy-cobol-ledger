@@ -23,3 +23,4 @@ ledger:
   cors-origins: ${CORS_ALLOWED_ORIGINS:}
   seed-on-startup: ${SEED_ON_STARTUP:false}
   demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
+  demo-reset-enabled: ${DEMO_RESET_ENABLED:false}

@@ -71,6 +71,26 @@ describe('account creation', () => {
     expect(await screen.findByRole('heading', { name: label })).toBeVisible();
   });
 
+  it.each(['<script>alert(1)</script>', '<img src=x onerror=alert(1)>'])('renders returned markup %j as literal text, never executable DOM', async label => {
+    const returnedLabel = `${label}!`;
+    const returnedAccount: Account = { ...account, label: returnedLabel };
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementationOnce(async () => response(identity))
+      .mockImplementationOnce(async () => response(returnedAccount, 201));
+    const { user, container } = setup();
+    await user.type(await screen.findByLabelText('Account label'), `  ${label}  `);
+    await user.click(screen.getByRole('button', { name: /^Create account$/ }));
+    const confirmation = await screen.findByRole('region', { name: 'Created account' });
+    const heading = within(confirmation).getByRole('heading', { name: returnedLabel });
+    expect(heading).toBeVisible();
+    expect(heading.textContent).toBe(returnedLabel);
+    expect(heading.childElementCount).toBe(0);
+    expect(container.querySelectorAll('script, img, [onerror], [onload]')).toHaveLength(0);
+    expect(fetch).toHaveBeenNthCalledWith(2, expect.stringMatching(/\/accounts$/), {
+      method: 'POST', headers: { Authorization: 'Bearer creation-session', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label }),
+    });
+  });
+
   it('disables the form while pending and never fabricates a success snapshot', async () => {
     let resolve!: (value: Response) => void;
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(response(identity))

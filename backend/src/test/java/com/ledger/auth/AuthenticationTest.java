@@ -67,6 +67,71 @@ class AuthenticationTest {
         assertThat(auth.authenticate(second.token()).user()).isEqualTo(owner);
         assertThat(auth.authenticate(foreign.token()).user()).isEqualTo(foreign.user());
     }
+    /** Deny a foreign identity paired with an active session without leaking or changing either user. */
+    @Test void meRejectsMismatchedOwnerWithoutStateChanges() {
+        var owner = user();
+        var foreign = user();
+        var ownerLogin = auth.login(new LoginRequest(owner.email(), PASSWORD));
+        var foreignLogin = auth.login(new LoginRequest(foreign.email(), PASSWORD));
+        var ownerIdentity = auth.authenticate(ownerLogin.token());
+        var foreignIdentity = auth.authenticate(foreignLogin.token());
+        var usersBefore = jdbc.queryForList("select * from users where id in (?, ?) order by id", owner.id(), foreign.id());
+        var sessionsBefore = jdbc.queryForList("select * from sessions where user_id in (?, ?) order by id", owner.id(), foreign.id());
+
+        assertThatExceptionOfType(ApiException.class)
+                .isThrownBy(() -> auth.me(new AuthService.Identity(ownerIdentity.sessionId(), foreign)))
+                .withMessage("Sign in to continue.")
+                .satisfies(error -> {
+                    assertThat(error.getStatus().value()).isEqualTo(401);
+                    assertThat(error.getCode()).isEqualTo("UNAUTHENTICATED");
+                    assertThat(error.getFields()).isEmpty();
+                });
+
+        assertThat(jdbc.queryForList("select * from users where id in (?, ?) order by id", owner.id(), foreign.id()))
+                .isEqualTo(usersBefore);
+        assertThat(jdbc.queryForList("select * from sessions where user_id in (?, ?) order by id", owner.id(), foreign.id()))
+                .isEqualTo(sessionsBefore);
+        assertThat(auth.authenticate(ownerLogin.token())).isEqualTo(ownerIdentity);
+        assertThat(auth.authenticate(foreignLogin.token())).isEqualTo(foreignIdentity);
+        assertThat(auth.me(ownerIdentity)).isEqualTo(owner);
+        assertThat(auth.me(foreignIdentity)).isEqualTo(foreign);
+    }
+    /** Recheck removed and unknown session keys without recreating state or exposing a user. */
+    @Test void meRejectsRemovedAndMissingSessionsWithoutStateChanges() {
+        var owner = user();
+        var foreign = user();
+        var removedLogin = auth.login(new LoginRequest(owner.email(), PASSWORD));
+        var survivingLogin = auth.login(new LoginRequest(owner.email(), PASSWORD));
+        var foreignLogin = auth.login(new LoginRequest(foreign.email(), PASSWORD));
+        var removedIdentity = auth.authenticate(removedLogin.token());
+        var survivingIdentity = auth.authenticate(survivingLogin.token());
+        var foreignIdentity = auth.authenticate(foreignLogin.token());
+        assertThat(auth.me(removedIdentity)).isEqualTo(owner);
+        assertThat(jdbc.update("delete from sessions where id=?", removedIdentity.sessionId())).isEqualTo(1);
+        var missingSessionId = UUID.randomUUID();
+        assertThat(sessions.findById(missingSessionId)).isEmpty();
+        var usersBefore = jdbc.queryForList("select * from users where id in (?, ?) order by id", owner.id(), foreign.id());
+        var sessionsBefore = jdbc.queryForList("select * from sessions where user_id in (?, ?) order by id", owner.id(), foreign.id());
+
+        for (var identity : List.of(removedIdentity, new AuthService.Identity(missingSessionId, owner))) {
+            assertThatExceptionOfType(ApiException.class).isThrownBy(() -> auth.me(identity))
+                    .withMessage("Sign in to continue.")
+                    .satisfies(error -> {
+                        assertThat(error.getStatus().value()).isEqualTo(401);
+                        assertThat(error.getCode()).isEqualTo("UNAUTHENTICATED");
+                        assertThat(error.getFields()).isEmpty();
+                    });
+            assertThat(sessions.findById(identity.sessionId())).isEmpty();
+            assertThat(jdbc.queryForList("select * from users where id in (?, ?) order by id", owner.id(), foreign.id()))
+                    .isEqualTo(usersBefore);
+            assertThat(jdbc.queryForList("select * from sessions where user_id in (?, ?) order by id", owner.id(), foreign.id()))
+                    .isEqualTo(sessionsBefore);
+        }
+        assertThat(auth.authenticate(survivingLogin.token())).isEqualTo(survivingIdentity);
+        assertThat(auth.authenticate(foreignLogin.token())).isEqualTo(foreignIdentity);
+        assertThat(auth.me(survivingIdentity)).isEqualTo(owner);
+        assertThat(auth.me(foreignIdentity)).isEqualTo(foreign);
+    }
     /** Keep bad known and unknown credentials indistinguishable and avoid session writes. */
     @Test void badCredentialsAreGenericAndDoNotPersist() throws Exception {
         var owner = user();

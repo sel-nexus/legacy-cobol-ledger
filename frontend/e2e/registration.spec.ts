@@ -5,8 +5,10 @@ test('registers an identity and rejects a normalized duplicate after navigation'
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
-    // Chromium logs expected HTTP conflict responses; all other console errors fail.
-    if (message.type() === 'error' && !message.text().includes('409 (Conflict)')) errors.push(message.text());
+    // Exclude only the resource diagnostic for the duplicate endpoint asserted below.
+    const expectedConflict = message.text() === 'Failed to load resource: the server responded with a status of 409 (Conflict)'
+      && message.location().url.endsWith('/api/v1/auth/register');
+    if (message.type() === 'error' && !expectedConflict) errors.push(message.text());
   });
   const email = `signup-${crypto.randomUUID()}@example.com`;
   await page.goto('/');
@@ -14,12 +16,31 @@ test('registers an identity and rejects a normalized duplicate after navigation'
   await page.getByLabel('Full name').fill('Registration journey');
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill('safe-password-123');
+  let releaseRegistration!: () => void;
+  let registrationIntercepted!: () => void;
+  const registrationGate = new Promise<void>(resolve => { releaseRegistration = resolve; });
+  const registrationPending = new Promise<void>(resolve => { registrationIntercepted = resolve; });
+  await page.route('**/api/v1/auth/register', async route => {
+    registrationIntercepted();
+    await registrationGate;
+    await route.continue();
+  }, { times: 1 });
   const created = page.waitForResponse(response => response.url().endsWith('/api/v1/auth/register') && response.status() === 201);
   await page.getByRole('button', { name: 'Create profile', exact: true }).click();
+  await registrationPending;
+  try {
+    await expect(page.locator('form')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.getByRole('button', { name: 'Creating profile…', exact: true })).toBeDisabled();
+    for (const label of ['Full name', 'Email', 'Password']) {
+      await expect(page.getByLabel(label, { exact: true })).toBeDisabled();
+    }
+    await expect(page.getByRole('status')).toHaveText('Saving your profile securely…');
+  } finally { releaseRegistration(); }
   const response = await created;
   const identity = await response.json();
   expect(identity.id).toMatch(/^[0-9a-f-]{36}$/);
   await expect(page.getByRole('status')).toContainText(`Profile created for ${identity.name} (${identity.email}).`);
+  await expect(page.locator('form')).toHaveAttribute('aria-busy', 'false');
   await page.getByRole('link', { name: 'Back to Ledger' }).click();
   await page.getByRole('link', { name: 'Create your profile' }).click();
   await page.getByLabel('Full name').fill('Second identity');

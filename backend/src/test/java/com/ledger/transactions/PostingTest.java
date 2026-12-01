@@ -156,6 +156,136 @@ class PostingTest {
         assertThat(balance(account.id())).isEqualTo(100);
         assertThat(operations(owner.id())).isEqualTo(1);
     }
+    /** Compare committed account, operation and journal rows around a rejected HTTP request. */
+    private void httpRejectedWithoutWrites(UserResponse owner, String token, String retry, String body,
+                                           int expectedStatus, String expectedCode, String expectedMessage) throws Exception {
+        var balances = jdbc.queryForList("select * from accounts where owner_id=? order by id", owner.id());
+        var saved = jdbc.queryForList("select * from operations where owner_id=? order by id", owner.id());
+        var history = jdbc.queryForList("select * from journal where owner_id=? order by id", owner.id());
+        var response = mvc.perform(post("/api/v1/transactions").header("Authorization", token).header("Idempotency-Key", retry)
+                .contentType("application/json").content(body))
+                .andExpect(status().is(expectedStatus)).andExpect(content().contentTypeCompatibleWith("application/json"))
+                .andReturn().getResponse().getContentAsString();
+        var error = json.readTree(response);
+        assertThat(error.isObject()).as(body).isTrue();
+        assertThat(error.size()).as(body).isEqualTo(3);
+        assertThat(error.path("code").asText()).as(body).isEqualTo(expectedCode);
+        assertThat(error.path("message").asText()).as(body).isEqualTo(expectedMessage);
+        assertThat(error.path("fields").isObject()).as(body).isTrue();
+        if (expectedCode.equals("VALIDATION_ERROR") || expectedCode.equals("INVALID_AMOUNT")) {
+            assertThat(error.path("fields").size()).as(body).isEqualTo(1);
+            error.path("fields").fieldNames().forEachRemaining(field -> {
+                assertThat(field).isIn("accountId", "type", "amount", "reference");
+                assertThat(error.path("fields").path(field).asText()).isIn("must not be null", "Choose an account.",
+                        "Choose DEPOSIT or WITHDRAW.", "Use a positive decimal amount with at most two decimal places.",
+                        "Use 1–24 ASCII letters, digits, underscores or hyphens.", "Use 0.01–9999999999.99 units.");
+            });
+        } else {
+            assertThat(error.path("fields").size()).as(body).isZero();
+        }
+        assertThat(jdbc.queryForList("select * from accounts where owner_id=? order by id", owner.id())).as(body).isEqualTo(balances);
+        assertThat(jdbc.queryForList("select * from operations where owner_id=? order by id", owner.id())).as(body).isEqualTo(saved);
+        assertThat(jdbc.queryForList("select * from journal where owner_id=? order by id", owner.id())).as(body).isEqualTo(history);
+    }
+    /** Omit and independently mistype every required field through authenticated real-database HTTP. */
+    @Test void eachRequiredPostingFieldRejectsOmissionAndEveryNonStringJsonTypeWithoutWrites() throws Exception {
+        var owner = user();
+        var account = accounts.create(owner, new CreateAccountRequest("Field matrix"));
+        String token = bearer(owner);
+        for (String field : List.of("accountId", "type", "amount", "reference")) {
+            var omitted = json.valueToTree(new PostingRequest(account.id(), "DEPOSIT", "1", ref()));
+            ((com.fasterxml.jackson.databind.node.ObjectNode) omitted).remove(field);
+            httpRejectedWithoutWrites(owner, token, key(), json.writeValueAsString(omitted), 400,
+                    "VALIDATION_ERROR", "Check the highlighted fields.");
+            for (String replacement : List.of("1", "true", "[]", "{}", "null")) {
+                var mistyped = (com.fasterxml.jackson.databind.node.ObjectNode) json.valueToTree(
+                        new PostingRequest(account.id(), "DEPOSIT", "1", ref()));
+                mistyped.set(field, json.readTree(replacement));
+                boolean isNull = replacement.equals("null");
+                httpRejectedWithoutWrites(owner, token, key(), json.writeValueAsString(mistyped), 400,
+                        isNull ? "VALIDATION_ERROR" : "INVALID_JSON",
+                        isNull ? "Check the highlighted fields." : "Provide a valid JSON object.");
+            }
+        }
+        assertThat(balance(account.id())).isZero();
+        assertThat(operations(owner.id())).isZero();
+    }
+    /** Bound input and reject executable-looking text without echoing it or modifying ledger rows. */
+    @Test void postingBoundsAndSecurityTextHaveSafeHttpErrorsAndNoWrites() throws Exception {
+        var owner = user();
+        var account = accounts.create(owner, new CreateAccountRequest("Security matrix"));
+        String token = bearer(owner);
+        Map<String, List<String>> invalid = Map.of(
+                "accountId", List.of("", "x".repeat(41), "' OR 1=1 --", "<script>alert(1)</script>", "../../etc/passwd"),
+                "type", List.of("", "DEPOSIT ", "TRANSFER", "' OR 1=1 --", "<script>alert(1)</script>", "../../etc/passwd"),
+                "amount", List.of("", "10000000000", "9999999999.999", "1e2", "-1", " 1", "1+1", "' OR 1=1 --", "<script>alert(1)</script>", "../../etc/passwd"),
+                "reference", List.of("", "x".repeat(25), "' OR 1=1 --", "<script>alert(1)</script>", "../../etc/passwd"));
+        for (var entry : invalid.entrySet()) {
+            for (String value : entry.getValue()) {
+                var body = (com.fasterxml.jackson.databind.node.ObjectNode) json.valueToTree(
+                        new PostingRequest(account.id(), "DEPOSIT", "1", ref()));
+                body.put(entry.getKey(), value);
+                httpRejectedWithoutWrites(owner, token, key(), json.writeValueAsString(body), 400,
+                        "VALIDATION_ERROR", "Check the highlighted fields.");
+            }
+        }
+        for (String amount : List.of("0", "0.00")) {
+            httpRejectedWithoutWrites(owner, token, key(), json.writeValueAsString(
+                    new PostingRequest(account.id(), "DEPOSIT", amount, ref())), 400,
+                    "INVALID_AMOUNT", "Use a positive amount within the ledger limit.");
+        }
+        // These SQL-looking identifiers satisfy the documented ASCII syntax: look them up literally, not as SQL.
+        for (String identifier : List.of("OR_1_1--", "UNION_SELECT", "x".repeat(40))) {
+            assertThat(jdbc.queryForObject("select count(*) from accounts where id=?", Integer.class, identifier)).isZero();
+            httpRejectedWithoutWrites(owner, token, key(), json.writeValueAsString(
+                    new PostingRequest(identifier, "DEPOSIT", "1", ref())), 404,
+                    "ACCOUNT_NOT_FOUND", "Account not found.");
+        }
+        assertThat(balance(account.id())).isZero();
+        assertThat(operations(owner.id())).isZero();
+    }
+    /** Corrupt only a real persisted result's typed value and prove retry fails safely without reposting. */
+    @Test void unreadableStoredPostingResultFailsSafelyWithoutSecondMovement() throws Exception {
+        var owner = user();
+        var account = accounts.create(owner, new CreateAccountRequest("Unreadable replay"));
+        String token = bearer(owner), retry = key();
+        var request = new PostingRequest(account.id(), "DEPOSIT", "1.00", ref());
+        String body = json.writeValueAsString(request);
+        mvc.perform(post("/api/v1/transactions").header("Authorization", token).header("Idempotency-Key", retry)
+                .contentType("application/json").content(body)).andExpect(status().isCreated());
+        UUID retryId = UUID.fromString(retry);
+        String original = jdbc.queryForObject("select result::text from operations where owner_id=? and idempotency_key=?",
+                String.class, owner.id(), retryId);
+        var corrupted = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(original);
+        ((com.fasterxml.jackson.databind.node.ObjectNode) corrupted.path("transactions").get(0)).put("amountCents", "not-a-number");
+        String invalidResult = json.writeValueAsString(corrupted);
+        try {
+            assertThat(jdbc.update("update operations set result=cast(? as jsonb) where owner_id=? and idempotency_key=?",
+                    invalidResult, owner.id(), retryId)).isEqualTo(1);
+            String stored = jdbc.queryForObject("select result::text from operations where owner_id=? and idempotency_key=?",
+                    String.class, owner.id(), retryId);
+            assertThat(json.readTree(stored)).isEqualTo(corrupted);
+            assertThatThrownBy(() -> posting.post(owner.id(), retry, request))
+                    .isInstanceOf(IllegalStateException.class).hasMessage("Stored posting response is unreadable.")
+                    .hasCauseInstanceOf(com.fasterxml.jackson.core.JsonProcessingException.class);
+            for (int attempt = 0; attempt < 2; attempt++) {
+                httpRejectedWithoutWrites(owner, token, retry, body, 500, "INTERNAL_ERROR",
+                        "Unable to complete the request. Try again later.");
+            }
+            assertThat(balance(account.id())).isEqualTo(100);
+            assertThat(operations(owner.id())).isEqualTo(1);
+            assertThat(jdbc.queryForObject("select count(*) from journal where owner_id=?", Integer.class, owner.id())).isEqualTo(1);
+            assertThat(jdbc.queryForObject("select amount_cents from journal where account_id=?", Long.class, account.id())).isEqualTo(100);
+        } finally {
+            jdbc.update("update operations set result=cast(? as jsonb) where owner_id=? and idempotency_key=?",
+                    original, owner.id(), retryId);
+        }
+        mvc.perform(post("/api/v1/transactions").header("Authorization", token).header("Idempotency-Key", retry)
+                .contentType("application/json").content(body)).andExpect(status().isCreated()).andExpect(content().json(original, true));
+        assertThat(balance(account.id())).isEqualTo(100);
+        assertThat(operations(owner.id())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("select count(*) from journal where owner_id=?", Integer.class, owner.id())).isEqualTo(1);
+    }
     /** Verify key validation and frozen, overdraft and capacity conflicts through authenticated HTTP. */
     @Test void httpBusinessConflictsAndKeyValidationHaveExplicitStatusesAndNoExtraHistory() throws Exception {
         var owner = user();
