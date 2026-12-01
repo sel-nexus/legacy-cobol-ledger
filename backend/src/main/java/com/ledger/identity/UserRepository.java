@@ -27,4 +27,16 @@ public class UserRepository {
             (row, index) -> new User(row.getObject("id", UUID.class), row.getString("name"), row.getString("email")),
             email).stream().findFirst();
     }
+    /** Read credentials internally without returning hashes through an API DTO. */
+    public Optional<Credentials> credentials(String email) {
+        return jdbc.query("SELECT id, name, email, password_hash FROM users WHERE email = ?",
+            (row, index) -> new Credentials(new User(row.getObject("id", UUID.class), row.getString("name"),
+                row.getString("email")), row.getString("password_hash")), email).stream().findFirst();
+    }
+    /** Keep credential material internal and redact diagnostic string output. */
+    public record Credentials(User user, String hash) {
+        /** Avoid accidental password-hash disclosure. */
+        @Override public String toString() { return "Credentials[redacted]"; }
+    }
 }
+

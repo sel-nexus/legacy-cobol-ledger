@@ -1,7 +1,12 @@
 /** Own the single browser router and quiet public Ledger shell. */
-import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import HomePage from './HomePage';
 import SignupPage from './identity/SignupPage';
+import LoginPage from './identity/LoginPage';
+import { useEffect, useState } from 'react';
+import { ApiError, me, logout } from './api';
+import { getToken, subscribeSession } from './identity/session';
+import type { User } from './types';
 
 /** Route home and registration while keeping unimplemented features out of the interface. */
 export default function App() {
@@ -14,17 +19,84 @@ export default function App() {
           <nav aria-label="Main navigation">
             <NavLink to="/" end>Home</NavLink>
             <NavLink to="/signup">Sign up</NavLink>
+            <NavLink to="/login">Sign in</NavLink>
+            <NavLink to="/dashboard">Your profile</NavLink>
           </nav>
         </header>
         <main id="main" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/signup" element={<SignupPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/dashboard" element={<SessionHome />} />
             <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
         <footer className="site-footer">Ledger · Clear records, considered decisions.</footer>
       </div>
     </BrowserRouter>
+  );
+}
+
+/** Verify browser access before showing the owner's identity, never fabricated financial data. */
+function SessionHome() {
+  const navigate = useNavigate();
+  const [token, setToken] = useState(getToken);
+  const [user, setUser] = useState<User | null>(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [attempt, setAttempt] = useState(0);
+  const [signingOut, setSigningOut] = useState(false);
+  useEffect(() => subscribeSession(() => { setUser(null); setToken(getToken()); }), []);
+  useEffect(() => {
+    let active = true;
+    setUser(null);
+    setError('');
+    setLoading(true);
+    if (token) {
+      me().then(owner => { if (active && getToken() === token) setUser(owner); })
+        .catch(failure => {
+          if (active && !(failure instanceof ApiError && failure.status === 401)) {
+            setError(failure instanceof Error ? failure.message : 'Unable to verify your session.');
+          }
+        }).finally(() => { if (active) setLoading(false); });
+    } else setLoading(false);
+    return () => { active = false; };
+  }, [token, attempt]);
+  /** Revoke remote access and clear browser state even when the server cannot be reached. */
+  async function signOut() {
+    setSigningOut(true);
+    let feedback = '';
+    try { await logout(); }
+    catch (failure) {
+      feedback = 'Browser access cleared. Remote revocation could not be confirmed. ' +
+        (failure instanceof Error ? failure.message : 'Please try again later.');
+    } finally {
+      setUser(null);
+      setSigningOut(false);
+      navigate('/login', { replace: true, state: { feedback } });
+    }
+  }
+  if (!token) return <Navigate to="/login" replace />;
+  return (
+    <section className="home" aria-labelledby="session-title">
+      <p className="eyebrow">Private profile</p>
+      <h1 id="session-title">Your session</h1>
+      {loading && <p role="status">Verifying your session…</p>}
+      {error && (
+        <div>
+          <p className="error" role="alert">{error}</p>
+          <button className="button" onClick={() => setAttempt(value => value + 1)}>Try again</button>
+        </div>
+      )}
+      {user && (
+        <div>
+          <h2>Welcome, {user.name}.</h2>
+          <p>Signed in as <strong>{user.email}</strong>.</p>
+          <p className="help">Your registered identity is verified. Sign out to revoke this tab’s access.</p>
+        </div>
+      )}
+      <button className="button" onClick={signOut} disabled={signingOut}>{signingOut ? 'Signing out…' : 'Sign out'}</button>
+    </section>
   );
 }

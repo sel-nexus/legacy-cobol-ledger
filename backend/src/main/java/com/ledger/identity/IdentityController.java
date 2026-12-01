@@ -1,6 +1,7 @@
 package com.ledger.identity;
 
 import jakarta.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,4 +20,19 @@ public class IdentityController {
     public ResponseEntity<User> register(@Valid @RequestBody RegistrationRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(identity.register(request));
     }
+    /** Issue a revocable session for valid credentials. */
+    @PostMapping("/login")
+    public IdentityService.LoginResponse login(@Valid @RequestBody LoginRequest request) {
+        return identity.login(request);
+    }
+    /** Return only the owner verified by the authentication filter. */
+    @GetMapping("/me")
+    public User me(HttpServletRequest request) { return (User) request.getAttribute(AuthFilter.USER_ATTRIBUTE); }
+    /** Revoke the current bearer session. */
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(HttpServletRequest request) {
+        identity.logout((String) request.getAttribute(AuthFilter.TOKEN_ATTRIBUTE));
+        return ResponseEntity.noContent().build();
+    }
 }
+

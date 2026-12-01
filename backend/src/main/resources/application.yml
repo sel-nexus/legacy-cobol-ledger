@@ -16,3 +16,5 @@ ledger:
   database-password: ${DB_PASSWORD}
   database-schema: ${DB_SCHEMA:public}
   cors-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+  session-ttl-seconds: ${SESSION_TTL_SECONDS:28800}
