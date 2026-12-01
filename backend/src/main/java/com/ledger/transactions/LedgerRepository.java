@@ -37,8 +37,12 @@ public class LedgerRepository {
     }
     /** Reserve a global reference using database uniqueness without aborting on a duplicate. */
     public boolean insertOperation(UUID id, UUID owner, UUID key, PostingRequest request, String fingerprint) {
+        return insertOperation(id, owner, key, request.reference(), request.type(), fingerprint);
+    }
+    /** Reserve a typed operation in the shared posting/transfer reference and key namespace. */
+    public boolean insertOperation(UUID id, UUID owner, UUID key, String reference, String type, String fingerprint) {
         return jdbc.update("insert into operations(id,owner_id,reference,type,idempotency_key,fingerprint,result) values (?,?,?,?,?,?,cast('{}' as jsonb)) on conflict do nothing",
-                id, owner, request.reference(), request.type(), key, fingerprint) == 1;
+                id, owner, reference, type, key, fingerprint) == 1;
     }
     /** Update the locked snapshot on the same connection as its operation and journal. */
     public void balance(UUID owner, String account, long cents) {
@@ -48,8 +52,12 @@ public class LedgerRepository {
     }
     /** Append one completed leg and return its physical journal sequence. */
     public long journal(UUID operation, UUID owner, PostingRequest request, long cents, LocalDate date, long balance) {
+        return journal(operation, owner, request.accountId(), request.type(), cents, date, balance);
+    }
+    /** Append a linked leg without coercing transfer fields into a posting request. */
+    public long journal(UUID operation, UUID owner, String account, String type, long cents, LocalDate date, long balance) {
         return jdbc.queryForObject("insert into journal(operation_id,owner_id,account_id,type,amount_cents,date,balance_after_cents) values (?,?,?,?,?,?,?) returning id",
-                Long.class, operation, owner, request.accountId(), request.type(), cents, java.sql.Date.valueOf(date), balance);
+                Long.class, operation, owner, account, type, cents, java.sql.Date.valueOf(date), balance);
     }
     /** Complete the durable response before the transaction may commit. */
     public void result(UUID operation, String json) {

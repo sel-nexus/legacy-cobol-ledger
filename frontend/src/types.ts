@@ -32,3 +32,6 @@ export interface TransactionLeg {
 }
 /** Confirm the committed movement and updated owned snapshots. */
 export interface PostingResult { reference: string; transactions: TransactionLeg[]; accounts: Account[] }
+
+/** Move exact decimal text between two distinct server-owned accounts. */
+export interface TransferRequest { sourceAccountId: string; destinationAccountId: string; amount: string; reference: string }

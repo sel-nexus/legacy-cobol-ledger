@@ -1,5 +1,15 @@
 # Changelog
 
+## Modernization — atomic own-account transfers
+
+- Added owned-account transfer API and form with distinct source/destination validation and protections for frozen states, insufficient funds and destination balance capacity.
+- Locks both accounts in stable order; one PostgreSQL transaction updates both balances, one globally unique operation reference, two linked history legs and its durable replay result.
+- Shares the persistent retry-key namespace with deposits/withdrawals while preventing cross-endpoint fingerprint collisions.
+- Added transfer confirmation showing both balances and linked legs, retained key/body after ambiguous failures, and working dashboard navigation.
+- Verified eight transfer cases plus nine posting/parity regression cases, 25 transfer UI and eight dashboard cases, and strict TypeScript/Vite build. Live E2E specs remain deferred until final testing.
+
+Transfers are restricted to accounts owned by the signed-in user. Searchable history views remain the final feature slice.
+
 ## Modernization — atomic deposits and withdrawals
 
 - Added authenticated posting API, exact integer-cent arithmetic, frozen/overdraft/capacity protection, globally unique case-sensitive references and PostgreSQL-backed retry fingerprints/results retained indefinitely.
