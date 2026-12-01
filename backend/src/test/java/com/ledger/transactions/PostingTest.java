@@ -128,10 +128,11 @@ class PostingTest {
         service.post(owner.id(), new MovementRequest(account,"WITHDRAW","0.01","Ab_9-abcdefghijklmnopqrs",UUID.randomUUID().toString()));
         balance(account,"101.19"); assertThat(count()).isEqualTo(2);
     }
-    /** Reject null input, missing authority, blank/oversized keys and unsupported transfers. */
+    /** Reject null input, missing authority, blank/oversized keys and missing transfer destination. */
     @Test void rejectsInvalidBusinessInputs() {
         rejects(null,400);
         for (String key : new String[]{null,""," ","x".repeat(101)}) rejects(new MovementRequest(account,"DEPOSIT","1","valid",key),400);
+        // A transfer without destination is malformed, not an unavailable operation.
         rejects(new MovementRequest(account,"TRANSFER","1","valid","key"),400);
         rejects(new MovementRequest(account,null,"1","valid","key"),400);
         rejects(new MovementRequest(account,"DEPOSIT",null,"valid","key"),400);

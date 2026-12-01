@@ -12,6 +12,7 @@ export default function MovementPage() {
   const [params] = useSearchParams();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [accountId, setAccountId] = useState('');
+  const [destinationId, setDestinationId] = useState('');
   const [type, setType] = useState<MovementRequest['type']>('DEPOSIT');
   const [amount, setAmount] = useState('');
   const [reference, setReference] = useState('');
@@ -46,16 +47,17 @@ export default function MovementPage() {
     if (submitting.current || result) return;
     const invalid: Record<string, string> = {};
     if (!accounts.some(item => item.id === accountId)) invalid.accountId = 'Choose one of your accounts.';
+    if (type === 'TRANSFER' && (!accounts.some(item => item.id === destinationId) || destinationId === accountId)) invalid.destinationId = 'Choose a different owned destination account.';
     if (moneyCents(amount) === null) invalid.amount = 'Enter a positive amount up to 9999999999.99 with at most two decimal places.';
     if (!/^[A-Za-z0-9_-]{1,24}$/.test(reference)) invalid.reference = 'Use 1–24 ASCII letters, digits, underscores or hyphens.';
     setErrors(invalid); setError('');
     if (Object.keys(invalid).length) return;
-    if (!intent.current) intent.current = { accountId, type, amount, reference, requestKey: crypto.randomUUID() };
+    if (!intent.current) intent.current = { accountId, ...(type === 'TRANSFER' ? { destinationId } : {}), type, amount, reference, requestKey: crypto.randomUUID() };
     submitting.current = true; setPending(true);
     try {
       const saved = await postMovement(intent.current);
       setResult(saved); setUncertain(false);
-      setAccounts(items => items.map(item => item.id === saved.accountId ? { ...item, balance: saved.balances[item.id] } : item));
+      setAccounts(items => items.map(item => saved.balances[item.id] !== undefined ? { ...item, balance: saved.balances[item.id] } : item));
     } catch (failure) {
       const knownRejection = failure instanceof ApiError && [400, 401, 404, 409, 422].includes(failure.status);
       setUncertain(!knownRejection);
@@ -68,7 +70,7 @@ export default function MovementPage() {
     <section className="signup movement" aria-labelledby="movement-title">
       <div className="auth-intro">
         <p className="eyebrow">Money movement</p>
-        <h1 id="movement-title">Deposit or withdraw.</h1>
+        <h1 id="movement-title">Deposit, withdraw or transfer.</h1>
         <p>Exact amounts. A unique reference. A clear record of every successful posting.</p>
         <Link to="/dashboard">Return to accounts</Link>
       </div>
@@ -91,7 +93,7 @@ export default function MovementPage() {
             <fieldset disabled={pending || !!result}>
               <label htmlFor="movement-account">Account</label>
               <select id="movement-account" value={accountId} aria-required="true" aria-invalid={!!errors.accountId}
-                aria-describedby={errors.accountId ? 'account-error' : undefined} onChange={event => { edit(); setAccountId(event.target.value); }}>
+                aria-describedby={errors.accountId ? 'account-error' : undefined} onChange={event => { edit(); setAccountId(event.target.value); setDestinationId(''); }}>
                 {accounts.map(item => <option key={item.id} value={item.id}>{item.id} · {item.name} · {item.status}</option>)}
               </select>
               {errors.accountId && <p id="account-error" className="error" role="alert">{errors.accountId}</p>}
@@ -100,7 +102,25 @@ export default function MovementPage() {
               <select id="movement-type" value={type} aria-required="true" onChange={event => { edit(); setType(event.target.value as MovementRequest['type']); }}>
                 <option value="DEPOSIT">Deposit</option>
                 <option value="WITHDRAW">Withdraw</option>
+                <option value="TRANSFER">Transfer</option>
               </select>
+              {type === 'TRANSFER' && (
+                <>
+                  <label htmlFor="movement-destination">Destination account</label>
+                  <select id="movement-destination" value={destinationId} aria-required="true" aria-invalid={!!errors.destinationId}
+                    aria-describedby={errors.destinationId ? 'destination-error' : 'destination-help'}
+                    onChange={event => { edit(); setDestinationId(event.target.value); }}>
+                    <option value="">Choose destination</option>
+                    {accounts.filter(item => item.id !== accountId).map(item => (
+                      <option key={item.id} value={item.id}>{item.id} · {item.name} · {item.status}</option>
+                    ))}
+                  </select>
+                  <p id="destination-help" className="help">Transfer only between your distinct accounts. Both must be active.</p>
+                  {accounts.find(item => item.id === destinationId) && <p className="help">Destination balance: {accounts.find(item => item.id === destinationId)!.balance}</p>}
+                  {errors.destinationId && <p id="destination-error" className="error" role="alert">{errors.destinationId}</p>}
+                  {accounts.length < 2 && <Link to="/accounts/new">Create a destination account</Link>}
+                </>
+              )}
               <label htmlFor="movement-amount">Amount</label>
               <input id="movement-amount" inputMode="decimal" value={amount} aria-required="true" aria-invalid={!!errors.amount}
                 aria-describedby={errors.amount ? 'amount-error' : 'amount-help'} onChange={event => { edit(); setAmount(event.target.value); }} />
@@ -118,9 +138,11 @@ export default function MovementPage() {
             {result && (
               <div role="status" aria-live="polite">
                 <h2>Posting confirmed</h2>
-                <p>{result.type === 'DEPOSIT' ? 'Deposit' : 'Withdrawal'} of {result.amount} · {result.status}</p>
+                <p>{result.type === 'DEPOSIT' ? 'Deposit' : result.type === 'TRANSFER' ? 'Transfer' : 'Withdrawal'} of {result.amount} · {result.status}</p>
                 <p>Reference: <strong>{result.reference}</strong></p>
-                <p>Account balance: <strong>{result.balances[result.accountId]}</strong></p>
+                {result.type === 'TRANSFER' && <p>Source: {result.accountId} → Destination: {result.destinationId}</p>}
+                {result.type === 'TRANSFER' && <p>Destination balance: <strong>{result.balances[result.destinationId!]}</strong></p>}
+                <p>{result.type === 'TRANSFER' ? 'Source balance' : 'Account balance'}: <strong>{result.balances[result.accountId]}</strong></p>
                 <p className="help">{result.date} · Saved result; a retry returns this original balance snapshot.</p>
                 <Link to="/dashboard">Return to dashboard</Link>
                 <button className="button button-quiet" type="button" onClick={() => { edit(); setAmount(''); setReference(''); }}>New posting</button>

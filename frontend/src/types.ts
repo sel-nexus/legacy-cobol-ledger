@@ -21,7 +21,8 @@ export interface Account {
 /** Submit exact posting intent; retain the key for uncertain unchanged retries. */
 export interface MovementRequest {
   accountId: string;
-  type: 'DEPOSIT' | 'WITHDRAW';
+  destinationId?: string | null;
+  type: 'DEPOSIT' | 'WITHDRAW' | 'TRANSFER';
   amount: string;
   reference: string;
   requestKey: string;
@@ -30,7 +31,8 @@ export interface MovementRequest {
 export interface Movement {
   id: string;
   accountId: string;
-  type: 'DEPOSIT' | 'WITHDRAW';
+  destinationId?: string | null;
+  type: 'DEPOSIT' | 'WITHDRAW' | 'TRANSFER';
   amount: string;
   reference: string;
   status: 'SUCCESS';

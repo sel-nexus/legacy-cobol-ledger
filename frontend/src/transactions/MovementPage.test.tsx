@@ -60,7 +60,7 @@ describe('MovementPage', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
     await screen.findByText('Posting confirmed');
     expect(postings[0]).toMatchObject({ accountId: 'A1002', type: 'WITHDRAW' });
-    expect(screen.queryByRole('option', { name: 'Transfer' })).not.toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Transfer' })).toBeInTheDocument();
   });
   it('ignores foreign URL selection and validates missing fields', async () => {
     const user = setup('/transactions/new?accountId=foreign'); await screen.findByLabelText('Account');
@@ -158,4 +158,56 @@ describe('MovementPage', () => {
     await screen.findByRole('alert'); await user.click(screen.getByRole('button', { name: 'Reload accounts' }));
     await waitFor(() => expect(screen.getByLabelText('Account')).toBeEnabled());
   });
+  it('requires a distinct owned destination and excludes the source option', async () => {
+    const user = setup(); await fill(user);
+    await user.selectOptions(screen.getByLabelText('Posting type'), 'TRANSFER');
+    expect(screen.getByLabelText('Destination account').querySelector('option[value="A1001"]')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('different owned destination');
+    expect(postings).toHaveLength(0);
+  });
+  it('confirms both transfer balances and disables destination edits while waiting', async () => {
+    let finish!: (response: Response) => void;
+    send = () => new Promise(resolve => { finish = resolve; });
+    const user = setup(); await fill(user);
+    await user.selectOptions(screen.getByLabelText('Posting type'), 'TRANSFER');
+    await user.selectOptions(screen.getByLabelText('Destination account'), 'A1002');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(screen.getByLabelText('Destination account')).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Waiting for the ledger');
+    const input = postings[0];
+    finish(new Response(JSON.stringify({ id: 'transfer', ...input, amount: '1.00', status: 'SUCCESS',
+      date: '2026-01-01', createdAt: '2026-01-01T00:00:00Z', balances: { A1001: '99.00', A1002: '51.00' } }), { status: 201 }));
+    await screen.findByText('Posting confirmed');
+    expect(screen.getByText('99.00')).toBeVisible(); expect(screen.getByText('51.00')).toBeVisible();
+    expect(screen.getByText(/Source: A1001/)).toHaveTextContent('Destination: A1002');
+    expect(input).toMatchObject({ type: 'TRANSFER', destinationId: 'A1002' });
+  });
+  it.each(['frozen destination', 'insufficient funds', 'balance limit'])('shows transfer rejection for %s without changing either balance', async message => {
+    send = async () => new Response(JSON.stringify({ message, errors: {} }), { status: 422 });
+    const user = setup(); await fill(user);
+    await user.selectOptions(screen.getByLabelText('Posting type'), 'TRANSFER');
+    await user.selectOptions(screen.getByLabelText('Destination account'), 'A1002');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    expect(screen.getByText(/Current balance: 100.00/)).toBeVisible();
+    expect(screen.getByText('Destination balance: 50.00')).toBeVisible();
+    expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
+    expect(postings).toHaveLength(1);
+  });
+  it('replays an uncertain transfer only explicitly and invalidates its key after destination edits', async () => {
+    send = async () => { throw new TypeError('offline'); };
+    const user = setup(); await fill(user);
+    await user.selectOptions(screen.getByLabelText('Posting type'), 'TRANSFER');
+    await user.selectOptions(screen.getByLabelText('Destination account'), 'A1002');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    expect(postings).toHaveLength(1);
+    await user.click(screen.getByRole('button', { name: 'Retry unchanged posting' })); await screen.findByRole('alert');
+    expect(postings[1]).toEqual(postings[0]);
+    await user.selectOptions(screen.getByLabelText('Destination account'), '');
+    await user.selectOptions(screen.getByLabelText('Destination account'), 'A1002');
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' })); await screen.findByRole('alert');
+    expect(postings[2].requestKey).not.toEqual(postings[0].requestKey);
+  });
+
 });

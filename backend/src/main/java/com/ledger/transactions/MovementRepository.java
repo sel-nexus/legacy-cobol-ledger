@@ -29,9 +29,9 @@ public class MovementRepository {
     }
     /** Insert the successful journal and original response; database constraints arbitrate reference races. */
     public void insert(UUID owner, MovementRequest request, String hash, Movement movement) {
-        jdbc.update("INSERT INTO transactions (id, owner_id, account_id, type, amount, reference, date, status, request_key, payload_hash, result, created_at) "
-            + "VALUES (?, ?, ?, ?, CAST(? AS numeric), ?, ?, 'SUCCESS', ?, ?, CAST(? AS jsonb), ?)",
-            movement.id(), owner, request.accountId(), request.type(), movement.amount(), request.reference(),
+        jdbc.update("INSERT INTO transactions (id, owner_id, account_id, destination_id, type, amount, reference, date, status, request_key, payload_hash, result, created_at) "
+            + "VALUES (?, ?, ?, ?, ?, CAST(? AS numeric), ?, ?, 'SUCCESS', ?, ?, CAST(? AS jsonb), ?)",
+            movement.id(), owner, request.accountId(), request.destinationId(), request.type(), movement.amount(), request.reference(),
             movement.date(), request.requestKey(), hash, encode(movement), java.sql.Timestamp.from(movement.createdAt()));
     }
     /** Encode results with the application's date/time configuration. */

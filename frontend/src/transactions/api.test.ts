@@ -29,4 +29,25 @@ describe('posting API', () => {
     await expect(postMovement(request)).rejects.toMatchObject({ status: 0 });
     expect(fetch).toHaveBeenCalledTimes(1);
   });
+  const transfer = { ...request, type: 'TRANSFER' as const, destinationId: 'A1002' };
+  const transferred = { ...result, type: 'TRANSFER', destinationId: 'A1002', balances: { A1001: '99.90', A1002: '0.10' } };
+  it.each([201, 200])('preserves dual balances for a transfer success/replay %s', async status => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(transferred), { status }));
+    expect(await postMovement(transfer)).toEqual(transferred);
+  });
+  it.each([
+    { ...transferred, destinationId: 'foreign' }, { ...transferred, destinationId: null },
+    { ...transferred, balances: { A1001: '99.90' } },
+    { ...transferred, balances: { A1001: '99.90', A1002: 1 } },
+    { ...transferred, balances: { A1001: '99.90', A1002: '-1.00' } },
+  ])('leaves inconsistent transfer response uncertain %j', async body => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify(body), { status: 201 }));
+    await expect(postMovement(transfer)).rejects.toThrow('could not be confirmed');
+  });
+  it.each([400, 404, 409, 422])('preserves transfer rejection %s and never retries silently', async status => {
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response(JSON.stringify({ message: 'Transfer rejected', errors: {} }), { status }));
+    await expect(postMovement(transfer)).rejects.toMatchObject({ status });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+
 });
