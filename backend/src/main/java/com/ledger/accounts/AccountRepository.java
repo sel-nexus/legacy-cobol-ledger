@@ -19,6 +19,13 @@ public class AccountRepository {
     /** Bind the application's pooled JDBC template. */
     public AccountRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
+    /** Insert fixed zero-balance state using the persisted owner's identity, never client provenance. */
+    public boolean create(UUID owner, String id, String name) {
+        return jdbc.update("INSERT INTO accounts (id, owner_id, name, customer_id, customer_name, status, opening_balance, balance) "
+            + "SELECT ?, id, ?, CAST(id AS varchar), name, 'ACTIVE', 0.00, 0.00 FROM users WHERE id = ?",
+            id, name, owner) == 1;
+    }
+
     /** Search literal substrings, not SQL wildcard expressions, within one owner's accounts. */
     public List<Account> list(UUID owner, String query, String status) {
         return jdbc.query("SELECT " + COLUMNS + " FROM accounts WHERE owner_id = ? "

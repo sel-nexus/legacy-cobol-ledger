@@ -2,6 +2,7 @@ package com.ledger.accounts;
 
 import java.util.List;
 import java.util.UUID;
+import jakarta.validation.Validator;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,8 +13,26 @@ import org.springframework.web.server.ResponseStatusException;
 @Transactional(readOnly = true)
 public class AccountService {
     private final AccountRepository accounts;
+    private final Validator validator;
     /** Bind owned account persistence. */
-    public AccountService(AccountRepository accounts) { this.accounts = accounts; }
+    public AccountService(AccountRepository accounts, Validator validator) {
+        this.accounts = accounts;
+        this.validator = validator;
+    }
+
+    /** Create an ACTIVE account atomically and requery its persisted private representation. */
+    @Transactional
+    public Account create(UUID owner, CreateAccountRequest request) {
+        requireOwner(owner);
+        if (request == null || !validator.validate(request).isEmpty() || request.name().strip().isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid account name of at most 100 characters");
+        }
+        String id = "ACC-" + UUID.randomUUID();
+        if (!accounts.create(owner, id, request.name().strip())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Sign in to continue");
+        }
+        return get(owner, id);
+    }
 
     /** Return matching accounts after bounded query and explicit status validation. */
     public List<Account> list(UUID owner, String query, String status) {

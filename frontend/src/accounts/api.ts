@@ -25,6 +25,20 @@ export async function listAccounts(query = '', status = ''): Promise<Account[]> 
   });
 }
 
+/** Create with a name only and validate the returned safe account through the existing DTO boundary. */
+export async function createAccount(name: string): Promise<Account> {
+  const body = await apiRequest('/accounts', { method: 'POST', body: JSON.stringify({ name }) });
+  const account = body as Partial<Account> | null;
+  if (!account || typeof account.id !== 'string' || !account.id ||
+    typeof account.name !== 'string' || !account.name.trim() || typeof account.customerId !== 'string' ||
+    typeof account.customerName !== 'string' || !account.customerName.trim() ||
+    account.status !== 'ACTIVE' || account.balance !== '0.00') {
+    throw new ApiError('The service returned incomplete account creation details. Check your accounts before trying again.', 201);
+  }
+  return { id: account.id, name: account.name, customerId: account.customerId,
+    customerName: account.customerName, status: account.status, balance: account.balance };
+}
+
 /** Sum decimal strings in integer cents without binary floating-point arithmetic. */
 export function totalBalance(accounts: Account[]): string {
   const cents = accounts.reduce((total, account) => total + BigInt(account.balance.replace('.', '')), 0n);

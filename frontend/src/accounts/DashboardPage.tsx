@@ -1,6 +1,6 @@
 /** Show server-owned accounts with shareable filters and recoverable asynchronous states. */
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getToken } from '../identity/session';
 import type { Account } from '../types';
 import { listAccounts, totalBalance } from './api';
@@ -79,7 +79,8 @@ export default function DashboardPage() {
         {accounts && accounts.length === 0 && (
           <div className="account-feedback">
             <h2>{query || status ? 'No matching accounts' : 'No accounts yet'}</h2>
-            <p className="help">{query || status ? 'Try a different name or status.' : 'Your profile is ready. No accounts are associated with it yet.'}</p>
+            <p className="help">{query || status ? 'Try a different name or status.' : 'Your profile is ready. Create your first account with a zero balance.'}</p>
+            {!query && !status && <Link className="button" to="/accounts/new">Create your first account</Link>}
             {(query || status) && <button className="button button-quiet" onClick={() => setParams({})}>Clear filters</button>}
           </div>
         )}

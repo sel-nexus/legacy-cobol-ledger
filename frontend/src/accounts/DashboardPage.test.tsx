@@ -44,12 +44,13 @@ describe('account overview', () => {
     expect(within(card).getByRole('status')).toHaveTextContent('Frozen');
     expect(screen.getByText('No funds held')).toBeVisible();
   });
-  it('shows distinct unfiltered empty state without premature creation controls', async () => {
+  it('shows a useful unfiltered empty state with a first-account creation link', async () => {
     vi.spyOn(globalThis, 'fetch').mockImplementation(async () => response([]));
     setup();
     expect(await screen.findByRole('heading', { name: 'No accounts yet' })).toBeVisible();
     expect(screen.getByText('0.00')).toBeVisible();
     expect(screen.queryByRole('button', { name: /create/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Create your first account' })).toHaveAttribute('href', '/accounts/new');
   });
   it('loads bookmarked search/status parameters through the real API and permits clearing filters', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => response([]));

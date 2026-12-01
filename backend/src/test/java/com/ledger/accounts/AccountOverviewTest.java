@@ -107,14 +107,14 @@ class AccountOverviewTest {
         mvc.perform(get("/api/v1/accounts").param("query", "x".repeat(101)).header("Authorization", "Bearer " + token))
             .andExpect(status().isBadRequest());
     }
-    /** Verify anonymous reads fail closed and no financial write endpoints are implemented. */
-    @Test void anonymousAndUnsupportedFinancialWrites() throws Exception {
+    /** Verify anonymous reads fail closed and authenticated creation requires a name. */
+    @Test void anonymousAndInvalidAccountCreation() throws Exception {
         mvc.perform(get("/api/v1/accounts")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/accounts/A1001")).andExpect(status().isUnauthorized());
         assertThatThrownBy(() -> accounts.list(null, "", "")).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
         seed.importFrom(original());
         mvc.perform(post("/api/v1/accounts").header("Authorization", "Bearer " + token("demo@ledger.example")))
-            .andExpect(status().isMethodNotAllowed());
+            .andExpect(status().isBadRequest());
     }
     /** Rerun startup import after a live balance change without duplicates or silent restoration. */
     @Test void rerunPreservesChangedBalancesAndNoDuplicates() {
