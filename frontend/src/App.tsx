@@ -1,5 +1,5 @@
 /** Own the single browser router and quiet public Ledger shell. */
-import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import HomePage from './HomePage';
 import SignupPage from './identity/SignupPage';
 import LoginPage from './identity/LoginPage';
@@ -17,6 +17,7 @@ import type { User } from './types';
 export default function App() {
   return (
     <BrowserRouter>
+      <RouteTitle />
       <div className="shell">
         <a className="help" href="#main">Skip to content</a>
         <header className="site-header">
@@ -52,8 +53,35 @@ export default function App() {
   );
 }
 
+/** Keep the browser tab label aligned with the current route, without customer data. */
+function RouteTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/signup': 'Create profile',
+      '/login': 'Sign in',
+      '/dashboard': 'Accounts',
+      '/accounts/new': 'Create account',
+      '/transactions/new': 'Move money',
+      '/transactions': 'Transaction history',
+      '/me': 'Your profile',
+    };
+    const title = titles[pathname] ?? (pathname.startsWith('/accounts/') ? 'Account details' : null);
+    document.title = title ? `${title} · Ledger` : 'Ledger · Clear records';
+  }, [pathname]);
+  return null;
+}
+
 /** Verify browser access before showing the owner's identity, never fabricated financial data. */
-function SessionHome({ overview = false, creation = false, posting = false, history = false, detail = false }: { overview?: boolean; creation?: boolean; posting?: boolean; history?: boolean; detail?: boolean }) {
+function SessionHome({
+  overview = false, creation = false, posting = false, history = false, detail = false,
+}: {
+  overview?: boolean;
+  creation?: boolean;
+  posting?: boolean;
+  history?: boolean;
+  detail?: boolean;
+}) {
   const navigate = useNavigate();
   const [token, setToken] = useState(getToken);
   const [user, setUser] = useState<User | null>(null);
@@ -61,7 +89,7 @@ function SessionHome({ overview = false, creation = false, posting = false, hist
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
   const [signingOut, setSigningOut] = useState(false);
-  useEffect(() => subscribeSession(() => { setUser(null); setToken(getToken()); }), []);
+  useEffect(() => subscribeSession(() => { setUser(null); setToken(getToken()); setSigningOut(false); }), []);
   useEffect(() => {
     let active = true;
     setUser(null);
@@ -77,8 +105,9 @@ function SessionHome({ overview = false, creation = false, posting = false, hist
     } else setLoading(false);
     return () => { active = false; };
   }, [token, attempt]);
-  /** Revoke remote access and clear browser state even when the server cannot be reached. */
+  /** Finish sign-out feedback only if no replacement login has taken authority. */
   async function signOut() {
+    const requestToken = getToken();
     setSigningOut(true);
     let feedback = '';
     try { await logout(); }
@@ -86,6 +115,8 @@ function SessionHome({ overview = false, creation = false, posting = false, hist
       feedback = 'Browser access cleared. Remote revocation could not be confirmed. ' +
         (failure instanceof Error ? failure.message : 'Please try again later.');
     } finally {
+      const currentToken = getToken();
+      if (currentToken && currentToken !== requestToken) return;
       setUser(null);
       setSigningOut(false);
       navigate('/login', { replace: true, state: { feedback } });

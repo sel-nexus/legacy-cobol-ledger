@@ -6,7 +6,7 @@ COPY backend/src ./src
 RUN mvn -B -DskipTests package
 
 FROM eclipse-temurin:21-jre-jammy
-RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home ledger
+RUN sed -i 's|http://|https://|g' /etc/apt/sources.list && apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* && useradd --uid 10001 --create-home ledger
 WORKDIR /app
 COPY --from=build /build/backend/target/ledger-1.0.0.jar /app/ledger.jar
 COPY seed /app/seed

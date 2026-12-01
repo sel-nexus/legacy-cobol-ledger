@@ -12,9 +12,16 @@ test('home to registration displays the backend-created identity', async ({ page
   await page.getByLabel('Name', { exact: true }).fill('Browser Customer');
   await page.getByLabel('Email', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill('Browser password 123!');
+  let responseObserved = false;
   const responsePromise = page.waitForResponse(response =>
-    response.url().endsWith('/api/v1/auth/register') && response.request().method() === 'POST');
+    response.url().endsWith('/api/v1/auth/register') && response.request().method() === 'POST').then(response => { responseObserved = true; return response; });
   await page.getByRole('button', { name: 'Create profile', exact: true }).click();
+  // Observe the actual BCrypt-backed request in flight, never a fulfilled/mock response.
+  await expect(page.getByRole('status')).toHaveText('Saving your registration…');
+  await expect(page.getByRole('button', { name: 'Creating profile…', exact: true })).toBeDisabled();
+  await expect(page.locator('form')).toHaveAttribute('aria-busy', 'true');
+  await expect(page.getByLabel('Email', { exact: true })).toBeDisabled();
+  expect(responseObserved, 'Pending UI must be observed before the live registration response').toBe(false);
   const response = await responsePromise;
   expect(response.status()).toBe(201);
   const created = await response.json();

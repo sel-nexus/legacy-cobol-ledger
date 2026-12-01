@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -75,6 +76,37 @@ class RegistrationTest {
             .andExpect(status().isConflict()).andExpect(jsonPath("$.message").value("This email is already registered"));
         assertThat(users.findByEmail(address).orElseThrow().name()).isEqualTo("Original");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users WHERE email = ?", Long.class, address)).isEqualTo(1L);
+    }
+
+    /** Reject each omitted required field independently with useful, nonreflective feedback and no writes. */
+    @ParameterizedTest @ValueSource(strings = {"name", "email", "password"})
+    void individuallyMissingFieldsHaveSafeFeedbackAndNoWrites(String missing) throws Exception {
+        var payload = new java.util.HashMap<>(Map.of("name", "Ada", "email", email(), "password", "correct password 123"));
+        payload.remove(missing);
+        long usersBefore = jdbc.queryForObject("SELECT count(*) FROM users", Long.class);
+        long sessionsBefore = jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class);
+        String result = mvc.perform(post("/api/v1/auth/register").contentType("application/json")
+            .content(json.writeValueAsString(payload))).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.message").value("Check your registration details"))
+            .andExpect(jsonPath("$.errors." + missing).value(Character.toUpperCase(missing.charAt(0)) + missing.substring(1) + " is required"))
+            .andReturn().getResponse().getContentAsString();
+        assertThat(result).doesNotContain("correct password 123", "password_hash", "org.postgresql", "java.lang");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isEqualTo(usersBefore);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class)).isEqualTo(sessionsBefore);
+    }
+
+    /** Preserve markup-looking names as JSON text and bound database values, not a sanitizer contract. */
+    @ParameterizedTest @ValueSource(strings = {"<script>alert(1)</script>", "<img src=x onerror=alert(1)>"})
+    void markupNameRoundTripsThroughRegistration(String name) throws Exception {
+        String address = email();
+        long sessionsBefore = jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class);
+        mvc.perform(post("/api/v1/auth/register").contentType("application/json")
+            .content(body(name, address, "correct password 123"))).andExpect(status().isCreated())
+            .andExpect(content().contentTypeCompatibleWith("application/json"))
+            .andExpect(jsonPath("$.name").value(name)).andExpect(jsonPath("$.passwordHash").doesNotExist());
+        assertThat(jdbc.queryForObject("SELECT name FROM users WHERE email = ?", String.class, address)).isEqualTo(name);
+        assertThat(users.findByEmail(address).orElseThrow().name()).isEqualTo(name);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class)).isEqualTo(sessionsBefore);
     }
 
     /** Supply missing, null, blank, malformed, oversized and wrong-type HTTP payloads. */

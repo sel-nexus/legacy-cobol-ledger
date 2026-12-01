@@ -37,7 +37,7 @@ export async function register(request: RegistrationRequest): Promise<User> {
   return { id: user.id, name: user.name, email: user.email };
 }
 
-/** Send an API request, clearing stale access on every protected 401, including malformed bodies. */
+/** Send an API request; protected 401s clear only the rejected request's still-current token. */
 export async function apiRequest(path: string, options: RequestInit = {}): Promise<unknown> {
   const publicAuth = path === '/auth/login' || path === '/auth/register';
   const token = getToken();
@@ -48,7 +48,7 @@ export async function apiRequest(path: string, options: RequestInit = {}): Promi
   try {
     response = await fetch(`${(import.meta.env.VITE_API_BASE_URL ?? '/api/v1').replace(/\/$/, '')}${path}`, { ...options, headers });
   } catch { throw new ApiError('Unable to connect. Please try again.', 0); }
-  if (response.status === 401 && !publicAuth) clearSession();
+  if (response.status === 401 && !publicAuth && token && getToken() === token) clearSession();
   if (response.status === 204 && response.ok) return undefined;
   let body: unknown;
   try { body = await response.json(); } catch {
@@ -79,8 +79,9 @@ export async function login(request: LoginRequest): Promise<LoginResponse> {
 }
 /** Revalidate persisted browser access against the backend owner. */
 export async function me(): Promise<User> { return safeUser(await apiRequest('/auth/me')); }
-/** Revoke current backend access and always discard browser access, even on network failure. */
+/** Revoke captured backend access and discard it only while still current, even on network failure. */
 export async function logout(): Promise<void> {
+  const token = getToken();
   try { await apiRequest('/auth/logout', { method: 'POST' }); }
-  finally { clearSession(); }
+  finally { if (getToken() === token) clearSession(); }
 }

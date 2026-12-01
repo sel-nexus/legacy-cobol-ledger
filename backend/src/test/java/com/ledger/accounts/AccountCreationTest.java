@@ -122,6 +122,21 @@ class AccountCreationTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM accounts", Long.class)).isEqualTo(50L);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isEqualTo(1L);
     }
+    /** Authenticated HTTP creation preserves markup as literal JSON and SQL-bound text on readback. */
+    @ParameterizedTest @ValueSource(strings = {"<script>alert(1)</script>", "<img src=x onerror=alert(1)>"})
+    void markupAccountNamesRoundTripAsText(String name) throws Exception {
+        String body = mvc.perform(post("/api/v1/accounts").header("Authorization", "Bearer " + token)
+            .contentType("application/json").content(json.writeValueAsString(Map.of("name", name))))
+            .andExpect(status().isCreated()).andExpect(content().contentTypeCompatibleWith("application/json"))
+            .andExpect(jsonPath("$.name").value(name)).andReturn().getResponse().getContentAsString();
+        String id = json.readTree(body).get("id").asText();
+        mvc.perform(get("/api/v1/accounts/" + id).header("Authorization", "Bearer " + token))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.name").value(name));
+        assertThat(jdbc.queryForObject("SELECT name FROM accounts WHERE id = ? AND owner_id = ?", String.class, id, owner.id())).isEqualTo(name);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM accounts", Long.class)).isEqualTo(1L);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isZero();
+    }
+
     /** Keep created accounts private in list, search and detail lookups for a foreign customer. */
     @Test void readAndListRemainOwnerFiltered() throws Exception {
         Account created = accounts.create(owner.id(), new CreateAccountRequest("Private reserve"));

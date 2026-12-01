@@ -1,10 +1,11 @@
 /** Exercise posting UI through actual transport validation and visible user interactions. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
+import { Link, MemoryRouter, useNavigate } from 'react-router-dom';
 import MovementPage from './MovementPage';
 import type { MovementRequest } from '../types';
+import { clearSession, setToken } from '../identity/session';
 
 const accounts = [
   { id: 'A1001', name: 'Everyday', customerId: 'C1', customerName: 'Ada', status: 'ACTIVE', balance: '100.00' },
@@ -20,8 +21,25 @@ function success(request: MovementRequest) {
 }
 /** Mount with real router semantics and editable labeled controls. */
 function setup(path = '/transactions/new') {
-  render(<MemoryRouter initialEntries={[path]}><MovementPage /></MemoryRouter>);
+  render(
+    <MemoryRouter initialEntries={[path]}>
+      <MovementPage />
+      <QueryNavigation />
+    </MemoryRouter>,
+  );
   return userEvent.setup();
+}
+/** Change the mounted page's real URL, including browser-style back navigation. */
+function QueryNavigation() {
+  const navigate = useNavigate();
+  return (
+    <nav aria-label="Test account navigation">
+      <Link to="?accountId=A1002">Reserve URL</Link>
+      <Link to="?accountId=foreign">Foreign URL</Link>
+      <Link to="?accountId=A1001&view=extra">Unrelated query</Link>
+      <button onClick={() => navigate(-1)}>Back</button>
+    </nav>
+  );
 }
 /** Populate a valid posting after its owned accounts load. */
 async function fill(user: ReturnType<typeof userEvent.setup>) {
@@ -42,6 +60,78 @@ beforeEach(() => {
 });
 
 describe('MovementPage', () => {
+  it('synchronizes changed URL accounts and Back while preserving other entered details', async () => {
+    const user = setup('/transactions/new?accountId=A1001');
+    await fill(user);
+    await user.click(screen.getByRole('link', { name: 'Reserve URL' }));
+    expect(screen.getByLabelText('Account')).toHaveValue('A1002');
+    expect(screen.getByLabelText('Amount')).toHaveValue('1');
+    expect(screen.getByLabelText('Reference')).toHaveValue('unique-ref');
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByLabelText('Account')).toHaveValue('A1001');
+    await user.selectOptions(screen.getByLabelText('Account'), 'A1002');
+    await user.click(screen.getByRole('link', { name: 'Unrelated query' }));
+    expect(screen.getByLabelText('Account')).toHaveValue('A1002');
+    await user.click(screen.getByRole('link', { name: 'Foreign URL' }));
+    expect(screen.getByLabelText('Account')).toHaveValue('A1001');
+  });
+
+  it.each(['success', 'rejection', 'network failure'])('ignores old authority posting %s after a token replacement', async outcome => {
+    setToken('old-token');
+    let finish!: (response: Response) => void;
+    let fail!: (error: Error) => void;
+    send = () => new Promise((resolve, reject) => { finish = resolve; fail = reject; });
+    const user = setup();
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await act(async () => { setToken('new-token'); });
+    await screen.findByLabelText('Account');
+    await act(async () => {
+      if (outcome === 'network failure') fail(new TypeError('old offline'));
+      else finish(outcome === 'success' ? success(postings[0]) :
+        new Response(JSON.stringify({ message: 'Old customer rejection' }), { status: 422 }));
+    });
+    expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByText(/Current balance: 100.00/)).toBeVisible();
+    expect(screen.getByLabelText('Reference')).toHaveValue('');
+    expect(screen.getByRole('button', { name: 'Confirm posting' })).toBeEnabled();
+  });
+
+  it('does not let an old response clear a newer authority posting lock', async () => {
+    setToken('old-token');
+    const finish: Array<(response: Response) => void> = [];
+    send = () => new Promise(resolve => { finish.push(resolve); });
+    const user = setup();
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await act(async () => { setToken('new-token'); });
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await act(async () => { finish[0](success(postings[0])); });
+    expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Posting…' })).toBeDisabled();
+    expect(screen.getByLabelText('Amount')).toBeDisabled();
+    expect(postings[1].requestKey).not.toEqual(postings[0].requestKey);
+    await act(async () => { finish[1](success(postings[1])); });
+    expect(await screen.findByText('Posting confirmed')).toBeVisible();
+  });
+
+  it('discards a pending success after logout even if the old token is restored', async () => {
+    setToken('old-token');
+    let finish!: (response: Response) => void;
+    send = () => new Promise(resolve => { finish = resolve; });
+    const user = setup();
+    await fill(user);
+    await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
+    await act(async () => { clearSession(); setToken('old-token'); });
+    await screen.findByLabelText('Account');
+    await act(async () => { finish(success(postings[0])); });
+    expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.getByText(/Current balance: 100.00/)).toBeVisible();
+  });
+
   it('loads owned accounts, submits deposit and renders reference/balance confirmation', async () => {
     const user = setup(); await fill(user);
     await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
@@ -138,7 +228,7 @@ describe('MovementPage', () => {
     await user.click(screen.getByRole('button', { name: 'Confirm posting' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Posting rejected');
     expect(screen.queryByText('Posting confirmed')).not.toBeInTheDocument();
-    expect(screen.getByText(/Current balance: 100.00/)).toBeVisible();
+    expect(screen.getByText('Current balance: 100.00 · Active', { exact: true })).toBeVisible();
   });
   it('starts a separate intent after a confirmed posting', async () => {
     const user = setup(); await fill(user); await user.click(screen.getByRole('button', { name: 'Confirm posting' }));

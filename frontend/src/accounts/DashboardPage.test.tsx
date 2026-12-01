@@ -36,6 +36,17 @@ function setup(path = '/dashboard') {
 }
 
 describe('account overview', () => {
+  it.each(['<script>alert(1)</script>', '<img src=x onerror=alert(1)>'])('renders API account and provenance names as inert React text: %s', async name => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(response([{ ...account, name, customerName: name }]));
+    setup();
+    const card = await screen.findByRole('article', { name });
+    expect(within(card).getByRole('link', { name }).textContent).toBe(name);
+    expect(card.textContent).toContain(`Legacy customer C1001 · ${name}`);
+    expect(card.querySelectorAll('script, img')).toHaveLength(0);
+    expect(Array.from(card.querySelectorAll('*')).flatMap(element => Array.from(element.attributes))
+      .filter(attribute => /^on/i.test(attribute.name) || /javascript:/i.test(attribute.value))).toEqual([]);
+  });
+
   it('shows loading without fabricated balances then renders names, provenance, frozen and empty cards', async () => {
     let resolve!: (value: Response) => void;
     vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(done => { resolve = done; }));
@@ -127,6 +138,10 @@ describe('dashboard recent activity', () => {
       ? new Response(JSON.stringify({ items, total: 10, page: 0, size: 5 })) : response([account]));
     render(<MemoryRouter initialEntries={['/dashboard?query=Asha']}><DashboardPage /></MemoryRouter>);
     const region = await screen.findByRole('region', { name: 'Recent activity' });
+    await within(region).findByText('RECENT0');
+    expect(screen.getAllByRole('region', { name: 'Recent activity' })).toHaveLength(1);
+    expect(within(region).getByRole('region', { name: 'Recent activity table' })).toHaveAttribute('tabindex', '0');
+    expect(within(region).getByRole('table', { name: 'Recent activity · newest first' })).toBeVisible();
     expect(within(region).getAllByRole('row')).toHaveLength(6);
     expect(within(region).getByText('RECENT0')).toBeVisible();
     expect(fetch.mock.calls.some(([url]) => url === '/api/v1/transactions?page=0&size=5')).toBe(true);

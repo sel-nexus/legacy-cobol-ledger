@@ -12,7 +12,13 @@ beforeEach(() => setToken('A'.repeat(43)));
 afterEach(() => { clearSession(); window.history.replaceState({}, '', '/'); });
 /** Resolve the real detail route parameter. */
 function setup() {
-  render(<MemoryRouter initialEntries={['/accounts/A1001']}><Routes><Route path="/accounts/:accountId" element={<AccountDetailPage />} /></Routes></MemoryRouter>);
+  render(
+    <MemoryRouter initialEntries={['/accounts/A1001']}>
+      <Routes>
+        <Route path="/accounts/:accountId" element={<AccountDetailPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
   return userEvent.setup();
 }
 it.each(['ACTIVE', 'FROZEN'])('shows exact owned balance and %s status with account-filtered activity and money action', async status => {

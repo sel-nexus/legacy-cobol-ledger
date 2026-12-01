@@ -5,8 +5,11 @@ import { randomUUID } from 'node:crypto';
 test('demo postings update the dashboard while overdraft and frozen postings leave it unchanged', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', message => {
-    // Browser HTTP diagnostics for intentional 422 rejections are expected; application errors are not.
-    if (message.type() === 'error' && !/Failed to load resource.*422/.test(message.text())) errors.push(message.text());
+    if (message.type() !== 'error') return;
+    // Suppress only Chromium's resource diagnostic on this explicitly rejected endpoint.
+    const expected = new URL(message.location().url || '/', page.url() || 'http://localhost').pathname === '/api/v1/transactions'
+      && /^Failed to load resource: the server responded with a status of 422(?: \(.*\))?$/.test(message.text());
+    if (!expected) errors.push(message.text());
   });
   page.on('pageerror', error => errors.push(error.message));
   const ref = () => `P${randomUUID().replaceAll('-', '').slice(0, 23)}`;
@@ -58,7 +61,9 @@ test('demo postings update the dashboard while overdraft and frozen postings lea
   const withdrawn = await post('A1001', 'WITHDRAW', '100', 201);
   expect(withdrawn.balances.A1001).toBe(finalBalance);
   await page.getByRole('button', { name: 'New posting' }).click();
-  const overdraft = await post('A1001', 'WITHDRAW', '2000', 422);
+  const overdraftAmount = decimal(cents(finalBalance) + 1n);
+  expect(cents(overdraftAmount)).toBeLessThanOrEqual(999999999999n);
+  const overdraft = await post('A1001', 'WITHDRAW', overdraftAmount, 422);
   expect(overdraft.message).toMatch(/insufficient funds/i);
   await expect(page.getByText(`Current balance: ${finalBalance} · Active`, { exact: true })).toBeVisible();
   const rejectedFrozen = await post(frozen.id, 'DEPOSIT', '1', 422);

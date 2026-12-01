@@ -13,13 +13,16 @@ test('demo customer transfers, sees both persisted balances and rejects unsafe t
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     if (message.type() !== 'error') return;
-    // Chromium logs failed-resource lines for deliberately rejected financial HTTP requests.
-    if (/Failed to load resource.*(400|422)/.test(message.text())) expectedHttpErrors.push(message.text());
+    // Suppress only Chromium's resource diagnostic on this explicitly rejected endpoint.
+    const expected = new URL(message.location().url || '/', page.url() || 'http://localhost').pathname === '/api/v1/transactions'
+      && /^Failed to load resource: the server responded with a status of 422(?: \(.*\))?$/.test(message.text());
+    if (expected) expectedHttpErrors.push(message.text());
     else errors.push(message.text());
   });
   await page.goto('/');
   await page.getByRole('link', { name: /sign in/i }).first().click();
-  await page.getByRole('button', { name: /demo/i }).first().click();
+  await page.getByLabel('Email', { exact: true }).fill(process.env.DEMO_EMAIL ?? 'demo@ledger.example');
+  await page.getByLabel('Password', { exact: true }).fill(process.env.DEMO_PASSWORD ?? 'LedgerDemo!2026');
   const loginResponse = page.waitForResponse(response => response.url().endsWith('/auth/login') && response.request().method() === 'POST');
   await page.getByRole('button', { name: /^sign in$/i }).click();
   const login = await (await loginResponse).json();
@@ -74,8 +77,34 @@ test('demo customer transfers, sees both persisted balances and rejects unsafe t
   expect(after.find(account => account.id === destination.id)!.balance).toBe(movement.balances[destination.id]);
   await page.getByRole('link', { name: 'Return to dashboard' }).click();
   for (const id of [source.id, destination.id]) {
-    const card = page.locator('article').filter({ hasText: id });
+    const card = page.locator(`article[aria-labelledby="account-${id}"]`);
+    await expect(card).toContainText(`Account · ****${id.slice(-4)}`);
     await expect(card).toContainText(movement.balances[id]);
+  }
+  // Both account links in an actual transfer activity row must resolve owned details.
+  for (const [account, label] of [[source, `View account ending ${source.id.slice(-4)}`], [destination, `View destination ending ${destination.id.slice(-4)}`]] as const) {
+    const activityRow = page.getByRole('region', { name: 'Recent activity' }).getByRole('row').filter({ hasText: reference });
+    await expect(activityRow).toContainText(movement.amount);
+    const detailAccountsRead = page.waitForResponse(r => r.url().endsWith('/api/v1/accounts') && r.request().method() === 'GET');
+    const detailHistoryRead = page.waitForResponse(r => r.url().includes('/api/v1/transactions?') && r.request().method() === 'GET');
+    await activityRow.getByRole('link', { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`/accounts/${account.id}$`));
+    const detailAccounts = await detailAccountsRead;
+    expect(detailAccounts.status()).toBe(200);
+    expect((await detailAccounts.json()).items.find((item: Account) => item.id === account.id).balance).toBe(movement.balances[account.id]);
+    await expect(page.getByRole('heading', { name: account.name, exact: true })).toBeVisible();
+    await expect(page.locator('.account-detail > .dashboard-heading .summary-number')).toHaveText(movement.balances[account.id]);
+    const detailHistory = await detailHistoryRead;
+    expect(detailHistory.status()).toBe(200);
+    const journal = await detailHistory.json();
+    expect(journal.items).toEqual(expect.arrayContaining([expect.objectContaining({ id: movement.id, reference, accountId: source.id, destinationId: destination.id })]));
+    await expect(page.getByText(reference, { exact: true })).toBeVisible();
+    const dashboardAccountsRead = page.waitForResponse(r => r.url().endsWith('/api/v1/accounts') && r.request().method() === 'GET');
+    const dashboardActivityRead = page.waitForResponse(r => r.url().includes('/api/v1/transactions?') && r.request().method() === 'GET');
+    await page.getByRole('link', { name: 'Return to accounts', exact: true }).click();
+    expect((await dashboardAccountsRead).status()).toBe(200);
+    expect((await dashboardActivityRead).status()).toBe(200);
+    await expect(page.getByRole('region', { name: 'Recent activity' }).getByText(reference, { exact: true })).toBeVisible();
   }
   await page.getByRole('link', { name: /move money|money movement|deposit.*withdraw/i }).first().click();
   await page.getByLabel('Account', { exact: true }).selectOption(source.id);

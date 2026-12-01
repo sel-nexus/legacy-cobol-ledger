@@ -95,6 +95,24 @@ class SessionTest {
         assertThat(users.credentials("unknown@example.com")).isEmpty();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class)).isZero();
     }
+    /** Missing email and password each yield field feedback without creating users or sessions. */
+    @ParameterizedTest @ValueSource(strings = {"email", "password"})
+    void individuallyMissingCredentialsHaveSafeFeedbackAndNoWrites(String missing) throws Exception {
+        User user = customer("correct password 123");
+        var payload = new HashMap<>(Map.of("email", user.email(), "password", "correct password 123"));
+        payload.remove(missing);
+        long usersBefore = jdbc.queryForObject("SELECT count(*) FROM users", Long.class);
+        long sessionsBefore = jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class);
+        String result = mvc.perform(post("/api/v1/auth/login").contentType("application/json")
+            .content(json.writeValueAsString(payload))).andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.message").value("Check your registration details"))
+            .andExpect(jsonPath("$.errors." + missing).value(Character.toUpperCase(missing.charAt(0)) + missing.substring(1) + " is required"))
+            .andReturn().getResponse().getContentAsString();
+        assertThat(result).doesNotContain("correct password 123", "password_hash", "org.postgresql", "java.lang");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isEqualTo(usersBefore);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM sessions", Long.class)).isEqualTo(sessionsBefore);
+    }
+
     /** Supply absent, invalid, coerced, oversized and malformed credential payloads. */
     static java.util.stream.Stream<String> invalidBodies() {
         return java.util.stream.Stream.of("null", "{}", "[]", "{", "{\"email\":null,\"password\":\"correct password 123\"}",

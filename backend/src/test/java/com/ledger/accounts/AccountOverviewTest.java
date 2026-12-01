@@ -88,7 +88,7 @@ class AccountOverviewTest {
         seed.importFrom(original());
         String token = token("other@ledger.example");
         mvc.perform(get("/api/v1/accounts").header("Authorization", "Bearer " + token))
-            .andExpect(jsonPath("$.items.length()").value(1)).andExpect(jsonPath("$.items[0].id").value("DEMO-OTHER"));
+            .andExpect(status().isOk()).andExpect(jsonPath("$.items.length()").value(1)).andExpect(jsonPath("$.items[0].id").value("DEMO-OTHER"));
         for (String id : List.of("A1001", "absent")) {
             mvc.perform(get("/api/v1/accounts/" + id).header("Authorization", "Bearer " + token))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.message").value("Account not found"));
@@ -152,6 +152,70 @@ class AccountOverviewTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isZero();
     }
+    /** Accept exact fixture record maxima and reject maximum plus one before any persistence. */
+    @ParameterizedTest @ValueSource(strings = {"accounts-max", "accounts-over", "journal-max", "journal-over"})
+    void fixtureRecordCountBoundariesAreAtomic(String scenario) throws Exception {
+        boolean accountBoundary = scenario.startsWith("accounts");
+        boolean over = scenario.endsWith("over");
+        int accountCount = accountBoundary ? (over ? 101 : 100) : 1;
+        int journalCount = accountBoundary ? 0 : (over ? 10001 : 10000);
+        StringBuilder a = new StringBuilder();
+        StringBuilder t = new StringBuilder();
+        for (int i = 0; i < accountCount; i++) {
+            a.append(String.format(Locale.ROOT, "A%04d|C%04d|Customer %d|ACTIVE|0\n", i, i, i));
+        }
+        for (int i = 0; i < journalCount; i++) {
+            t.append("REF-").append(i).append("|A0000|DEPOSIT|1|2026-11-01\n");
+        }
+        fixture(a.toString(), t.toString());
+        if (over) {
+            assertThatThrownBy(() -> seed.importFrom(temporary)).isInstanceOf(IllegalStateException.class)
+                .hasMessage("Seed fixture validation failed; no data was imported");
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isZero();
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM accounts", Long.class)).isZero();
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isZero();
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM ledger_seed_imports", Long.class)).isZero();
+        } else {
+            seed.importFrom(temporary);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isEqualTo(2L);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM accounts", Long.class)).isEqualTo((long) accountCount + 1);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isEqualTo((long) journalCount);
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM ledger_seed_imports", Long.class)).isEqualTo(1L);
+            assertThat(accounts.get(owner(), "A0000").balance()).isEqualTo(accountBoundary ? "0.00" : "100.00");
+        }
+    }
+
+    /** Reject too few/many fields and oversized opening cents even after preceding valid rows. */
+    @ParameterizedTest @ValueSource(strings = {"account-few", "account-extra", "journal-few", "journal-extra", "opening-overflow"})
+    void malformedFieldCountsAndOpeningOverflowHaveNoPartialWrites(String scenario) throws Exception {
+        String a = "A1001|C1001|Asha Rao|ACTIVE|0\n";
+        String t = "REF-1|A1001|DEPOSIT|1|2026-11-01\n";
+        switch (scenario) {
+            case "account-few" -> a += "A1002|C1002|Ben|ACTIVE\n";
+            case "account-extra" -> a += "A1002|C1002|Ben|ACTIVE|0|extra\n";
+            case "journal-few" -> t += "REF-2|A1001|DEPOSIT|1\n";
+            case "journal-extra" -> t += "REF-2|A1001|DEPOSIT|1|2026-11-01|extra\n";
+            case "opening-overflow" -> a += "A1002|C1002|Ben|ACTIVE|1000000000000\n";
+        }
+        fixture(a, t);
+        assertThatThrownBy(() -> seed.importFrom(temporary)).isInstanceOf(IllegalStateException.class)
+            .hasMessage("Seed fixture validation failed; no data was imported");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Long.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM accounts", Long.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM ledger_seed_imports", Long.class)).isZero();
+    }
+
+    /** Persist the exact maximum opening cents without truncation or journal writes. */
+    @Test void maximumOpeningCentsRoundTripsExactly() throws Exception {
+        fixture("A1001|C1001|Asha Rao|ACTIVE|999999999999\n", "");
+        seed.importFrom(temporary);
+        assertThat(accounts.get(owner(), "A1001").balance()).isEqualTo("9999999999.99");
+        assertThat(jdbc.queryForObject("SELECT opening_balance FROM accounts WHERE id = ?", BigDecimal.class, "A1001"))
+            .isEqualByComparingTo("9999999999.99");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM transactions", Long.class)).isZero();
+    }
+
     /** Preserve physical order even when dates are reversed and the account is currently frozen. */
     @Test void replayUsesPhysicalOrderNotDates() throws Exception {
         fixture("A1001|C1001|Asha Rao|FROZEN|0\n", "FIRST|A1001|DEPOSIT|100|2026-11-03\nSECOND|A1001|WITHDRAW|100|2026-11-01\n");

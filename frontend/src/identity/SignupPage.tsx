@@ -43,7 +43,9 @@ export default function SignupPage() {
         <h1 id="signup-title">A place for your accounts.</h1>
         <p className="lead">Create your Ledger customer profile. Clear records begin with a simple first step.</p>
         <Link to="/">Back to Ledger</Link>
-         <p><Link to="/login">Already registered? Sign in</Link></p>
+        <p>
+          <Link to="/login">Already registered? Sign in</Link>
+        </p>
       </div>
       <div className="card">
         {created ? (
@@ -51,7 +53,10 @@ export default function SignupPage() {
             <h2>Registration complete</h2>
             <p>Welcome, {created.name}. Your profile is registered as <strong>{created.email}</strong>.</p>
             <Link to="/login">Sign in to Ledger</Link>
-             <p className="help">Your next step is to sign in with this email and password to continue. Registration does not sign you in.</p>
+            <p className="help">
+              Your next step is to sign in with this email and password to continue.
+              Registration does not sign you in.
+            </p>
           </div>
         ) : (
           <form onSubmit={submit} noValidate aria-busy={loading}>

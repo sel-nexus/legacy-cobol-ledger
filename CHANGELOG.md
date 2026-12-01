@@ -25,6 +25,11 @@
 - Reset is CLI-only, requires stopping all backend servers, confirmation plus `DEMO_RESET_ENABLED=true`, and removes only verified demo owners' accounts/history/sessions. It never wipes all customers or converts PostgreSQL postings back into legacy files.
 - Public demo hints are build-time Vite values, not secrets. Disable demo seed/hints for public deployments and externally override dummy credentials. Preserve persistent volumes and back up before migrations/reset; there is no automatic reverse migration.
 
+### Review hardening
+- Added identity omission/XSS and seed-limit tests, stale-session and logout race protection, URL-synchronized money forms, distinct activity landmarks, route titles and readable JSX.
+- Added cross-feature HTTP integration tests, `verify_parity.py` for executable COBOL parity and restart readback, and desktop/mobile visual capture tooling.
+- Corrected browser response waiters and the balance/status separator; switched container package mirrors to HTTPS after a sandbox network failure.
+
 ### Compatibility and verification
 - Original COBOL sources, fixtures, Flask transport, tools, root legacy Dockerfile and compose.yaml remain unchanged as the parity oracle. New ownership/creation/transfers have no legacy equivalent.
 - Test source additions do not imply executed results. Maven/PostgreSQL, integration/parity/restart, Playwright, desktop/mobile visual preflight and Compose verification are performed in final release verification; consult the current test report for actual commands/counts/results.

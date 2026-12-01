@@ -26,14 +26,18 @@ for (const mobile of [false, true]) {
     await expect(recentRegion.getByText(recent.items[0].reference, { exact: true })).toBeVisible();
 
     /** Await actual history responses triggered only by visible navigation or controls. */
-    async function historyRead(action: () => Promise<unknown>): Promise<HistoryPage> {
-      const read = page.waitForResponse(response => response.url().includes('/api/v1/transactions?') && response.request().method() === 'GET');
+    async function historyRead(action: () => Promise<unknown>, fixedAccountId?: string): Promise<HistoryPage> {
+      const read = page.waitForResponse(response => {
+        const url = new URL(response.url());
+        return url.pathname === '/api/v1/transactions' && response.request().method() === 'GET' &&
+          (fixedAccountId === undefined || url.searchParams.get('accountId') === fixedAccountId);
+      });
       await action();
       const response = await read;
       expect(response.status()).toBe(200);
       return await response.json() as HistoryPage;
     }
-    let history = await historyRead(() => page.getByRole('link', { name: 'History', exact: true }).click());
+    let history = await historyRead(() => page.getByRole('link', { name: 'View all history', exact: true }).click());
     expect(history.total).toBeGreaterThanOrEqual(recent.total);
     await expect(page.getByRole('heading', { name: 'Transaction history' })).toBeVisible();
     const first = history.items[0];
@@ -72,7 +76,7 @@ for (const mobile of [false, true]) {
     await page.getByRole('link', { name: 'Accounts', exact: true }).click();
     const owned = accounts.find(account => account.id === 'A1001')!;
     expect(owned).toBeTruthy();
-    history = await historyRead(() => page.getByRole('link', { name: owned.name, exact: true }).click());
+    history = await historyRead(() => page.getByRole('link', { name: owned.name, exact: true }).click(), owned.id);
     await expect(page.getByRole('heading', { name: owned.name, exact: true })).toBeVisible();
     await expect(page.getByText('Current balance', { exact: true })).toBeVisible();
     expect(history.items.every(item => item.accountId === owned.id || item.destinationId === owned.id)).toBe(true);

@@ -45,6 +45,59 @@ describe('tab session storage', () => {
 });
 
 describe('session API client', () => {
+  it.each(['success', 'offline', 'server', 'unauthorized'])('preserves replacement access when an old logout completes: %s', async outcome => {
+    setToken(token);
+    let resolve!: (response: Response) => void;
+    let reject!: (failure: Error) => void;
+    const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise<Response>((done, fail) => {
+      resolve = done;
+      reject = fail;
+    }));
+    const pending = outcome === 'success' ? expect(logout()).resolves.toBeUndefined()
+      : expect(logout()).rejects.toMatchObject({ status: outcome === 'offline' ? 0 : outcome === 'server' ? 503 : 401 });
+    expect(new Headers(fetch.mock.calls[0][1]?.headers).get('Authorization')).toBe('Bearer ' + token);
+    const newer = 'B'.repeat(42) + 'A';
+    setToken(newer);
+    const observed: (string | null)[] = [];
+    const unsubscribe = subscribeSession(() => observed.push(getToken()));
+    try {
+      if (outcome === 'offline') reject(new TypeError('offline'));
+      else resolve(outcome === 'success' ? new Response(null, { status: 204 })
+        : json({ message: 'Revocation unavailable' }, outcome === 'server' ? 503 : 401));
+      await pending;
+      expect(getToken()).toBe(newer);
+      expect(observed).toEqual([]);
+    } finally { unsubscribe(); }
+  });
+
+  it.each(['json', 'unreadable'])('preserves a newer login when an old request returns 401 with a %s body', async format => {
+    setToken(token);
+    let resolve!: (response: Response) => void;
+    const fetch = vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(done => { resolve = done; }));
+    const pending = expect(me()).rejects.toMatchObject({ status: 401 });
+    expect(new Headers(fetch.mock.calls[0][1]?.headers).get('Authorization')).toBe('Bearer ' + token);
+    const newer = 'B'.repeat(42) + 'A';
+    setToken(newer);
+    const observed: (string | null)[] = [];
+    const unsubscribe = subscribeSession(() => observed.push(getToken()));
+    try {
+      resolve(format === 'json' ? json({ message: 'Session expired' }, 401) : new Response('gateway failure', { status: 401 }));
+      await pending;
+      expect(getToken()).toBe(newer);
+      expect(observed).toEqual([]);
+    } finally { unsubscribe(); }
+  });
+
+  it('does not clear a login established after an anonymous request began', async () => {
+    let resolve!: (response: Response) => void;
+    vi.spyOn(globalThis, 'fetch').mockReturnValue(new Promise(done => { resolve = done; }));
+    const pending = expect(apiRequest('/accounts')).rejects.toMatchObject({ status: 401 });
+    setToken(token);
+    resolve(json({ message: 'Sign in required' }, 401));
+    await pending;
+    expect(getToken()).toBe(token);
+  });
+
   it('returns a backend token and safe owner without persisting it or trimming credentials', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(json({ token, user: { ...owner, passwordHash: 'private' } }));
     expect(await login(credentials)).toEqual({ token, user: owner });

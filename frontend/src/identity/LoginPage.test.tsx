@@ -163,6 +163,37 @@ describe('LoginPage', () => {
 });
 
 describe('private profile routing and logout', () => {
+  it.each(['success', 'offline', 'server'])('keeps a newly verified profile and route when an old logout completes: %s', async outcome => {
+    setToken(token);
+    let resolve!: (response: Response) => void;
+    let reject!: (failure: Error) => void;
+    const replacement = { id: 'new-owner', name: 'Grace Customer', email: 'grace@example.com' };
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(json(owner))
+      .mockReturnValueOnce(new Promise<Response>((done, fail) => { resolve = done; reject = fail; }))
+      .mockResolvedValueOnce(json(replacement));
+    const user = setup('/me');
+    await screen.findByRole('heading', { name: 'Welcome, Ada Customer.' });
+    await user.click(screen.getByRole('button', { name: 'Sign out' }));
+    expect(screen.getByRole('button', { name: 'Signing out…' })).toBeDisabled();
+    expect(new Headers(fetch.mock.calls[1][1]?.headers).get('Authorization')).toBe('Bearer ' + token);
+    const newer = 'B'.repeat(42) + 'A';
+    act(() => setToken(newer));
+    expect(await screen.findByRole('heading', { name: 'Welcome, Grace Customer.' })).toBeVisible();
+    await act(async () => {
+      if (outcome === 'offline') reject(new TypeError('offline'));
+      else resolve(outcome === 'success' ? new Response(null, { status: 204 })
+        : json({ message: 'Revocation unavailable' }, 503));
+    });
+    expect(getToken()).toBe(newer);
+    expect(window.location.pathname).toBe('/me');
+    expect(screen.getByRole('heading', { name: 'Welcome, Grace Customer.' })).toBeVisible();
+    expect(screen.getByText(replacement.email)).toBeVisible();
+    expect(screen.queryByText(owner.email)).not.toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Your Ledger, privately.' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeEnabled();
+  });
+
   it('redirects unauthenticated direct access to login without requesting private identity', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch');
     setup('/me');

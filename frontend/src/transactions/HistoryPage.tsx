@@ -48,10 +48,23 @@ export default function HistoryPage({ accountId: fixedAccount }: { accountId?: s
     <section className="history" aria-label={fixedAccount ? 'Account history' : 'Transaction history'}>
       {fixedAccount ? <h2>Account history</h2> : <h1>Transaction history</h1>}
       <p className="help">Successful movements only. Transfers appear once and belong to both accounts.</p>
-      <form className="history-filters" onSubmit={event => { event.preventDefault(); change({ query: search.trim(), ...(!fixedAccount ? { accountId: account.trim() } : {}) }); }}>
+      <form
+        className="history-filters"
+        onSubmit={event => {
+          event.preventDefault();
+          change({ query: search.trim(), ...(!fixedAccount ? { accountId: account.trim() } : {}) });
+        }}
+      >
         <div className="field">
           <label htmlFor="history-query">Search history</label>
-          <input id="history-query" type="search" maxLength={100} placeholder="Reference or account name" value={search} onChange={event => setSearch(event.target.value)} />
+          <input
+            id="history-query"
+            type="search"
+            maxLength={100}
+            placeholder="Reference or account name"
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+          />
         </div>
         {!fixedAccount && (
           <div className="field">
@@ -73,7 +86,17 @@ export default function HistoryPage({ accountId: fixedAccount }: { accountId?: s
           <input id="history-size" type="number" min={1} max={100} value={rawSize} onChange={event => change({ size: event.target.value })} />
         </div>
         <button className="button" type="submit">Search history</button>
-        <button className="button button-quiet" type="button" onClick={() => { setSearch(''); setAccount(fixedAccount ?? ''); setParams({}); }}>Clear history filters</button>
+        <button
+          className="button button-quiet"
+          type="button"
+          onClick={() => {
+            setSearch('');
+            setAccount(fixedAccount ?? '');
+            setParams({});
+          }}
+        >
+          Clear history filters
+        </button>
       </form>
       <div aria-busy={loading}>
         {loading && <p role="status">Loading history…</p>}
@@ -89,14 +112,22 @@ export default function HistoryPage({ accountId: fixedAccount }: { accountId?: s
             {!result.items.length && (
               <div className="account-feedback">
                 <h3>{query || type || accountId || page ? 'No matching transactions' : 'No transactions yet'}</h3>
-                <p className="help">{page ? 'Return to an earlier page or clear the filters.' : 'Try another filter or make your first successful money movement.'}</p>
+                <p className="help">
+                  {page ? 'Return to an earlier page or clear the filters.' : 'Try another filter or make your first successful money movement.'}
+                </p>
                 <Link to={`/transactions/new${accountId ? `?accountId=${encodeURIComponent(accountId)}` : ''}`}>Move money</Link>
               </div>
             )}
             {!!result.items.length && <ActivityList items={result.items} />}
             <nav className="history-pagination" aria-label="History pagination">
               <button className="button button-quiet" disabled={page === 0} onClick={() => change({ page: String(page - 1) })}>Previous page</button>
-              <button className="button button-quiet" disabled={(page + 1) * size >= result.total || page >= 1000000} onClick={() => change({ page: String(page + 1) })}>Next page</button>
+              <button
+                className="button button-quiet"
+                disabled={(page + 1) * size >= result.total || page >= 1000000}
+                onClick={() => change({ page: String(page + 1) })}
+              >
+                Next page
+              </button>
             </nav>
           </>
         )}

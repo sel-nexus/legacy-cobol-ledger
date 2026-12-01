@@ -1,12 +1,15 @@
-/** Demo hints must lead to real seeded state; the lead restores fixtures before this journey. */
+/** Demo hints must lead to real seeded state; balances are read dynamically after earlier suite mutations. */
 import { test, expect } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 
 test('hinted demo login, frozen rejection and independent empty account', async ({ page }) => {
   const errors: string[] = [];
   page.on('console', message => {
-    // Only the browser resource diagnostic for the explicitly asserted 422 is expected.
-    if (message.type() === 'error' && !/Failed to load resource.*422/.test(message.text())) errors.push(message.text());
+    if (message.type() !== 'error') return;
+    // Suppress only Chromium's resource diagnostic on this explicitly rejected endpoint.
+    const expected = new URL(message.location().url || '/', page.url() || 'http://localhost').pathname === '/api/v1/transactions'
+      && /^Failed to load resource: the server responded with a status of 422(?: \(.*\))?$/.test(message.text());
+    if (!expected) errors.push(message.text());
   });
   page.on('pageerror', error => errors.push(error.message));
   const email = process.env.DEMO_EMAIL ?? 'demo@ledger.example';
@@ -25,10 +28,12 @@ test('hinted demo login, frozen rejection and independent empty account', async 
   const accounts = await accountRead;
   expect(accounts.status()).toBe(200);
   const seeded = (await accounts.json()).items as { id: string; balance: string; status: string }[];
-  expect(seeded.map(account => [account.id, account.balance, account.status])).toEqual([
-    ['A1001', '1000.00', 'ACTIVE'], ['A1002', '2750.00', 'ACTIVE'],
-    ['A1003', '800.00', 'ACTIVE'], ['A1004', '5000.00', 'FROZEN'], ['A1005', '0.00', 'ACTIVE'],
+  expect(seeded.map(account => [account.id, account.status])).toEqual([
+    ['A1001', 'ACTIVE'], ['A1002', 'ACTIVE'], ['A1003', 'ACTIVE'], ['A1004', 'FROZEN'], ['A1005', 'ACTIVE'],
   ]);
+  for (const account of seeded) {
+    await expect(page.locator(`article[aria-labelledby="account-${account.id}"]`).locator('.account-balance')).toHaveText(account.balance);
+  }
   await expect(page.getByRole('article')).toHaveCount(5);
   const frozen = page.locator('article').filter({ has: page.locator('#account-A1004') });
   await expect(frozen.getByRole('status')).toHaveText('Frozen');
@@ -60,7 +65,7 @@ test('hinted demo login, frozen rejection and independent empty account', async 
   await expect(page.getByText('No funds held', { exact: true })).toBeVisible();
   await expect(page.locator('#account-A1001')).toHaveCount(0);
   const historyRead = page.waitForResponse(response => response.url().includes('/api/v1/transactions?') && response.request().method() === 'GET');
-  await page.goto('/transactions');
+  await page.getByRole('link', { name: 'History', exact: true }).click();
   const history = await historyRead;
   expect(history.status()).toBe(200);
   expect(await history.json()).toMatchObject({ items: [], total: 0 });

@@ -23,6 +23,11 @@ for (const viewport of [{ name: 'desktop', width: 1280, height: 800 }, { name: '
       const registrationPromise = page.waitForResponse(response =>
         response.url().endsWith('/api/v1/auth/register') && response.request().method() === 'POST');
       await page.getByRole('button', { name: 'Create profile', exact: true }).click();
+      // Observe the actual BCrypt-backed request in flight, never a fulfilled/mock response.
+      await expect(page.getByRole('status')).toHaveText('Saving your registration…');
+      await expect(page.getByRole('button', { name: 'Creating profile…', exact: true })).toBeDisabled();
+      await expect(page.locator('form')).toHaveAttribute('aria-busy', 'true');
+      await expect(page.getByLabel('Email', { exact: true })).toBeDisabled();
       const registration = await registrationPromise;
       expect(registration.status()).toBe(201);
       const created = await registration.json();

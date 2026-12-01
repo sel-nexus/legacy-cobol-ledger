@@ -4,6 +4,7 @@ import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { listAccounts } from '../accounts/api';
 import { ApiError } from '../api';
+import { getToken, subscribeSession } from '../identity/session';
 import type { Account, Movement, MovementRequest } from '../types';
 import { moneyCents, postMovement } from './api';
 
@@ -26,17 +27,50 @@ export default function MovementPage() {
   const [result, setResult] = useState<Movement | null>(null);
   const intent = useRef<MovementRequest | null>(null);
   const submitting = useRef(false);
+  const authority = useRef(0);
+  const queryAccount = params.get('accountId');
+  const appliedQuery = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    const unsubscribe = subscribeSession(() => {
+      authority.current += 1;
+      submitting.current = false;
+      setPending(false);
+      edit();
+      setAccounts([]);
+      setAccountId('');
+      setDestinationId('');
+      setAmount('');
+      setReference('');
+      setType('DEPOSIT');
+      appliedQuery.current = undefined;
+      setAttempt(value => value + 1);
+    });
+    return () => { authority.current += 1; unsubscribe(); };
+  }, []);
   useEffect(() => {
     let active = true;
+    const token = getToken();
+    const generation = authority.current;
+    const current = () => active && authority.current === generation && getToken() === token;
     setLoading(true); setLoadError('');
     listAccounts().then(items => {
-      if (!active) return;
+      if (!current()) return;
       setAccounts(items);
-      setAccountId(items.some(item => item.id === params.get('accountId')) ? params.get('accountId')! : items[0]?.id ?? '');
-    }).catch(failure => { if (active) setLoadError(failure instanceof Error ? failure.message : 'Unable to load your accounts.'); })
-      .finally(() => { if (active) setLoading(false); });
+    }).catch(failure => { if (current()) setLoadError(failure instanceof Error ? failure.message : 'Unable to load your accounts.'); })
+      .finally(() => { if (current()) setLoading(false); });
     return () => { active = false; };
   }, [attempt]);
+  useEffect(() => {
+    if (loading || loadError || pending) return;
+    if (appliedQuery.current === queryAccount && accounts.some(item => item.id === accountId)) return;
+    const selectedId = accounts.some(item => item.id === queryAccount) ? queryAccount! : accounts[0]?.id ?? '';
+    appliedQuery.current = queryAccount;
+    if (selectedId !== accountId) {
+      edit();
+      setAccountId(selectedId);
+      setDestinationId('');
+    }
+  }, [queryAccount, accounts, accountId, loading, loadError, pending]);
   /** Invalidate a key on every edit, even if the user later returns to old values. */
   function edit() {
     intent.current = null; setResult(null); setError(''); setErrors({}); setUncertain(false);
@@ -53,17 +87,24 @@ export default function MovementPage() {
     setErrors(invalid); setError('');
     if (Object.keys(invalid).length) return;
     if (!intent.current) intent.current = { accountId, ...(type === 'TRANSFER' ? { destinationId } : {}), type, amount, reference, requestKey: crypto.randomUUID() };
+    const token = getToken();
+    const generation = authority.current;
+    const current = () => authority.current === generation && getToken() === token;
     submitting.current = true; setPending(true);
     try {
       const saved = await postMovement(intent.current);
+      if (!current()) return;
       setResult(saved); setUncertain(false);
       setAccounts(items => items.map(item => saved.balances[item.id] !== undefined ? { ...item, balance: saved.balances[item.id] } : item));
     } catch (failure) {
+      if (!current()) return;
       const knownRejection = failure instanceof ApiError && [400, 401, 404, 409, 422].includes(failure.status);
       setUncertain(!knownRejection);
       setError((knownRejection ? 'Posting rejected. ' : 'Outcome uncertain. No automatic retry was made. Retry unchanged details with the same request key. ') +
         (failure instanceof Error ? failure.message : 'Unable to confirm this posting.'));
-    } finally { submitting.current = false; setPending(false); }
+    } finally {
+      if (current()) { submitting.current = false; setPending(false); }
+    }
   }
   const selected = accounts.find(item => item.id === accountId);
   return (
@@ -93,13 +134,32 @@ export default function MovementPage() {
             <fieldset disabled={pending || !!result}>
               <label htmlFor="movement-account">Account</label>
               <select id="movement-account" value={accountId} aria-required="true" aria-invalid={!!errors.accountId}
-                aria-describedby={errors.accountId ? 'account-error' : undefined} onChange={event => { edit(); setAccountId(event.target.value); setDestinationId(''); }}>
+                aria-describedby={errors.accountId ? 'account-error' : undefined}
+                onChange={event => {
+                  edit();
+                  setAccountId(event.target.value);
+                  setDestinationId('');
+                }}
+              >
                 {accounts.map(item => <option key={item.id} value={item.id}>{item.id} · {item.name} · {item.status}</option>)}
               </select>
               {errors.accountId && <p id="account-error" className="error" role="alert">{errors.accountId}</p>}
-              {selected && <p className="help">Current balance: {selected.balance} · {selected.status === 'FROZEN' ? 'Frozen — postings will be rejected' : 'Active'}</p>}
+              {selected && (
+                <p className="help">
+                  Current balance: {selected.balance} ·{' '}
+                  {selected.status === 'FROZEN' ? 'Frozen — postings will be rejected' : 'Active'}
+                </p>
+              )}
               <label htmlFor="movement-type">Posting type</label>
-              <select id="movement-type" value={type} aria-required="true" onChange={event => { edit(); setType(event.target.value as MovementRequest['type']); }}>
+              <select
+                id="movement-type"
+                value={type}
+                aria-required="true"
+                onChange={event => {
+                  edit();
+                  setType(event.target.value as MovementRequest['type']);
+                }}
+              >
                 <option value="DEPOSIT">Deposit</option>
                 <option value="WITHDRAW">Withdraw</option>
                 <option value="TRANSFER">Transfer</option>
@@ -116,7 +176,11 @@ export default function MovementPage() {
                     ))}
                   </select>
                   <p id="destination-help" className="help">Transfer only between your distinct accounts. Both must be active.</p>
-                  {accounts.find(item => item.id === destinationId) && <p className="help">Destination balance: {accounts.find(item => item.id === destinationId)!.balance}</p>}
+                  {accounts.find(item => item.id === destinationId) && (
+                    <p className="help">
+                      Destination balance: {accounts.find(item => item.id === destinationId)!.balance}
+                    </p>
+                  )}
                   {errors.destinationId && <p id="destination-error" className="error" role="alert">{errors.destinationId}</p>}
                   {accounts.length < 2 && <Link to="/accounts/new">Create a destination account</Link>}
                 </>
@@ -133,19 +197,34 @@ export default function MovementPage() {
               {errors.reference && <p id="reference-error" className="error" role="alert">{errors.reference}</p>}
             </fieldset>
             {error && <p className="error" role="alert">{error}</p>}
-            {!result && <button className="button" disabled={pending} type="submit">{pending ? 'Posting…' : uncertain ? 'Retry unchanged posting' : 'Confirm posting'}</button>}
+            {!result && (
+              <button className="button" disabled={pending} type="submit">
+                {pending ? 'Posting…' : uncertain ? 'Retry unchanged posting' : 'Confirm posting'}
+              </button>
+            )}
             {pending && <p role="status">Waiting for the ledger. Do not submit again.</p>}
             {result && (
               <div role="status" aria-live="polite">
                 <h2>Posting confirmed</h2>
-                <p>{result.type === 'DEPOSIT' ? 'Deposit' : result.type === 'TRANSFER' ? 'Transfer' : 'Withdrawal'} of {result.amount} · {result.status}</p>
-                <p>Reference: <strong>{result.reference}</strong></p>
+                <p>
+                  {result.type === 'DEPOSIT' ? 'Deposit' : result.type === 'TRANSFER' ? 'Transfer' : 'Withdrawal'}
+                  {' of '}{result.amount} · {result.status}
+                </p>
+                <p>
+                  Reference: <strong>{result.reference}</strong>
+                </p>
                 {result.type === 'TRANSFER' && <p>Source: {result.accountId} → Destination: {result.destinationId}</p>}
                 {result.type === 'TRANSFER' && <p>Destination balance: <strong>{result.balances[result.destinationId!]}</strong></p>}
                 <p>{result.type === 'TRANSFER' ? 'Source balance' : 'Account balance'}: <strong>{result.balances[result.accountId]}</strong></p>
                 <p className="help">{result.date} · Saved result; a retry returns this original balance snapshot.</p>
                 <Link to="/dashboard">Return to dashboard</Link>
-                <button className="button button-quiet" type="button" onClick={() => { edit(); setAmount(''); setReference(''); }}>New posting</button>
+                <button
+                  className="button button-quiet"
+                  type="button"
+                  onClick={() => { edit(); setAmount(''); setReference(''); }}
+                >
+                  New posting
+                </button>
               </div>
             )}
           </form>
