@@ -1,0 +1,57 @@
+# Always select this file explicitly; compose.yaml is the retained legacy stack.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-demo-db-password-change-me}
+    volumes:
+      - ledger-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-jdbc:postgresql://db:5432/postgres}
+      DB_NAME: ${DB_NAME:-ledger}
+      DB_USERNAME: ${DB_USERNAME:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-demo-db-password-change-me}
+      DB_SCHEMA: ${DB_SCHEMA:-public}
+      PORT: 8080
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8088}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-28800}
+      SEED_ON_STARTUP: ${SEED_ON_STARTUP:-true}
+      LEDGER_SEED_DIR: /app/seed
+      DEMO_EMAIL: ${DEMO_EMAIL:-demo@ledger.example}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-LedgerDemo!2026}
+      DEMO_RESET_ENABLED: ${DEMO_RESET_ENABLED:-false}
+    expose: ["8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_DEMO_ENABLED: ${VITE_DEMO_ENABLED:-true}
+        VITE_DEMO_EMAIL: ${DEMO_EMAIL:-demo@ledger.example}
+        VITE_DEMO_PASSWORD: ${DEMO_PASSWORD:-LedgerDemo!2026}
+    environment:
+      BACKEND_UPSTREAM: ${BACKEND_UPSTREAM:-backend:8080}
+    ports:
+      - "${FRONTEND_PORT:-8088}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  ledger-postgres:

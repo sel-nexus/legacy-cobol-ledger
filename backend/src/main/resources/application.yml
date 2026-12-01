@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: ledger
+  flyway:
+    schemas: ${DB_SCHEMA:public}
+    default-schema: ${DB_SCHEMA:public}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+ledger:
+  database-url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/postgres}
+  database-name: ${DB_NAME:ledger}
+  database-username: ${DB_USERNAME}
+  database-password: ${DB_PASSWORD}
+  database-schema: ${DB_SCHEMA:public}
+  cors-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+  session-ttl-seconds: ${SESSION_TTL_SECONDS:28800}
+
+  seed-enabled: ${SEED_ON_STARTUP:false}
+  seed-dir: ${LEDGER_SEED_DIR:../seed}
+  demo-email: ${DEMO_EMAIL:demo@ledger.example}
+  demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
+  demo-reset-enabled: ${DEMO_RESET_ENABLED:false}
