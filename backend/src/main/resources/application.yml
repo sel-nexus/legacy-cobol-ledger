@@ -1,0 +1,26 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: ledger
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      fail-on-trailing-tokens: true
+    mapper:
+      allow-coercion-of-scalars: false
+ledger:
+  database-url: ${DATABASE_URL}
+  db-name: ${DB_NAME}
+  db-username: ${DB_USERNAME}
+  db-password: ${DB_PASSWORD}
+  cors-origins: ${CORS_ALLOWED_ORIGINS:}
+  seed-on-startup: ${SEED_ON_STARTUP:false}
+  demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
+  demo-reset-enabled: ${DEMO_RESET_ENABLED:false}

@@ -1,0 +1,78 @@
+/** Own the single router and shared authenticated identity boundary. */
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import HomePage from './HomePage';
+import SignupPage from './auth/SignupPage';
+import LoginPage from './auth/LoginPage';
+import DashboardPage from './accounts/DashboardPage';
+import CreateAccountPage from './accounts/CreateAccountPage';
+import AccountDetailPage from './accounts/AccountDetailPage';
+import MovementPage from './transactions/MovementPage';
+import TransferPage from './transfers/TransferPage';
+import { SessionProvider, useSession } from './auth/useSession';
+
+/** Deny protected rendering until saved sessions have been validated server-side. */
+function ProtectedHome({ dashboard = false, createAccount = false, movement = false, transfer = false, detail = false }: { dashboard?: boolean; createAccount?: boolean; movement?: boolean; transfer?: boolean; detail?: boolean }) {
+  const session = useSession();
+  if (session.user) return (
+    detail ? <AccountDetailPage />
+      : transfer ? <TransferPage />
+      : movement ? <MovementPage />
+      : createAccount ? <CreateAccountPage />
+      : dashboard ? <DashboardPage />
+      : <HomePage {...session} />
+  );
+  if (session.loading) return (
+    <main className="page">
+      <p role="status">Checking your session…</p>
+    </main>
+  );
+  if (session.error) {
+    return (
+      <main className="page">
+        <p role="alert" className="error">{session.error}</p>
+        <button className="button button-primary" onClick={session.retry}>Retry session check</button>
+      </main>
+    );
+  }
+  return <Navigate to="/login" replace />;
+}
+
+/** Keep the root public, forwarding confirmed identities to their protected home. */
+function PublicHome() {
+  const session = useSession();
+  return session.user ? <Navigate to="/session" replace /> : <HomePage />;
+}
+
+/** Route only implemented pages and keep unknown URLs recoverable. */
+export default function App() {
+  return (
+    <BrowserRouter>
+      <SessionProvider>
+        <header className="site-header">
+          <Link className="brand" to="/">Ledger</Link>
+        </header>
+        <Routes>
+          <Route path="/" element={<PublicHome />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/session" element={<ProtectedHome />} />
+          <Route path="/home" element={<ProtectedHome />} />
+          <Route path="/dashboard" element={<ProtectedHome dashboard />} />
+          <Route path="/accounts/new" element={<ProtectedHome createAccount />} />
+          <Route path="/accounts/:accountId" element={<ProtectedHome detail />} />
+          <Route path="/movements/new" element={<ProtectedHome movement />} />
+          <Route path="/transfers/new" element={<ProtectedHome transfer />} />
+          <Route
+            path="*"
+            element={
+              <main className="page">
+                <h1>Page not found</h1>
+                <Link to="/">Return to Ledger</Link>
+              </main>
+            }
+          />
+        </Routes>
+      </SessionProvider>
+    </BrowserRouter>
+  );
+}
