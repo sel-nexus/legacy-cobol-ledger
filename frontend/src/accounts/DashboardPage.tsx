@@ -102,7 +102,8 @@ export default function DashboardPage() {
         {!loading && overview && overview.items.length === 0 && (
           <div className="account-state" role="status">
             <h2>{filtered ? 'No matching accounts' : 'Your first account starts here'}</h2>
-            <p className="muted">{filtered ? 'Try a different search or clear the filters.' : 'You do not have any accounts yet. Your balances will appear here when an account is available.'}</p>
+            <p className="muted">{filtered ? 'Try a different search or clear the filters.' : 'Create your first account with a label of your choice and a zero opening balance.'}</p>
+            {!filtered && <Link className="button button-primary" to="/accounts/new">Create account</Link>}
           </div>
         )}
         {!loading && overview && overview.items.length > 0 && (
@@ -123,6 +124,9 @@ export default function DashboardPage() {
           </div>
         )}
       </section>
+      {!loading && overview && (overview.items.length > 0 || filtered) && (
+        <p><Link className="button button-primary" to="/accounts/new">Create account</Link></p>
+      )}
     </main>
   );
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## Modernization — first-account creation
+
+- Added authenticated `POST /api/v1/accounts` with validated text labels, generated noncolliding identifiers, owner-derived customer identity, ACTIVE status and zero balances.
+- Added protected creation form and working dashboard entry links, confirmed account snapshot, validation/loading/retry and cancellation feedback.
+- Fixed source defects detected by tests: field-local Jackson deserialization rejects boolean/numeric label coercion; conflict-safe inserts arbitrate both account unique indexes during concurrent ID collisions without masking CHECK or FK violations.
+- Verified seven real-PostgreSQL account-creation cases and 11 frontend cases, plus eight dashboard and 19 login regression cases and the strict TypeScript/Vite build. Browser journey spec is written for later execution.
+
+Money movement and searchable statements remain pending; legacy application and fixtures are preserved.
+
 ## Modernization — owned account overview
 
 - Added owner-scoped account list/detail APIs and dashboard with total balance, individual statuses, URL-based search/filter, loading, empty and retry states.

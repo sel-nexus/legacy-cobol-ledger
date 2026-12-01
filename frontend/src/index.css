@@ -97,6 +97,7 @@ select { min-height: 48px; padding: var(--space-3); border: 1px solid var(--bord
 .account-card { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--surface); min-width: 0; }
 .account-card-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); align-items: center; }
 .account-id { font-family: var(--font-mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
+.created-label { overflow-wrap: anywhere; }
 .account-card h2 { font-size: var(--text-lg); margin: var(--space-6) 0 var(--space-2); }
 .account-card p { margin: var(--space-2) 0; }
 .account-balance { font-family: var(--font-mono); font-size: var(--text-xl); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; padding-top: var(--space-6); }
