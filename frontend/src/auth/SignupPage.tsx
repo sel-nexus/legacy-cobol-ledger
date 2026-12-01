@@ -58,6 +58,7 @@ export default function SignupPage() {
         <p className="muted">Create your Ledger profile with your name, email and a strong password.</p>
         <p className="muted">Registration creates your identity, not a financial account or a signed-in session.</p>
         <Link to="/">Back to Ledger</Link>
+        <p><Link to="/login">Already registered? Sign in</Link></p>
       </section>
       <section className="form-panel" aria-labelledby="form-title">
         <h2 id="form-title">Create your profile</h2>
@@ -94,6 +95,7 @@ export default function SignupPage() {
             {created && <p role="status" className="success">Profile created for {created.name} ({created.email}).</p>}
           </div>
           {error && <p role="alert" className="error">{error}</p>}
+          {created && <Link className="button button-primary" to="/login">Sign in to Ledger</Link>}
         </form>
       </section>
     </main>

@@ -1,5 +1,15 @@
 # Changelog
 
+## Modernization — authentication slice
+
+- Added login, current-user and logout routes under `/api/v1/auth` with opaque random bearer sessions, SHA-256 token hashes, eight-hour expiry and PostgreSQL-backed revocation.
+- Added Flyway V2 session schema, bearer filtering and generic credential failures; public auth/health routes remain usable with stale tokens.
+- Extended frontend routing, identity API client and session provider for sign-in, validated restoration and sign-out; added accessible login feedback and working signup/login navigation.
+- Added 22 backend authentication cases and 19 frontend login/session cases plus a real-backend authentication E2E spec (written, not yet executed).
+- Verified the combined 41 backend registration/authentication cases, 30 frontend cases and strict TypeScript/Vite build. Corrected MockMvc context-path request construction and a Testing Library type-invalid selector option without weakening expected results.
+
+Accounts, seed migration and money movement remain subsequent planned slices. Backend expiry is authoritative; the frontend does not restore its optional local expiry timer on reload and instead validates the session through `/auth/me` and authenticated-request failures.
+
 ## Modernization — registration slice
 
 - Added a Java 21 / Spring Boot 3.4.4 Maven backend in `backend/` with PostgreSQL/Hikari persistence and Flyway identity schema migration.
