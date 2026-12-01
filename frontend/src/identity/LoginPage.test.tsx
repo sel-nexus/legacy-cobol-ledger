@@ -11,7 +11,7 @@ const password = '  correct password 123  ';
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 beforeEach(() => { sessionStorage.clear(); window.history.replaceState({}, '', '/login'); });
-afterEach(() => { sessionStorage.clear(); window.history.replaceState({}, '', '/'); });
+afterEach(() => { vi.unstubAllEnvs(); sessionStorage.clear(); window.history.replaceState({}, '', '/'); });
 
 function setup(path = '/login') {
   window.history.replaceState({}, '', path);
@@ -25,6 +25,37 @@ async function fill(user: ReturnType<typeof userEvent.setup>) {
 }
 
 describe('LoginPage', () => {
+  it('shows exact seeded credentials and scenarios without pre-filling or submitting credentials', () => {
+    const fetch = vi.spyOn(globalThis, 'fetch');
+    setup();
+    expect(screen.getByRole('heading', { name: 'Try the demonstration' })).toBeVisible();
+    expect(screen.getByText('demo@ledger.example', { exact: true })).toBeVisible();
+    expect(screen.getByText('LedgerDemo!2026', { exact: true })).toBeVisible();
+    expect(screen.getByText(/deposit 250.00 and withdraw 100.00/)).toBeVisible();
+    expect(screen.getByText(/A1004 is frozen/)).toBeVisible();
+    expect(screen.getByText(/independent zero-balance account/)).toBeVisible();
+    expect(screen.getByLabelText('Email', { exact: true })).toHaveValue('');
+    expect(screen.getByLabelText('Password', { exact: true })).toHaveValue('');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('uses configured public demo hints rather than misleading defaults', () => {
+    vi.stubEnv('VITE_DEMO_EMAIL', 'custom@ledger.example');
+    vi.stubEnv('VITE_DEMO_PASSWORD', 'CustomDemo!2026');
+    setup();
+    expect(screen.getByText('custom@ledger.example', { exact: true })).toBeVisible();
+    expect(screen.getByText('CustomDemo!2026', { exact: true })).toBeVisible();
+    expect(screen.queryByText('demo@ledger.example', { exact: true })).not.toBeInTheDocument();
+  });
+
+  it('allows deployments without public demo credentials to hide the entire hint panel', () => {
+    vi.stubEnv('VITE_DEMO_ENABLED', 'false');
+    setup();
+    expect(screen.queryByRole('heading', { name: 'Try the demonstration' })).not.toBeInTheDocument();
+    expect(screen.queryByText('LedgerDemo!2026', { exact: true })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeEnabled();
+  });
+
   it('associates missing-field errors and never sends invalid credentials', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch');
     const user = setup();

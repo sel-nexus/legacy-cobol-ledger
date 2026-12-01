@@ -50,7 +50,14 @@ public class SeedService {
      * Notes: A stored digest means the original import is complete; live balances are never replayed again.
      */
     @Transactional
-    public void importFrom(Path source) {
+    public void importFrom(Path source) { importValidated(source, false); }
+
+    /** Restore only the two verified demonstration identities in the same transaction as replay. */
+    @Transactional
+    public void restoreDemo(Path source) { importValidated(source, true); }
+
+    /** Fully validate before deletion and share the transaction-scoped import/reset lock. */
+    private void importValidated(Path source, boolean reset) {
         String accountsText = read(source.resolve("accounts.dat"));
         String journalText = read(source.resolve("transactions.dat"));
         var accounts = new LinkedHashMap<String, SeedAccount>();
@@ -91,10 +98,24 @@ public class SeedService {
         var previous = jdbc.queryForList("SELECT digest FROM ledger_seed_imports WHERE source = 'legacy-v1'", String.class);
         if (!previous.isEmpty()) {
             if (!previous.getFirst().equals(digest)) throw new IllegalStateException("Seed fixtures changed after import; explicit operator review is required");
-            return;
+            if (!reset) return;
         }
+        if (reset && previous.isEmpty()) throw new IllegalStateException("A completed original demo import is required before reset");
         UUID owner = demoUser(email, "Ledger Demo");
         UUID other = demoUser("other@ledger.example", "Independent Demo");
+        if (reset) {
+            // A collision belongs to its customer: never remove it to make room for demo replay.
+            for (String id : accounts.keySet()) checkAccountOwner(id, owner);
+            checkAccountOwner("DEMO-OTHER", other);
+            for (SeedEntry entry : journal) {
+                var owners = jdbc.queryForList("SELECT owner_id FROM transactions WHERE reference = ?", UUID.class, entry.reference());
+                if (!owners.isEmpty() && !owners.getFirst().equals(owner)) throw new IllegalStateException("Seed reference belongs to an unrelated customer");
+            }
+            jdbc.update("DELETE FROM sessions WHERE user_id IN (?, ?)", owner, other);
+            jdbc.update("DELETE FROM transactions WHERE owner_id IN (?, ?)", owner, other);
+            jdbc.update("DELETE FROM accounts WHERE owner_id IN (?, ?)", owner, other);
+            jdbc.update("DELETE FROM ledger_seed_imports WHERE source = 'legacy-v1'");
+        }
         for (SeedAccount account : accounts.values()) {
             jdbc.update("INSERT INTO accounts(id, owner_id, name, customer_id, customer_name, status, opening_balance, balance) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 account.id(), owner, account.name() + " account", account.customerId(), account.name(), account.status(),
@@ -107,6 +128,12 @@ public class SeedService {
                 UUID.randomUUID(), owner, entry.accountId(), entry.reference(), entry.type(), money(entry.amount()), java.sql.Date.valueOf(entry.date()));
         }
         jdbc.update("INSERT INTO ledger_seed_imports(source, digest) VALUES ('legacy-v1', ?)", digest);
+    }
+
+    /** Refuse replacement of a globally identified account owned by somebody else. */
+    private void checkAccountOwner(String id, UUID owner) {
+        var owners = jdbc.queryForList("SELECT owner_id FROM accounts WHERE id = ?", UUID.class, id);
+        if (!owners.isEmpty() && !owners.getFirst().equals(owner)) throw new IllegalStateException("Seed account belongs to an unrelated customer");
     }
 
     /** Reuse only matching demo credentials, avoiding takeover of an existing registered address. */

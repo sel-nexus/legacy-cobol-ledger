@@ -8,6 +8,9 @@ import type { LoginRequest } from '../types';
 
 /** Collect credentials and enter the private route only after backend issuance. */
 export default function LoginPage() {
+  const demoEnabled = import.meta.env.VITE_DEMO_ENABLED !== 'false';
+  const demoEmail = import.meta.env.VITE_DEMO_EMAIL || 'demo@ledger.example';
+  const demoPassword = import.meta.env.VITE_DEMO_PASSWORD || 'LedgerDemo!2026';
   const [values, setValues] = useState<LoginRequest>({ email: '', password: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [error, setError] = useState('');
@@ -47,6 +50,16 @@ export default function LoginPage() {
         <h1 id="login-title">Your Ledger, privately.</h1>
         <p className="lead">Sign in with your registered profile. Your session is private to this browser tab.</p>
         <Link to="/signup">Create your profile</Link>
+        {demoEnabled && (
+          <aside aria-labelledby="demo-title">
+            <h2 id="demo-title">Try the demonstration</h2>
+            <p>Fictional data only. Email: <strong>{demoEmail}</strong></p>
+            <p>Password: <strong>{demoPassword}</strong></p>
+            <p>On A1001, deposit 250.00 and withdraw 100.00. Transfer 50.00 to your own A1005 account.</p>
+            <p>A1004 is frozen: postings are rejected. A withdrawal larger than the available balance is rejected without changing history.</p>
+            <p>Sign in as other@ledger.example with the same demo password to see an independent zero-balance account with empty history.</p>
+          </aside>
+        )}
       </div>
       <div className="card">
         <form onSubmit={submit} noValidate aria-busy={loading}>

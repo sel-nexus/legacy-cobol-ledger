@@ -23,3 +23,4 @@ ledger:
   seed-dir: ${LEDGER_SEED_DIR:../seed}
   demo-email: ${DEMO_EMAIL:demo@ledger.example}
   demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
+  demo-reset-enabled: ${DEMO_RESET_ENABLED:false}
