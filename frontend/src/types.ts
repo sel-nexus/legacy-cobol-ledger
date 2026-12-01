@@ -7,3 +7,15 @@ export interface ApiErrorBody { code: string; message: string; fields: Record<st
 export interface LoginRequest { email: string; password: string }
 /** Receive the backend-issued session and its public identity. */
 export interface LoginResponse { token: string; user: User; expiresAt: string }
+
+/** Describe a public owned account snapshot using exact integer cents. */
+export interface Account {
+  id: string;
+  label: string;
+  customerName: string;
+  status: 'ACTIVE' | 'FROZEN';
+  openingCents: number;
+  balanceCents: number;
+}
+/** Keep the owned total independent of the currently filtered cards. */
+export interface AccountOverview { items: Account[]; totalBalanceCents: number }

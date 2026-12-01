@@ -1,5 +1,15 @@
 # Changelog
 
+## Modernization — owned account overview
+
+- Added owner-scoped account list/detail APIs and dashboard with total balance, individual statuses, URL-based search/filter, loading, empty and retry states.
+- Added Flyway V3 PostgreSQL accounts, operations and journal integrity constraints, indexes and durable seed-import marker.
+- Added opt-in transactional seed import: five named customer identities retain original accounts, openings and all eight historical records; Asha receives a separate zero-opening savings account. Repeated import does not reset data or adopt unrelated identities.
+- Packaged unchanged original fixtures for standalone deployment; demo configuration and hints are opt-in.
+- Verified 10 real-PostgreSQL migration/account tests, eight dashboard component cases, 19 affected login regression cases and the strict TypeScript/Vite build. Corrected a test mock to return a fresh Response per request rather than reuse a consumed body.
+
+Original COBOL sources and fixtures remain unchanged. Account creation and posting/history UI are still planned subsequent slices; no live synchronization with legacy files is implied.
+
 ## Modernization — authentication slice
 
 - Added login, current-user and logout routes under `/api/v1/auth` with opaque random bearer sessions, SHA-256 token hashes, eight-hour expiry and PostgreSQL-backed revocation.

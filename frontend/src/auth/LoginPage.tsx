@@ -56,7 +56,14 @@ export default function LoginPage() {
         <p className="section-label">LEDGER / SIGN IN</p>
         <h1 id="login-title">Welcome back.</h1>
         <p className="muted">Sign in securely with your Ledger profile.</p>
-        <p className="muted">Use the email and password you registered. Demo profiles are not available yet.</p>
+        {import.meta.env.VITE_SEED_ON_STARTUP === 'true' ? (
+          <div className="demo-hints">
+            <p className="muted">Demo import is enabled. Use asha@example.com, ben@example.com, carlos@example.com, dina@example.com or emma@example.com.</p>
+            <p className="hint">Default dummy demo password: <code>LedgerDemo!2026</code>. If the operator changed DEMO_PASSWORD before import, use that value instead. Each profile sees only its own accounts.</p>
+          </div>
+        ) : (
+          <p className="muted">Use the email and password you registered. Demo profiles are not available yet.</p>
+        )}
         <Link to="/signup">Create your profile</Link>
       </section>
       <section className="form-panel" aria-labelledby="form-title">
