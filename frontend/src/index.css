@@ -84,6 +84,11 @@ button:disabled { opacity: 0.65; cursor: wait; }
 @media (prefers-reduced-motion: reduce) { * { transition-duration: 0ms !important; } }
 
 /* Extend the existing flat precision language for read-only owned accounts. */
+.movement { max-width: 760px; }
+.movement .section-label { margin-top: var(--space-8); }
+.movement select { width: 100%; max-width: 100%; }
+.movement select[aria-invalid='true'] { border-color: var(--error); }
+.movement article { border-bottom: 1px solid var(--border); margin-bottom: var(--space-6); padding-bottom: var(--space-6); }
 .dashboard-heading { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-6); }
 .balance-summary { padding: var(--space-8) 0; border-bottom: 1px solid var(--border); margin-bottom: var(--space-8); }
 .balance-summary p { margin: var(--space-2) 0; }

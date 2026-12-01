@@ -28,7 +28,7 @@ public class ErrorHandler {
     /** Reject malformed, missing or mistyped JSON without echoing the body. */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> malformed(HttpMessageNotReadableException ex) {
-        return ResponseEntity.badRequest().body(new ErrorResponse("INVALID_JSON", "Provide a valid registration JSON object.", Map.of()));
+        return ResponseEntity.badRequest().body(new ErrorResponse("INVALID_JSON", "Provide a valid JSON object.", Map.of()));
     }
     /** Fail safely on unexpected failures without exposing SQL or secrets. */
     @ExceptionHandler(Exception.class)

@@ -19,12 +19,21 @@
       "_origin": "ast"
     },
     {
+      "id": "changelog_modernization_first_account_creation",
+      "label": "Modernization \u2014 first-account creation",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L3",
+      "_origin": "ast"
+    },
+    {
       "id": "changelog_modernization_owned_account_overview",
       "label": "Modernization \u2014 owned account overview",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L3",
+      "source_location": "L12",
       "_origin": "ast"
     },
     {
@@ -33,7 +42,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L13",
+      "source_location": "L22",
       "_origin": "ast"
     },
     {
@@ -42,7 +51,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L23",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -51,7 +60,7 @@
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L32",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -256,7 +265,7 @@
       "label": "AccountController",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L8",
+      "source_location": "L10",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -282,8 +291,34 @@
       "label": ".AccountController()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L13",
+      "source_location": "L15",
       "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "label": ".create()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "_java_ret": "AccountResponse",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_accountcontroller_java_postmapping",
+      "label": "PostMapping",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "responsestatus",
+      "label": "ResponseStatus",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -291,7 +326,7 @@
       "label": ".list()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L15",
+      "source_location": "L24",
       "_java_ret": "Overview",
       "_callable": true,
       "_origin": "ast"
@@ -309,7 +344,7 @@
       "label": ".detail()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L21",
+      "source_location": "L30",
       "_java_ret": "AccountResponse",
       "_callable": true,
       "_origin": "ast"
@@ -327,7 +362,7 @@
       "label": "AccountRepository",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -345,7 +380,7 @@
       "label": ".findByOwnerIdOrderByIdAsc()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L13",
+      "source_location": "L16",
       "_callable": true,
       "_origin": "ast"
     },
@@ -354,7 +389,16 @@
       "label": ".findByIdAndOwnerId()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L15",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "label": ".insertNew()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L24",
       "_callable": true,
       "_origin": "ast"
     },
@@ -371,7 +415,7 @@
       "label": "AccountService",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L10",
+      "source_location": "L14",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -381,8 +425,18 @@
       "label": ".AccountService()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L15",
+      "source_location": "L21",
       "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L23"
+          }
+        ]
+      },
       "_origin": "ast"
     },
     {
@@ -390,7 +444,7 @@
       "label": "AccountResponse",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L17",
+      "source_location": "L32",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -400,7 +454,7 @@
       "label": ".from()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L20",
+      "source_location": "L35",
       "_java_ret": "AccountResponse",
       "_callable": true,
       "_origin": "ast"
@@ -410,9 +464,35 @@
       "label": "Overview",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L26",
+      "source_location": "L41",
       "_callable": true,
       "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "label": ".create()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "_java_ret": "AccountResponse",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "validate",
+            "receiver_type": "Validator",
+            "lang": "java",
+            "line": "L49"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "Map",
+            "lang": "java",
+            "line": "L51"
+          }
+        ]
+      },
       "_origin": "ast"
     },
     {
@@ -420,7 +500,7 @@
       "label": ".list()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L31",
+      "source_location": "L66",
       "_java_ret": "Overview",
       "_callable": true,
       "metadata": {
@@ -429,19 +509,19 @@
             "callee": "of",
             "receiver_type": "Set",
             "lang": "java",
-            "line": "L35"
+            "line": "L70"
           },
           {
             "callee": "of",
             "receiver_type": "Map",
             "lang": "java",
-            "line": "L37"
+            "line": "L72"
           },
           {
             "callee": "of",
             "receiver_type": "List",
             "lang": "java",
-            "line": "L42"
+            "line": "L77"
           }
         ]
       },
@@ -452,7 +532,7 @@
       "label": ".detail()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L48",
+      "source_location": "L83",
       "_java_ret": "AccountResponse",
       "_callable": true,
       "_origin": "ast"
@@ -462,7 +542,7 @@
       "label": ".requireOwner()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L54",
+      "source_location": "L89",
       "_callable": true,
       "metadata": {
         "unresolved_calls": [
@@ -470,7 +550,7 @@
             "callee": "of",
             "receiver_type": "Map",
             "lang": "java",
-            "line": "L55"
+            "line": "L90"
           }
         ]
       },
@@ -481,7 +561,7 @@
       "label": ".notFound()",
       "file_type": "code",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L58",
+      "source_location": "L93",
       "_java_ret": "ApiException",
       "_callable": true,
       "metadata": {
@@ -490,10 +570,77 @@
             "callee": "of",
             "receiver_type": "Map",
             "lang": "java",
-            "line": "L59"
+            "line": "L94"
           }
         ]
       },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_createaccountrequest",
+      "label": "CreateAccountRequest.java",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "label": "CreateAccountRequest",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L14",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer",
+      "label": "StrictLabelDeserializer",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L24",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer_deserialize",
+      "label": ".deserialize()",
+      "file_type": "code",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L28",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "hasToken",
+            "receiver_type": "JsonParser",
+            "lang": "java",
+            "line": "L30"
+          },
+          {
+            "callee": "from",
+            "receiver_type": "JsonMappingException",
+            "lang": "java",
+            "line": "L31"
+          },
+          {
+            "callee": "getText",
+            "receiver_type": "JsonParser",
+            "lang": "java",
+            "line": "L33"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_main_java_com_ledger_accounts_createaccountrequest_java_override",
+      "label": "Override",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
       "_origin": "ast"
     },
     {
@@ -1437,7 +1584,7 @@
       "_origin": "ast"
     },
     {
-      "id": "modifying",
+      "id": "backend_src_main_java_com_ledger_auth_sessionrepository_java_modifying",
       "label": "Modifying",
       "file_type": "code",
       "source_file": "",
@@ -1445,7 +1592,7 @@
       "_origin": "ast"
     },
     {
-      "id": "query",
+      "id": "backend_src_main_java_com_ledger_auth_sessionrepository_java_query",
       "label": "Query",
       "file_type": "code",
       "source_file": "",
@@ -2343,6 +2490,398 @@
             "receiver_type": "MessageDigest",
             "lang": "java",
             "line": "L159"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "label": "AccountCreationTest.java",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "label": "AccountCreationTest",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L22",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_java_mockmvc",
+      "label": "MockMvc",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "label": ".user()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L38",
+      "_java_ret": "UserResponse",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L39"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "label": ".bearer()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L42",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "label": ".serviceCreatesDefaultsAndReadbackWithBoundaryLabels()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L46",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L48"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L50"
+          },
+          {
+            "callee": "label",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L51"
+          },
+          {
+            "callee": "customerName",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "name",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L52"
+          },
+          {
+            "callee": "status",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L53"
+          },
+          {
+            "callee": "openingCents",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L54"
+          },
+          {
+            "callee": "balanceCents",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L55"
+          },
+          {
+            "callee": "queryForObject",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L58"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "label": ".serviceRejectsMissingIdentityAndInvalidLabelsWithoutWrites()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L65",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "asList",
+            "receiver_type": "Arrays",
+            "lang": "java",
+            "line": "L67"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L77"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "label": ".httpCreates201AndReadsBackOnlyForAuthenticatedOwner()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L80",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L84"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L85"
+          },
+          {
+            "callee": "readTree",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L88"
+          },
+          {
+            "callee": "getResponse",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L88"
+          },
+          {
+            "callee": "size",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L89"
+          },
+          {
+            "callee": "get",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L90"
+          },
+          {
+            "callee": "name",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L91"
+          },
+          {
+            "callee": "toString",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L97"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "label": ".httpAcceptsOneAndFortyCharacterLabelsAfterTrimming()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L109",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L112"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L113"
+          },
+          {
+            "callee": "writeValueAsString",
+            "receiver_type": "ObjectMapper",
+            "lang": "java",
+            "line": "L114"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "Map",
+            "lang": "java",
+            "line": "L114"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L117"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "label": ".httpRejectsInvalidBodiesAndUnauthenticatedCreation()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L120",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L123"
+          },
+          {
+            "callee": "perform",
+            "receiver_type": "MockMvc",
+            "lang": "java",
+            "line": "L127"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L136"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "label": ".collisionsRetryWithoutOverwritingAndExhaustionFailsSafely()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L139",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "executeWithoutResult",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L142"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L143"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L144"
+          },
+          {
+            "callee": "name",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L144"
+          },
+          {
+            "callee": "queryForList",
+            "receiver_type": "JdbcTemplate",
+            "lang": "java",
+            "line": "L145"
+          },
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L146"
+          },
+          {
+            "callee": "add",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L148"
+          },
+          {
+            "callee": "create",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L150"
+          }
+        ]
+      },
+      "_origin": "ast"
+    },
+    {
+      "id": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "label": ".concurrentCreationsWithSharedCandidateRemainUnique()",
+      "file_type": "code",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L159",
+      "_callable": true,
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "randomUUID",
+            "receiver_type": "UUID",
+            "lang": "java",
+            "line": "L161"
+          },
+          {
+            "callee": "newFixedThreadPool",
+            "receiver_type": "Executors",
+            "lang": "java",
+            "line": "L163"
+          },
+          {
+            "callee": "await",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L167"
+          },
+          {
+            "callee": "of",
+            "receiver_type": "List",
+            "lang": "java",
+            "line": "L168"
+          },
+          {
+            "callee": "countDown",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L173"
+          },
+          {
+            "callee": "id",
+            "receiver_type": "var",
+            "lang": "java",
+            "line": "L177"
           }
         ]
       },
@@ -4218,6 +4757,14 @@
       "_origin": "ast"
     },
     {
+      "id": "frontend_e2e_account_creation_spec",
+      "label": "account-creation.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/e2e/account-creation.spec.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
       "id": "frontend_e2e_accounts_spec",
       "label": "accounts.spec.ts",
       "file_type": "code",
@@ -4630,7 +5177,7 @@
       "label": "ProtectedHome()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4639,7 +5186,7 @@
       "label": "PublicHome()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4648,7 +5195,7 @@
       "label": "App()",
       "file_type": "code",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4676,6 +5223,74 @@
       "file_type": "code",
       "source_file": "frontend/src/HomePage.tsx",
       "source_location": "L9",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_test",
+      "label": "CreateAccountPage.test.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_test_identity",
+      "label": "identity",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_test_account",
+      "label": "account",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_test_response",
+      "label": "response()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L14",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_test_setup",
+      "label": "setup()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L18",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage",
+      "label": "CreateAccountPage.tsx",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "label": "CreateAccountPage()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L10",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_createaccountpage_createaccountpage_submit",
+      "label": "submit()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L29",
       "_callable": true,
       "_origin": "ast"
     },
@@ -4804,6 +5419,15 @@
       "file_type": "code",
       "source_file": "frontend/src/accounts/accountsApi.ts",
       "source_location": "L12",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_accounts_accountsapi_createaccount",
+      "label": "createAccount()",
+      "file_type": "code",
+      "source_file": "frontend/src/accounts/accountsApi.ts",
+      "source_location": "L17",
       "_callable": true,
       "_origin": "ast"
     },
@@ -5224,6 +5848,16 @@
       "file_type": "code",
       "source_file": "frontend/src/types.ts",
       "source_location": "L21",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "frontend_src_types_createaccountrequest",
+      "label": "CreateAccountRequest",
+      "file_type": "code",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L24",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast"
@@ -8462,8 +9096,32 @@
       "_origin": "ast"
     },
     {
+      "id": "org_springframework_http_httpstatus",
+      "label": "org.springframework.http.HttpStatus",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
       "id": "org_springframework_data_jpa_repository_jparepository",
       "label": "org.springframework.data.jpa.repository.JpaRepository",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_data_jpa_repository_modifying",
+      "label": "org.springframework.data.jpa.repository.Modifying",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_data_jpa_repository_query",
+      "label": "org.springframework.data.jpa.repository.Query",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
@@ -8478,8 +9136,16 @@
       "_origin": "ast"
     },
     {
-      "id": "org_springframework_http_httpstatus",
-      "label": "org.springframework.http.HttpStatus",
+      "id": "jakarta_validation_validator",
+      "label": "jakarta.validation.Validator",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_beans_factory_annotation_autowired",
+      "label": "org.springframework.beans.factory.annotation.Autowired",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
@@ -8502,16 +9168,32 @@
       "_origin": "ast"
     },
     {
-      "id": "org_springframework_http_responseentity",
-      "label": "org.springframework.http.ResponseEntity",
+      "id": "com_fasterxml_jackson_core_jsonparser",
+      "label": "com.fasterxml.jackson.core.JsonParser",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
       "_origin": "ast"
     },
     {
-      "id": "jakarta_validation_validator",
-      "label": "jakarta.validation.Validator",
+      "id": "com_fasterxml_jackson_databind_deserializationcontext",
+      "label": "com.fasterxml.jackson.databind.DeserializationContext",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "com_fasterxml_jackson_databind_jsondeserializer",
+      "label": "com.fasterxml.jackson.databind.JsonDeserializer",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_springframework_http_responseentity",
+      "label": "org.springframework.http.ResponseEntity",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
@@ -8678,22 +9360,6 @@
       "_origin": "ast"
     },
     {
-      "id": "org_junit_jupiter_params_parameterizedtest",
-      "label": "org.junit.jupiter.params.ParameterizedTest",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast"
-    },
-    {
-      "id": "org_junit_jupiter_params_provider_valuesource",
-      "label": "org.junit.jupiter.params.provider.ValueSource",
-      "file_type": "code",
-      "source_file": "",
-      "source_location": "",
-      "_origin": "ast"
-    },
-    {
       "id": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
       "label": "org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc",
       "file_type": "code",
@@ -8712,6 +9378,22 @@
     {
       "id": "org_springframework_test_context_activeprofiles",
       "label": "org.springframework.test.context.ActiveProfiles",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_junit_jupiter_params_parameterizedtest",
+      "label": "org.junit.jupiter.params.ParameterizedTest",
+      "file_type": "code",
+      "source_file": "",
+      "source_location": "",
+      "_origin": "ast"
+    },
+    {
+      "id": "org_junit_jupiter_params_provider_valuesource",
+      "label": "org.junit.jupiter.params.provider.ValueSource",
       "file_type": "code",
       "source_file": "",
       "source_location": "",
@@ -8739,7 +9421,7 @@
     },
     {
       "source": "changelog_changelog",
-      "target": "changelog_modernization_owned_account_overview",
+      "target": "changelog_modernization_first_account_creation",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
@@ -8749,11 +9431,21 @@
     },
     {
       "source": "changelog_changelog",
+      "target": "changelog_modernization_owned_account_overview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_changelog",
       "target": "changelog_modernization_authentication_slice",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L13",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8763,7 +9455,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L23",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8773,7 +9465,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L32",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8985,11 +9677,22 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountcontroller",
+      "target": "org_springframework_http_httpstatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller",
       "target": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -8999,7 +9702,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9010,7 +9713,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9021,7 +9724,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L11",
+      "source_location": "L13",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -9032,7 +9735,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9042,9 +9745,74 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L13",
+      "source_location": "L15",
       "weight": 1.0,
       "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller",
+      "target": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_identity",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountcontroller_java_postmapping",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "responsestatus",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "attribute",
       "_origin": "ast"
     },
     {
@@ -9053,7 +9821,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L15",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9063,7 +9831,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L15",
+      "source_location": "L24",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -9074,7 +9842,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L15",
+      "source_location": "L24",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9085,7 +9853,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L15",
+      "source_location": "L24",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9096,7 +9864,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L21",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9106,7 +9874,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L21",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -9117,7 +9885,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L21",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9128,7 +9896,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L21",
+      "source_location": "L30",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9146,7 +9914,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountrepository",
-      "target": "org_springframework_stereotype_repository",
+      "target": "org_springframework_data_jpa_repository_modifying",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -9157,11 +9925,33 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountrepository",
+      "target": "org_springframework_data_jpa_repository_query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository",
+      "target": "org_springframework_stereotype_repository",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository",
       "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9171,7 +9961,7 @@
       "relation": "inherits",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9181,7 +9971,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -9192,7 +9982,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L10",
+      "source_location": "L13",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9203,7 +9993,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L13",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9213,7 +10003,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L13",
+      "source_location": "L16",
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast"
@@ -9224,7 +10014,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L15",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9234,9 +10024,41 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
-      "source_location": "L15",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "target": "org_springframework_data_jpa_repository_modifying",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "target": "org_springframework_data_jpa_repository_query",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "attribute",
       "_origin": "ast"
     },
     {
@@ -9252,7 +10074,18 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountservice",
-      "target": "org_springframework_http_httpstatus",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice",
+      "target": "jakarta_validation_validator",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -9263,12 +10096,34 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_accounts_accountservice",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice",
+      "target": "org_springframework_http_httpstatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice",
       "target": "org_springframework_stereotype_service",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L6",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9279,7 +10134,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L7",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9289,7 +10144,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L10",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9299,7 +10154,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L10",
+      "source_location": "L14",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9310,7 +10165,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L10",
+      "source_location": "L14",
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast"
@@ -9321,7 +10176,18 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L13",
+      "source_location": "L17",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "target": "jakarta_validation_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L18",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast"
@@ -9332,7 +10198,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L15",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9342,7 +10208,61 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L15",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "target": "jakarta_validation_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "target": "jakarta_validation_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L26",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -9353,7 +10273,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L17",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9363,7 +10283,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L20",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9373,7 +10293,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L20",
+      "source_location": "L35",
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast"
@@ -9384,7 +10304,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L20",
+      "source_location": "L35",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9395,7 +10315,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L26",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9405,9 +10325,63 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L26",
+      "source_location": "L41",
       "weight": 1.0,
       "context": "generic_arg",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "org_springframework_transaction_annotation_transactional",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute",
       "_origin": "ast"
     },
     {
@@ -9416,7 +10390,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L31",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9426,7 +10400,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L31",
+      "source_location": "L66",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9437,7 +10411,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L48",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9447,7 +10421,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L48",
+      "source_location": "L83",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9458,7 +10432,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L54",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9468,7 +10442,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L58",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9478,7 +10452,7 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L58",
+      "source_location": "L93",
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast"
@@ -9490,7 +10464,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L21",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_requireowner",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_detail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9501,7 +10497,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L32",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9512,7 +10508,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L45",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9523,7 +10519,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L49",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9534,8 +10530,114 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L50",
+      "source_location": "L85",
       "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest",
+      "target": "com_fasterxml_jackson_core_jsonparser",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest",
+      "target": "com_fasterxml_jackson_databind_deserializationcontext",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest",
+      "target": "com_fasterxml_jackson_databind_jsondeserializer",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer",
+      "target": "com_fasterxml_jackson_databind_jsondeserializer",
+      "relation": "inherits",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer_deserialize",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer_deserialize",
+      "target": "com_fasterxml_jackson_core_jsonparser",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer_deserialize",
+      "target": "com_fasterxml_jackson_databind_deserializationcontext",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_createaccountrequest_strictlabeldeserializer_deserialize",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_java_override",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/CreateAccountRequest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "attribute",
       "_origin": "ast"
     },
     {
@@ -11123,7 +12225,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository_revoke",
-      "target": "modifying",
+      "target": "backend_src_main_java_com_ledger_auth_sessionrepository_java_modifying",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/auth/SessionRepository.java",
@@ -11134,7 +12236,7 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository_revoke",
-      "target": "query",
+      "target": "backend_src_main_java_com_ledger_auth_sessionrepository_java_query",
       "relation": "references",
       "confidence": "EXTRACTED",
       "source_file": "backend/src/main/java/com/ledger/auth/SessionRepository.java",
@@ -12662,6 +13764,557 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "jakarta_validation_validator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_jdbc_core_jdbctemplate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_test_context_activeprofiles",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_transaction_platformtransactionmanager",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "org_springframework_transaction_support_transactiontemplate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "org_springframework_boot_test_context_springboottest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "org_springframework_test_context_activeprofiles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "jakarta_validation_validator",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "org_springframework_jdbc_core_jdbctemplate",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "com_fasterxml_jackson_databind_objectmapper",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "org_springframework_transaction_platformtransactionmanager",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_java_mockmvc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L38",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L42",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L46",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L65",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L80",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L109",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L120",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L139",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L139",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "target": "org_junit_jupiter_api_test",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L159",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L110",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L140",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "target": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_accounts_accountoverviewtest",
       "target": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
       "relation": "imports",
@@ -12702,6 +14355,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
       "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountoverviewtest",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13420,6 +15084,17 @@
     },
     {
       "source": "backend_src_test_java_com_ledger_auth_authenticationtest",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/auth/AuthenticationTest.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_auth_authenticationtest",
       "target": "org_springframework_boot_test_autoconfigure_web_servlet_autoconfiguremockmvc",
       "relation": "imports",
       "context": "import",
@@ -13954,6 +15629,17 @@
       "confidence": "EXTRACTED",
       "source_file": "backend/src/test/java/com/ledger/auth/RegistrationTest.java",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_auth_registrationtest",
+      "target": "org_springframework_beans_factory_annotation_autowired",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/auth/RegistrationTest.java",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15047,6 +16733,17 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_e2e_account_creation_spec",
+      "target": "ref_playwright_test",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/e2e/account-creation.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_e2e_accounts_spec",
       "target": "ref_playwright_test",
       "relation": "imports_from",
@@ -15614,7 +17311,7 @@
     },
     {
       "source": "frontend_src_app",
-      "target": "frontend_src_auth_usesession",
+      "target": "frontend_src_accounts_createaccountpage",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -15625,12 +17322,23 @@
     },
     {
       "source": "frontend_src_app",
+      "target": "frontend_src_auth_usesession",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app",
       "target": "frontend_src_auth_usesession_sessionprovider",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15641,7 +17349,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15651,7 +17359,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15661,7 +17369,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15671,7 +17379,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15682,7 +17390,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15693,7 +17401,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15748,6 +17456,311 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/HomePage.tsx",
       "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "ref_testing_library_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "ref_testing_library_user_event",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "ref_vitest",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_app",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_api_session_key",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_accountsapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_accountsapi_createaccount",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_types_account",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_identity",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_account",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_response",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_setup",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test_setup",
+      "target": "frontend_src_accounts_createaccountpage_test_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_response",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_accounts_createaccountpage_test_setup",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "ref_react_router_dom",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_api",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_api_apierror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_types",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "type_only": true,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_types_account",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_accounts_accountsapi",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_accounts_accountsapi_createaccount",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage",
+      "target": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "target": "frontend_src_accounts_createaccountpage_createaccountpage_submit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -16176,6 +18189,17 @@
     },
     {
       "source": "frontend_src_accounts_accountsapi",
+      "target": "frontend_src_types_createaccountrequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/accountsApi.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountsapi",
       "target": "frontend_src_accounts_accountsapi_listaccounts",
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -16191,6 +18215,16 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/accountsApi.ts",
       "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountsapi",
+      "target": "frontend_src_accounts_accountsapi_createaccount",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/accountsApi.ts",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17421,6 +19455,16 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/types.ts",
       "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_types",
+      "target": "frontend_src_types_createaccountrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/types.ts",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21262,6 +23306,28 @@
       "_origin": "ast"
     },
     {
+      "source": "frontend_src_app",
+      "target": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test",
+      "target": "frontend_src_app_app",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "frontend_src_accounts_dashboardpage_test",
       "target": "frontend_src_app_app",
       "relation": "imports",
@@ -21367,7 +23433,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21378,7 +23444,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "target": "frontend_src_accounts_accountsapi_createaccount",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21423,6 +23500,17 @@
       "confidence": "EXTRACTED",
       "source_file": "frontend/src/accounts/accountsApi.ts",
       "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_accountsapi_createaccount",
+      "target": "frontend_src_api_requestjson",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/accounts/accountsApi.ts",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21647,6 +23735,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice",
+      "target": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_auth_authservice",
       "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
       "relation": "imports",
@@ -21724,6 +23823,17 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest",
+      "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_test_java_com_ledger_accounts_accountoverviewtest",
       "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
       "relation": "imports",
@@ -21768,6 +23878,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
       "target": "backend_src_main_java_com_ledger_common_apiexception_apiexception",
       "relation": "calls",
@@ -21775,7 +23897,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L36",
+      "source_location": "L71",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21787,7 +23909,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L55",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21836,6 +23958,78 @@
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/config/SecurityConfig.java",
       "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "target": "backend_src_main_java_com_ledger_auth_registrationrequest_registrationrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_loginrequest_loginrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "target": "backend_src_main_java_com_ledger_accounts_createaccountrequest_createaccountrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22021,13 +24215,25 @@
     },
     {
       "source": "frontend_src_app_protectedhome",
+      "target": "frontend_src_accounts_createaccountpage_createaccountpage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/App.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_app_protectedhome",
       "target": "frontend_src_accounts_dashboardpage_dashboardpage",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22039,7 +24245,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22051,7 +24257,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22063,7 +24269,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L35",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22075,7 +24281,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22087,7 +24293,31 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "frontend/src/App.tsx",
-      "source_location": "L42",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_test_setup",
+      "target": "frontend_src_app_app",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/accounts/CreateAccountPage.test.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "frontend_src_accounts_createaccountpage_createaccountpage_submit",
+      "target": "frontend_src_accounts_accountsapi_createaccount",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "frontend/src/accounts/CreateAccountPage.tsx",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22440,6 +24670,18 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_list",
       "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
       "relation": "calls",
@@ -22447,7 +24689,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L18",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22459,7 +24701,19 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
-      "source_location": "L23",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22471,7 +24725,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L39",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22483,7 +24737,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
-      "source_location": "L51",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22688,6 +24942,162 @@
       "confidence_score": 0.85,
       "source_file": "backend/src/main/java/com/ledger/common/ErrorHandler.java",
       "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_user",
+      "target": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice_register",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_bearer",
+      "target": "backend_src_main_java_com_ledger_auth_authservice_authservice_login",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_detail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicecreatesdefaultsandreadbackwithboundarylabels",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_servicerejectsmissingidentityandinvalidlabelswithoutwrites",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpcreates201andreadsbackonlyforauthenticatedowner",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httpacceptsoneandfortycharacterlabelsaftertrimming",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_httprejectsinvalidbodiesandunauthenticatedcreation",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_collisionsretrywithoutoverwritingandexhaustionfailssafely",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_insertnew",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_create",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L170",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "backend_src_test_java_com_ledger_accounts_accountcreationtest_accountcreationtest_concurrentcreationswithsharedcandidateremainunique",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_list",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountCreationTest.java",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23076,6 +25486,162 @@
       "_origin": "ast"
     },
     {
+      "source": "backend_src_main_java_com_ledger_accounts_account_account",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L10",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_account_account"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_account_account",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_findbyidandownerid",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_findbyidandownerid",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_account_account"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_account_account",
+      "target": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_findbyowneridorderbyidasc",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountRepository.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository_findbyowneridorderbyidasc",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_account_account"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_account_account",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse_from",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse_from",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_account_account"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_account_java_override",
+      "target": "backend_src_main_java_com_ledger_accounts_account_account_hashcode",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/Account.java",
+      "source_location": "L55",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_account_account_hashcode",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_account_java_override"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountcontroller_java_getmapping",
+      "target": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_detail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountController.java",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "attribute",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountcontroller_accountcontroller_detail",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountcontroller_java_getmapping"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L13",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L15",
+      "weight": 1.0,
+      "context": "parameter_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_accountservice",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L33",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountrepository_accountrepository"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_detail",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L48",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_accountservice_detail",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse",
+      "target": "backend_src_main_java_com_ledger_accounts_accountservice_overview",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/main/java/com/ledger/accounts/AccountService.java",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "generic_arg",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_accounts_accountservice_overview",
+      "_tgt": "backend_src_main_java_com_ledger_accounts_accountservice_accountresponse"
+    },
+    {
       "source": "backend_src_main_java_com_ledger_auth_authcontroller_java_postmapping",
       "target": "backend_src_main_java_com_ledger_auth_authcontroller_authcontroller_logout",
       "relation": "references",
@@ -23098,8 +25664,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter",
-      "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
@@ -23111,8 +25677,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter_sessionfilter",
-      "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter_sessionfilter"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
@@ -23124,8 +25690,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_config_securityconfig_securityconfig_securityfilterchain",
-      "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_main_java_com_ledger_config_securityconfig_securityconfig_securityfilterchain"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
@@ -23137,7 +25703,20 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest",
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L35",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
       "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
     },
     {
@@ -23181,6 +25760,19 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "target": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/auth/AuthenticationTest.java",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "_tgt": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
       "target": "backend_src_test_java_com_ledger_auth_registrationtest_registrationtest",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -23194,15 +25786,15 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
-      "target": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
       "relation": "references",
       "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/ledger/auth/AuthenticationTest.java",
-      "source_location": "L27",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L36",
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
       "_tgt": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice"
     },
     {
@@ -23215,8 +25807,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository",
-      "_tgt": "backend_src_main_java_com_ledger_auth_session_session"
+      "_src": "backend_src_main_java_com_ledger_auth_session_session",
+      "_tgt": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_session_session",
@@ -23228,8 +25820,8 @@
       "weight": 1.0,
       "context": "generic_arg",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository_findbytokenhash",
-      "_tgt": "backend_src_main_java_com_ledger_auth_session_session"
+      "_src": "backend_src_main_java_com_ledger_auth_session_session",
+      "_tgt": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository_findbytokenhash"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_session_java_override",
@@ -23241,8 +25833,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_session_session_hashcode",
-      "_tgt": "backend_src_main_java_com_ledger_auth_session_java_override"
+      "_src": "backend_src_main_java_com_ledger_auth_session_java_override",
+      "_tgt": "backend_src_main_java_com_ledger_auth_session_session_hashcode"
     },
     {
       "source": "httpservletrequest",
@@ -23267,8 +25859,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter_dofilterinternal",
-      "_tgt": "backend_src_main_java_com_ledger_auth_sessionfilter_java_override"
+      "_src": "backend_src_main_java_com_ledger_auth_sessionfilter_java_override",
+      "_tgt": "backend_src_main_java_com_ledger_auth_sessionfilter_sessionfilter_dofilterinternal"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository",
@@ -23280,8 +25872,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest",
-      "_tgt": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository"
+      "_src": "backend_src_main_java_com_ledger_auth_sessionrepository_sessionrepository",
+      "_tgt": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_user_user",
@@ -23332,8 +25924,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_auth_user_user_hashcode",
-      "_tgt": "backend_src_main_java_com_ledger_auth_user_java_override"
+      "_src": "backend_src_main_java_com_ledger_auth_user_java_override",
+      "_tgt": "backend_src_main_java_com_ledger_auth_user_user_hashcode"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_userrepository_userrepository",
@@ -23358,7 +25950,20 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest_user",
+      "_src": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "_tgt": "backend_src_test_java_com_ledger_auth_authenticationtest_authenticationtest_user"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_userresponse_userresponse",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest_newuser",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L53",
+      "weight": 1.0,
+      "context": "return_type",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest_newuser",
       "_tgt": "backend_src_main_java_com_ledger_auth_userresponse_userresponse"
     },
     {
@@ -23412,13 +26017,26 @@
       "_origin": "ast",
       "_src": "backend_src_main_java_com_ledger_common_errorhandler_errorhandler_validation",
       "_tgt": "exceptionhandler"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "target": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/accounts/AccountOverviewTest.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_test_java_com_ledger_accounts_accountoverviewtest_accountoverviewtest",
+      "_tgt": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder"
     }
   ],
   "metadata": {
-    "built_at": "2026-12-01T12:11:08.732495+00:00",
+    "built_at": "2026-12-01T12:27:47.190911+00:00",
     "version": "graph_update-v1",
     "codebase_root": "/var/lib/sel-nexus/artifacts-v2/T76digiai0000740930112621104614/developer",
     "force": true,
-    "files_scanned": 80
+    "files_scanned": 85
   }
 }

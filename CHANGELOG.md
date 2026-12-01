@@ -1,5 +1,15 @@
 # Changelog
 
+## Modernization — atomic deposits and withdrawals
+
+- Added authenticated posting API, exact integer-cent arithmetic, frozen/overdraft/capacity protection, globally unique case-sensitive references and PostgreSQL-backed retry fingerprints/results retained indefinitely.
+- Balance, operation, journal and saved response commit atomically; transaction-scoped locking protects concurrent withdrawals and identical requests. Failed operations leave no movement or journal record.
+- Added retry-safe movement form, owned account selection, immediate reference/leg/balance confirmation and dashboard wiring.
+- Added actual compiled-COBOL parity utility and comparison test using private fixture copies; original ledger files are unchanged.
+- Verified eight PostgreSQL posting tests plus one parity comparison, 15 movement UI cases and eight dashboard cases, standalone oracle utility and strict TypeScript/Vite build. Fixed source JSON coercion to require string tokens without weakening validation tests.
+
+Transfers and searchable history views remain subsequent planned slices. New submissions require a UUID Idempotency-Key; identical successful retries replay the original 201 response, changed payloads or new-key duplicate references return 409.
+
 ## Modernization — first-account creation
 
 - Added authenticated `POST /api/v1/accounts` with validated text labels, generated noncolliding identifiers, owner-derived customer identity, ACTIVE status and zero balances.

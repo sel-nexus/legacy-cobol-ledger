@@ -15,11 +15,11 @@ export class ApiError extends Error {
 /** Send a versioned request, supporting bodyless success and durable bearer identity.
  * Raises: ApiError for rejection; Error for unreadable or unreachable responses.
  */
-export async function requestJson<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function requestJson<T>(path: string, method = 'GET', body?: unknown, customHeaders: Record<string, string> = {}): Promise<T> {
   const base = (import.meta.env.VITE_API_BASE_URL ?? '/api/v1').replace(/\/$/, '');
   const publicAuth = path === '/auth/register' || path === '/auth/login';
   const token = publicAuth ? null : sessionStorage.getItem(SESSION_KEY);
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = { ...customHeaders };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
   let response: Response;

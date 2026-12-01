@@ -60,6 +60,7 @@ export default function DashboardPage() {
         </div>
         <Link to="/session">Your profile</Link>
       </div>
+      <p><Link to="/movements/new">Deposit or withdraw</Link></p>
       <section className="balance-summary" aria-label="Total owned balance" aria-busy={loading}>
         <p className="muted">Total across your accounts</p>
         <p className="balance-number">{overview ? units(overview.totalBalanceCents) : '—'}</p>
