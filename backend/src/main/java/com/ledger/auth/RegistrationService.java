@@ -30,6 +30,9 @@ public class RegistrationService {
      */
     @Transactional
     public UserResponse register(RegistrationRequest request) {
+        if (request == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Check the highlighted fields.", Map.of());
+        }
         var fields = new TreeMap<String, String>();
         validator.validate(request).forEach(v -> fields.put(v.getPropertyPath().toString(), v.getMessage()));
         // BCrypt accepts at most 72 UTF-8 bytes, not 72 arbitrary Unicode characters.

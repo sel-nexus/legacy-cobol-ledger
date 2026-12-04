@@ -1,16 +1,21 @@
 /** Verify posting journeys against real isolated owners and read-only frozen seed accounts. */
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Page, Request } from '@playwright/test';
+import type { AccountOverview, HistoryPage, PostingResult, PostingRequest } from '../src/types';
 
 /** Capture errors; only one resource diagnostic from an asserted rejection window is expected. */
 function errorsFor(page: Page) {
   const errors: string[] = [];
   let rejection: { url: string; body: string; remaining: number; responseRemaining: number } | undefined;
+  let deliveryLoss: { url: string; remaining: number } | undefined;
   page.on('console', message => {
     if (message.type() !== 'error') return;
     if (rejection?.remaining && message.location().url === rejection.url
       && message.text() === 'Failed to load resource: the server responded with a status of 409 (Conflict)') {
       rejection.remaining--;
+    } else if (deliveryLoss?.remaining && message.location().url === deliveryLoss.url
+      && message.text() === 'Failed to load resource: net::ERR_FAILED') {
+      deliveryLoss.remaining--;
     } else errors.push(message.text());
   });
   page.on('pageerror', error => errors.push(error.message));
@@ -22,7 +27,9 @@ function errorsFor(page: Page) {
     }
   });
   return { errors, beginRejection: (body: object) => { rejection = { url: new URL('/api/v1/transactions', page.url()).href, body: JSON.stringify(body), remaining: 1, responseRemaining: 1 }; },
-    endRejection: () => { rejection = undefined; } };
+    endRejection: () => { rejection = undefined; },
+    beginDeliveryLoss: (url: string) => { deliveryLoss = { url, remaining: 1 }; },
+    endDeliveryLoss: () => { deliveryLoss = undefined; } };
 }
 
 /** Register a fresh owner and create/fund an account through the real API, never changing demo balances. */
@@ -48,7 +55,7 @@ async function customer(page: Page) {
   });
   expect(funded.status()).toBe(201);
   expect((await funded.json()).accounts[0].balanceCents).toBe(100000);
-  return { email, accountId: account.id as string };
+  return { email, accountId: account.id as string, headers };
 }
 /** Sign in through visible navigation after the sole initial goto. */
 async function login(page: Page, email: string) {
@@ -126,6 +133,118 @@ test('deposits and withdrawals confirm exact legs, reject overdraft and duplicat
   const units = `${((afterDeposit - 10) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} units`;
   await expect(page.getByRole('article', { name: `Account ${accountId}`, exact: true })).toContainText(units);
   expect(errors.errors).toEqual([]);
+});
+
+test('retries the same committed movement after losing browser delivery and returning from accounts without posting a second leg', async ({ page }) => {
+  const diagnostics = errorsFor(page);
+  const fixture = await customer(page);
+  const session = await login(page, fixture.email);
+  const body: PostingRequest = {
+    accountId: fixture.accountId, type: 'DEPOSIT', amount: '0.30',
+    reference: `REPLAY-${crypto.randomUUID().replaceAll('-', '').slice(0, 16)}`,
+  };
+  await page.getByRole('link', { name: 'Deposit or withdraw', exact: true }).click();
+  await page.getByLabel('Account', { exact: true }).selectOption(body.accountId);
+  await page.getByLabel('Movement', { exact: true }).selectOption(body.type);
+  await page.getByLabel('Amount in units').fill(body.amount);
+  await page.getByLabel('Reference', { exact: true }).fill(body.reference);
+  let first!: Request;
+  let original!: PostingResult;
+  const failures: Request[] = [];
+  page.on('requestfailed', request => failures.push(request));
+  await page.route('**/api/v1/transactions', async route => {
+    if (route.request().method() !== 'POST') {
+      await route.continue();
+      return;
+    }
+    first = route.request();
+    // Commit on the real backend first. Only delivery to the browser is discarded.
+    const committed = await route.fetch({ maxRetries: 0 });
+    expect(committed.status()).toBe(201);
+    original = await committed.json();
+    diagnostics.beginDeliveryLoss(first.url());
+    await route.abort('failed');
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Post movement', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Unable to reach Ledger. Check your connection and try again.');
+  await expect(page.getByRole('status')).toContainText('The outcome is not confirmed');
+  await expect(page.getByRole('region', { name: 'Posting confirmation' })).toHaveCount(0);
+  for (const label of ['Account', 'Movement', 'Amount in units', 'Reference']) {
+    await expect(page.getByLabel(label, { exact: true })).toBeDisabled();
+  }
+  expect(failures).toEqual([first]);
+  expect(first.failure()?.errorText).toBe('net::ERR_FAILED');
+  diagnostics.endDeliveryLoss();
+  expect(first.postDataJSON()).toEqual(body);
+  const key = first.headers()['idempotency-key'];
+  expect(key).toMatch(/^[0-9a-f-]{36}$/);
+  expect(first.headers().authorization).toBe(`Bearer ${session.token}`);
+  expect(original.reference).toBe(body.reference);
+  expect(original.transactions).toHaveLength(1);
+  expect(original.transactions[0]).toMatchObject({
+    accountId: body.accountId, type: 'DEPOSIT', amountCents: 30,
+    reference: body.reference, status: 'COMPLETED', balanceAfterCents: 100030,
+  });
+  // Independent reads prove the first request committed before the user retries.
+  const committedAccount = await page.request.get(`/api/v1/accounts/${body.accountId}`, { headers: fixture.headers });
+  expect(committedAccount.status()).toBe(200);
+  expect((await committedAccount.json()).balanceCents).toBe(100030);
+  const committedHistory = await page.request.get('/api/v1/transactions', {
+    headers: fixture.headers, params: { accountId: body.accountId, q: body.reference },
+  });
+  expect(committedHistory.status()).toBe(200);
+  const beforeRetry: HistoryPage = await committedHistory.json();
+  expect(beforeRetry.totalElements).toBe(1);
+  expect(beforeRetry.items).toEqual(original.transactions);
+  // Leaving the page must preserve this unresolved intent, not silently start another.
+  await page.getByRole('link', { name: 'Back to accounts', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Account overview', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Deposit or withdraw', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Retry same movement', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Account', { exact: true })).toHaveValue(body.accountId);
+  await expect(page.getByLabel('Account', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('Movement', { exact: true })).toHaveValue(body.type);
+  await expect(page.getByLabel('Movement', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('Amount in units', { exact: true })).toHaveValue(body.amount);
+  await expect(page.getByLabel('Amount in units', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('Reference', { exact: true })).toHaveValue(body.reference);
+  await expect(page.getByLabel('Reference', { exact: true })).toBeDisabled();
+  const replayResponse = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/transactions'
+    && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Retry same movement', exact: true }).click();
+  const replay = await replayResponse;
+  expect(replay.status()).toBe(201);
+  expect(replay.request().postData()).toBe(first.postData());
+  expect(replay.request().postDataJSON()).toEqual(body);
+  expect(replay.request().headers()['idempotency-key']).toBe(key);
+  expect(replay.request().headers().authorization).toBe(first.headers().authorization);
+  expect(await replay.json()).toEqual(original); // Includes the original journal ID and reference.
+  const confirmation = page.getByRole('region', { name: 'Posting confirmation' });
+  await expect(confirmation).toContainText(body.reference);
+  await expect(confirmation.getByRole('article')).toHaveCount(1);
+  await expect(confirmation).toContainText('Deposit: 0.30 units');
+  await expect(confirmation).toContainText('Updated balance: 1,000.30 units');
+  const balances = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/accounts'
+    && r.request().method() === 'GET');
+  const history = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/transactions'
+    && r.request().method() === 'GET' && new URL(r.url()).searchParams.get('accountId') === '');
+  await confirmation.getByRole('link', { name: 'View updated accounts', exact: true }).click();
+  const balanceResponse = await balances;
+  expect(balanceResponse.status()).toBe(200);
+  const overview: AccountOverview = await balanceResponse.json();
+  expect(overview.items).toEqual(original.accounts);
+  expect(overview.totalBalanceCents).toBe(100030);
+  await expect(page.getByRole('article', { name: `Account ${body.accountId}`, exact: true })).toContainText('1,000.30 units');
+  const historyResponse = await history;
+  expect(historyResponse.status()).toBe(200);
+  const allHistory: HistoryPage = await historyResponse.json();
+  expect(allHistory.totalElements).toBe(2); // One fixture deposit and exactly one replayed posting.
+  expect(allHistory.items.filter(leg => leg.reference === body.reference)).toEqual(original.transactions);
+  const recent = page.getByRole('region', { name: 'Recent activity', exact: true });
+  await expect(recent.getByRole('article')).toHaveCount(2);
+  await expect(recent.getByRole('article', { name: `Journal ${original.transactions[0].id}`, exact: true })).toContainText(body.reference);
+  expect(failures).toEqual([first]);
+  expect(diagnostics.errors).toEqual([]);
 });
 
 test('frozen owned account rejects deposits and withdrawals without changing its balance', async ({ page }) => {

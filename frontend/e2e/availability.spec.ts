@@ -7,15 +7,17 @@ for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize(viewport);
-    const responsePromise = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/api/health'));
-    await page.goto('/');
+    const responsePromise = page.waitForResponse(response => new URL(response.url()).pathname === '/api/health'
+      && response.request().method() === 'GET');
+    await page.goto('/status');
     const response = await responsePromise;
     expect(response.status()).toBe(200);
     const health = await response.json();
     expect(health).toEqual({ status: 'UP' });
     await expect(page.getByRole('heading', { name: 'Service is available' })).toBeVisible();
     await expect(page.getByText(health.status, { exact: true })).toBeVisible();
-    const retryResponse = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/api/health'));
+    const retryResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/api/health'
+      && response.request().method() === 'GET');
     await page.getByRole('button', { name: 'Check again' }).click();
     expect((await retryResponse).status()).toBe(200);
     await expect(page.getByText(health.status, { exact: true })).toBeVisible();

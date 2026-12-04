@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
       setupFiles: ['./src/testSetup.ts'],
       include: ['src/**/*.test.tsx'],
       restoreMocks: true,
-      coverage: { provider: 'v8', include: ['src/StatusPage.tsx', 'src/api.ts', 'src/auth/**/*.tsx', 'src/auth/authApi.ts'] },
+      coverage: { provider: 'v8', include: ['src/**/*.{ts,tsx}'], exclude: ['src/**/*.test.tsx', 'src/testSetup.ts', 'src/types.ts', 'src/vite-env.d.ts', 'src/main.tsx'] },
     },
   };
 });

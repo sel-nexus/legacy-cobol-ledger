@@ -25,7 +25,7 @@ export default defineConfig({
     {
       command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1',
       url: 'http://127.0.0.1:5173', timeout: 30000, reuseExistingServer: false,
-      env: { FRONTEND_PORT: '5173', DEV_API_TARGET: 'http://127.0.0.1:8080', VITE_API_BASE_URL: '/api/v1' },
+      env: { FRONTEND_PORT: '5173', API_PROXY_TARGET: 'http://127.0.0.1:8080', VITE_API_BASE_URL: '/api/v1' },
     },
   ],
 });

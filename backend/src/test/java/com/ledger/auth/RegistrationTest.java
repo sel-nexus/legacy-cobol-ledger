@@ -2,8 +2,11 @@ package com.ledger.auth;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ledger.common.ApiException;
+import jakarta.validation.Validator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.*;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -14,6 +17,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import static org.assertj.core.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -29,6 +34,87 @@ class RegistrationTest {
     @Autowired PasswordEncoder passwords;
     @Autowired JdbcTemplate jdbc;
     @Autowired ObjectMapper json;
+    @Autowired Validator validator;
+    @Autowired PlatformTransactionManager transactions;
+
+    /** Reject a null direct request safely without changing any identity or session row. */
+    @Test void serviceRejectsNullRequestWithoutWrites() {
+        var identities = jdbc.queryForList("select * from users order by id");
+        var sessions = jdbc.queryForList("select * from sessions order by id");
+        assertThatThrownBy(() -> registration.register(null)).isExactlyInstanceOf(ApiException.class)
+                .hasMessage("Check the highlighted fields.")
+                .isInstanceOfSatisfying(ApiException.class, failure -> {
+                    assertThat(failure.getStatus().value()).isEqualTo(400);
+                    assertThat(failure.getCode()).isEqualTo("VALIDATION_ERROR");
+                    assertThat(failure.getFields()).isEmpty();
+                    assertThat(failure.getCause()).isNull();
+                });
+        assertThat(jdbc.queryForList("select * from users order by id")).isEqualTo(identities);
+        assertThat(jdbc.queryForList("select * from sessions order by id")).isEqualTo(sessions);
+    }
+
+    /** Force both normalized requests past the real precheck before either real unique insert. */
+    @Test void concurrentNormalizedRegistrationReturnsOneIdentityAndSafeConflict() throws Exception {
+        String email = email();
+        var readyToHash = new CyclicBarrier(2);
+        // Encoding is reached only after existsByEmail returned false. No database method is mocked.
+        PasswordEncoder coordinatedPasswords = new PasswordEncoder() {
+            /** Wait for both prechecks, then use the application's real salted hash. */
+            @Override public String encode(CharSequence raw) {
+                try {
+                    readyToHash.await(15, TimeUnit.SECONDS);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException("Registration coordination interrupted.", ex);
+                } catch (BrokenBarrierException | TimeoutException ex) {
+                    throw new IllegalStateException("Both registration prechecks must finish.", ex);
+                }
+                return passwords.encode(raw);
+            }
+            /** Retain the real verification policy. */
+            @Override public boolean matches(CharSequence raw, String encoded) {
+                return passwords.matches(raw, encoded);
+            }
+        };
+        var racingService = new RegistrationService(users, coordinatedPasswords, validator);
+        var pool = Executors.newFixedThreadPool(2);
+        try {
+            var requests = List.of(
+                    new RegistrationRequest("Asha", "  " + email.toUpperCase(java.util.Locale.ROOT) + "  ", "safe-password-123"),
+                    new RegistrationRequest("Ben", email, "other-password-123"));
+            var futures = requests.stream().map(request -> pool.submit(() -> {
+                try {
+                    return (Object) new TransactionTemplate(transactions).execute(status -> racingService.register(request));
+                } catch (ApiException failure) {
+                    return failure;
+                }
+            })).toList();
+            var outcomes = List.of(futures.get(0).get(30, TimeUnit.SECONDS), futures.get(1).get(30, TimeUnit.SECONDS));
+            var successes = outcomes.stream().filter(UserResponse.class::isInstance).map(UserResponse.class::cast).toList();
+            var failures = outcomes.stream().filter(ApiException.class::isInstance).map(ApiException.class::cast).toList();
+            assertThat(successes).hasSize(1);
+            assertThat(failures).hasSize(1);
+            var winner = successes.getFirst();
+            var failure = failures.getFirst();
+            assertThat(failure).isExactlyInstanceOf(ApiException.class).hasMessage("This email is already registered.");
+            assertThat(failure.getStatus().value()).isEqualTo(409);
+            assertThat(failure.getCode()).isEqualTo("EMAIL_EXISTS");
+            assertThat(failure.getFields()).containsExactlyEntriesOf(Map.of("email", "This email is already registered."));
+            assertThat(failure.getCause()).isNull();
+            assertThat(winner.email()).isEqualTo(email);
+            var stored = users.findByEmail(email).orElseThrow();
+            assertThat(stored.getId()).isEqualTo(winner.id());
+            assertThat(stored.getName()).isEqualTo(winner.name());
+            String winningPassword = winner.name().equals("Asha") ? "safe-password-123" : "other-password-123";
+            assertThat(stored.getPasswordHash()).hasSize(60).isNotEqualTo(winningPassword);
+            assertThat(passwords.matches(winningPassword, stored.getPasswordHash())).isTrue();
+            assertThat(jdbc.queryForObject("select count(*) from users where email=?", Integer.class, email)).isEqualTo(1);
+            assertThat(jdbc.queryForList("select s.* from sessions s join users u on u.id=s.user_id where u.email=?", email)).isEmpty();
+        } finally {
+            pool.shutdownNow();
+            assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+        }
+    }
 
     /** Allocate a unique natural key without clearing unrelated test data. */
     private String email() { return UUID.randomUUID() + "@example.com"; }

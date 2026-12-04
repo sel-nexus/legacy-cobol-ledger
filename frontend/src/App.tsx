@@ -51,6 +51,7 @@ export default function App() {
       <SessionProvider>
         <header className="site-header">
           <Link className="brand" to="/">Ledger</Link>
+          <Link to="/status">Service status</Link>
         </header>
         <Routes>
           <Route path="/" element={<PublicHome />} />

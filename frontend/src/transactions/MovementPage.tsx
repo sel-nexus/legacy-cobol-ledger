@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ApiError } from '../api';
+import { ApiError, SESSION_KEY } from '../api';
+import { clearPending, pendingStorageKey, restorePending } from './pendingIntent';
 import { listAccounts } from '../accounts/accountsApi';
 import { postMovement } from './transactionsApi';
 import type { Account, PostingRequest, PostingResult } from '../types';
@@ -30,6 +31,8 @@ export default function MovementPage() {
   const [result, setResult] = useState<PostingResult | null>(null);
   const pending = useRef<{ body: PostingRequest; key: string } | null>(null);
   const inFlight = useRef(false);
+  const sessionToken = useRef(sessionStorage.getItem(SESSION_KEY));
+  const storageScope = useRef<string | null>(null);
   useEffect(() => {
     const previous = document.title;
     document.title = 'Deposit or withdraw · Ledger';
@@ -39,10 +42,26 @@ export default function MovementPage() {
     let active = true;
     setLoading(true);
     setLoadError('');
-    listAccounts().then(value => {
+    (async () => {
+      if (!sessionToken.current) throw new Error('Sign in before posting.');
+      const scope = await pendingStorageKey(sessionToken.current, 'movement');
+      if (!active) return null;
+      storageScope.current = scope;
+      const saved = restorePending<PostingRequest>(scope, 'movement');
+      if (saved) {
+        pending.current = saved;
+        setAccountId(saved.body.accountId);
+        setType(saved.body.type);
+        setAmount(saved.body.amount);
+        setReference(saved.body.reference);
+        setAmbiguous(true);
+      }
+      return listAccounts();
+    })().then(value => {
+      if (!value) return;
       if (!active) return;
       setAccounts(value.items);
-      setAccountId(current => value.items.some(a => a.id === current) ? current : value.items[0]?.id ?? '');
+      if (!pending.current) setAccountId(current => value.items.some(a => a.id === current) ? current : value.items[0]?.id ?? '');
     }).catch(failure => {
       if (active) setLoadError(failure instanceof Error ? failure.message : 'Unable to load accounts.');
     }).finally(() => { if (active) setLoading(false); });
@@ -53,6 +72,10 @@ export default function MovementPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current) return;
+    if (!storageScope.current || sessionToken.current !== sessionStorage.getItem(SESSION_KEY)) {
+      setError('Your session changed. Sign in again before starting a movement.');
+      return;
+    }
     const next: Record<string, string> = {};
     if (!accounts.some(a => a.id === accountId)) next.accountId = 'Choose an owned account.';
     if (!/^[0-9]{1,10}(\.[0-9]{1,2})?$/.test(amount) || /\s/.test(amount) || !/[1-9]/.test(amount)) next.amount = 'Use a positive decimal amount with at most two decimal places.';
@@ -64,7 +87,9 @@ export default function MovementPage() {
     setBusy(true);
     setError('');
     try {
+      sessionStorage.setItem(storageScope.current, JSON.stringify(pending.current));
       const confirmed = await postMovement(pending.current.body, pending.current.key);
+      clearPending(storageScope.current, pending.current.key);
       setResult(confirmed);
       setAccounts(current => current.map(a => confirmed.accounts.find(updated => updated.id === a.id) ?? a));
       setAmbiguous(false);
@@ -74,7 +99,10 @@ export default function MovementPage() {
       setAmbiguous(uncertain);
       setError(failure instanceof Error ? failure.message : 'Unable to complete the movement.');
       if (failure instanceof ApiError) setFields(failure.body.fields);
-      if (!uncertain) pending.current = null;
+      if (!uncertain) {
+        clearPending(storageScope.current, pending.current!.key);
+        pending.current = null;
+      }
     } finally {
       inFlight.current = false;
       setBusy(false);

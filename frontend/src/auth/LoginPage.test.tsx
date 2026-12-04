@@ -1,13 +1,19 @@
 /** Exercise login, routing and session recovery with only external HTTP mocked. */
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, configure, getConfig, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { SESSION_KEY } from '../api';
 import type { LoginResponse } from '../types';
 
 const identity = { id: 'identity', name: 'Asha', email: 'asha@example.com' };
 const password = 'safe-password-123';
+const defaultAsyncWrapper = getConfig().asyncWrapper;
+
+afterEach(() => {
+  configure({ asyncWrapper: defaultAsyncWrapper });
+  vi.useRealTimers();
+});
 
 /** Build a server-issued session whose expiry remains within browser timer limits. */
 function sessionResponse(): Response {
@@ -170,6 +176,54 @@ describe('LoginPage', () => {
 });
 
 describe('authenticated session routing', () => {
+  it('expires a server-issued session at its deadline and redirects without another HTTP request', async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-01-01T12:00:00.000Z'));
+    // Drain user-event's async work without Testing Library's real-clock wait.
+    configure({ asyncWrapper: async callback => {
+      const result = await callback();
+      await vi.advanceTimersByTimeAsync(0);
+      return result;
+    } });
+    const session: LoginResponse = {
+      token: 'near-expiry-server-token',
+      user: identity,
+      expiresAt: new Date(Date.now() + 1_000).toISOString(),
+    };
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(JSON.stringify(session), { status: 200 }),
+    );
+    window.history.replaceState({}, '', '/login');
+    const view = render(<App />);
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    try {
+      await fill(user);
+      await act(async () => {
+        await user.click(screen.getByRole('button', { name: /^Sign in$/ }));
+      });
+      expect(screen.getByRole('heading', { name: 'Welcome, Asha.' })).toBeVisible();
+      expect(screen.getByText('Signed in as asha@example.com.')).toBeVisible();
+      expect(sessionStorage.getItem(SESSION_KEY)).toBe(session.token);
+      expect(window.location.pathname).toBe('/session');
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(999); });
+      expect(sessionStorage.getItem(SESSION_KEY)).toBe(session.token);
+      expect(screen.getByRole('heading', { name: 'Welcome, Asha.' })).toBeVisible();
+
+      await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+      expect(sessionStorage.getItem(SESSION_KEY)).toBeNull();
+      expect(screen.queryByText('Signed in as asha@example.com.')).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { name: 'Welcome, Asha.' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Sign out' })).not.toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Welcome back.' })).toBeVisible();
+      expect(window.location.pathname).toBe('/login');
+      expect(fetch).toHaveBeenCalledTimes(1);
+    } finally {
+      view.unmount();
+      vi.useRealTimers();
+    }
+  });
+
   it('redirects an unauthenticated protected entry without issuing HTTP', async () => {
     const fetch = vi.spyOn(globalThis, 'fetch');
     setup('/session');

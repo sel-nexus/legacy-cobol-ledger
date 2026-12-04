@@ -58,7 +58,10 @@ export default function LoginPage() {
         <p className="muted">Sign in securely with your Ledger profile.</p>
         {import.meta.env.VITE_SEED_ON_STARTUP === 'true' ? (
           <div className="demo-hints">
-            <p className="muted">Demo import is enabled. Use asha@example.com, ben@example.com, carlos@example.com, dina@example.com or emma@example.com.</p>
+            <p className="muted">
+              Demo import is enabled. Use asha@example.com, ben@example.com, carlos@example.com,
+              dina@example.com or emma@example.com.
+            </p>
             <p className="hint">
               Default dummy demo password:{' '}
               <code>LedgerDemo!2026</code>

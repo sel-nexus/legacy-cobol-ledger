@@ -9,13 +9,15 @@ try {
   for (const [name, viewport] of [['desktop', { width: 1440, height: 1000 }], ['mobile', { width: 390, height: 844 }]]) {
     const page = await browser.newPage({ viewport });
     const capture = async state => {
+      await page.evaluate(async () => { await document.fonts.ready; });
+      const fonts = await page.evaluate(() => Array.from(document.fonts).map(font => ({ family: font.family, status: font.status })));
       await page.screenshot({ path: `${output}/${name}-${state}.png`, fullPage: true });
       const tree = page.accessibility?.snapshot ? await page.accessibility.snapshot() : await page.locator('body').ariaSnapshot();
       const styles = await page.evaluate(() => {
         const body = getComputedStyle(document.body);
         return { font: body.fontFamily, background: body.backgroundColor, color: body.color, width: document.documentElement.scrollWidth, viewport: innerWidth };
       });
-      await writeFile(`${output}/${name}-${state}.txt`, JSON.stringify({ tree, styles }, null, 2) + '\n' + await page.content());
+      await writeFile(`${output}/${name}-${state}.txt`, JSON.stringify({ tree, styles, fonts, noHorizontalOverflow: styles.width <= styles.viewport }, null, 2) + '\n' + await page.content());
     };
     await page.goto(base);
     await page.getByRole('link', { name: /^Sign in$/ }).click();

@@ -49,7 +49,12 @@ export default function AccountDetailPage() {
           <section className="balance-summary" aria-label="Account snapshot">
             <p className="account-id">{account.id}</p>
             <p>{account.customerName}</p>
-            <span role="status" className={`status-badge status-${account.status.toLowerCase()}`}>{account.status === 'FROZEN' ? 'Frozen' : 'Active'}</span>
+            <span
+              role="status"
+              className={`status-badge status-${account.status.toLowerCase()}`}
+            >
+              {account.status === 'FROZEN' ? 'Frozen' : 'Active'}
+            </span>
             <p className="muted">Current balance</p>
             <p className="balance-number">{units(account.balanceCents)}</p>
             <p className="hint">Opening balance: {units(account.openingCents)}</p>
@@ -57,7 +62,12 @@ export default function AccountDetailPage() {
               <p className="hint">Frozen account. Money movements are unavailable; your statement remains readable.</p>
             ) : (
               <div className="account-actions">
-                <Link className="button button-primary" to={`/movements/new?accountId=${encodeURIComponent(account.id)}`}>Deposit or withdraw</Link>
+                <Link
+                  className="button button-primary"
+                  to={`/movements/new?accountId=${encodeURIComponent(account.id)}`}
+                >
+                  Deposit or withdraw
+                </Link>
                 <Link to="/transfers/new">Transfer between accounts</Link>
               </div>
             )}

@@ -1,6 +1,6 @@
 /** Exercise own-account transfers through real desktop/mobile UI and isolated backend fixtures. */
 import { test, expect } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { Page, Request } from '@playwright/test';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { Account, AccountOverview, HistoryPage, PostingResult, TransferRequest } from '../src/types';
@@ -9,11 +9,15 @@ import type { Account, AccountOverview, HistoryPage, PostingResult, TransferRequ
 function errorsFor(page: Page) {
   const errors: string[] = [];
   let rejection: { url: string; body: string; remaining: number; responseRemaining: number } | undefined;
+  let deliveryLoss: { url: string; remaining: number } | undefined;
   page.on('console', message => {
     if (message.type() !== 'error') return;
     if (rejection?.remaining && message.location().url === rejection.url
       && message.text() === 'Failed to load resource: the server responded with a status of 409 (Conflict)') {
       rejection.remaining--;
+    } else if (deliveryLoss?.remaining && message.location().url === deliveryLoss.url
+      && message.text() === 'Failed to load resource: net::ERR_FAILED') {
+      deliveryLoss.remaining--;
     } else errors.push(message.text());
   });
   page.on('pageerror', error => errors.push(error.message));
@@ -25,7 +29,9 @@ function errorsFor(page: Page) {
     }
   });
   return { errors, beginRejection: (body: TransferRequest) => { rejection = { url: new URL('/api/v1/transfers', page.url()).href, body: JSON.stringify(body), remaining: 1, responseRemaining: 1 }; },
-    endRejection: () => { rejection = undefined; } };
+    endRejection: () => { rejection = undefined; },
+    beginDeliveryLoss: (url: string) => { deliveryLoss = { url, remaining: 1 }; },
+    endDeliveryLoss: () => { deliveryLoss = undefined; } };
 }
 /** Register a unique owner, create accounts via API, and fund through real posting. */
 async function customer(page: Page, count = 2, amount = '1000.00') {
@@ -51,7 +57,7 @@ async function customer(page: Page, count = 2, amount = '1000.00') {
   });
   expect(funded.status()).toBe(201);
   expect((await funded.json()).accounts[0].balanceCents).toBe(Number(amount) * 100);
-  return { email, userId: user.id as string, accounts };
+  return { email, userId: user.id as string, accounts, headers };
 }
 /** No freeze API exists: scope the test-only status update to this new owner in
  * Playwright's disposable real database. Never touch original demo accounts.
@@ -205,6 +211,134 @@ test('transfers exact cents, confirms both history legs, rejects duplicates and 
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   expect(errors.errors).toEqual([]);
+});
+
+test('retries the same committed transfer after losing browser delivery and returning from accounts without creating another pair of legs', async ({ page }) => {
+  const diagnostics = errorsFor(page);
+  const fixture = await customer(page);
+  const before = await login(page, fixture.email);
+  const source = before.items.find(a => a.id === fixture.accounts[0].id)!;
+  const destination = before.items.find(a => a.id === fixture.accounts[1].id)!;
+  const body: TransferRequest = {
+    sourceAccountId: source.id, destinationAccountId: destination.id, amount: '0.30',
+    reference: `REPLAYT-${crypto.randomUUID().replaceAll('-', '').slice(0, 16)}`,
+  };
+  await page.getByRole('link', { name: 'Transfer between accounts', exact: true }).click();
+  await page.getByLabel('From account', { exact: true }).selectOption(source.id);
+  await page.getByLabel('To account', { exact: true }).selectOption(destination.id);
+  await page.getByLabel('Amount in units').fill(body.amount);
+  await page.getByLabel('Reference', { exact: true }).fill(body.reference);
+  let first!: Request;
+  let original!: PostingResult;
+  const failures: Request[] = [];
+  page.on('requestfailed', request => failures.push(request));
+  await page.route('**/api/v1/transfers', async route => {
+    if (route.request().method() !== 'POST') {
+      await route.continue();
+      return;
+    }
+    first = route.request();
+    // Execute the real atomic transfer, then lose only its browser response.
+    const committed = await route.fetch({ maxRetries: 0 });
+    expect(committed.status()).toBe(201);
+    original = await committed.json();
+    diagnostics.beginDeliveryLoss(first.url());
+    await route.abort('failed');
+  }, { times: 1 });
+  await page.getByRole('button', { name: 'Transfer funds', exact: true }).click();
+  await expect(page.getByRole('alert')).toHaveText('Unable to reach Ledger. Check your connection and try again.');
+  await expect(page.getByRole('status')).toContainText('The outcome is not confirmed');
+  await expect(page.getByRole('region', { name: 'Transfer confirmation' })).toHaveCount(0);
+  for (const label of ['From account', 'To account', 'Amount in units', 'Reference']) {
+    await expect(page.getByLabel(label, { exact: true })).toBeDisabled();
+  }
+  expect(failures).toEqual([first]);
+  expect(first.failure()?.errorText).toBe('net::ERR_FAILED');
+  diagnostics.endDeliveryLoss();
+  expect(first.postDataJSON()).toEqual(body);
+  const key = first.headers()['idempotency-key'];
+  expect(key).toMatch(/^[0-9a-f-]{36}$/);
+  expect(first.headers().authorization).toMatch(/^Bearer .+/);
+  expect(original.reference).toBe(body.reference);
+  expect(original.transactions).toHaveLength(2);
+  expect(original.accounts).toHaveLength(2);
+  expect(original.transactions[0]).toMatchObject({ accountId: source.id, type: 'TRANSFER_OUT', amountCents: 30,
+    reference: body.reference, status: 'COMPLETED', balanceAfterCents: source.balanceCents - 30 });
+  expect(original.transactions[1]).toMatchObject({ accountId: destination.id, type: 'TRANSFER_IN', amountCents: 30,
+    reference: body.reference, status: 'COMPLETED', balanceAfterCents: destination.balanceCents + 30 });
+  expect(original.transactions[0].id).not.toBe(original.transactions[1].id);
+  // Prove both balances and both legs persisted before the browser retries.
+  for (const leg of original.transactions) {
+    const snapshot = await page.request.get(`/api/v1/accounts/${leg.accountId}`, { headers: fixture.headers });
+    expect(snapshot.status()).toBe(200);
+    expect((await snapshot.json()).balanceCents).toBe(leg.balanceAfterCents);
+  }
+  const committedHistory = await page.request.get('/api/v1/transactions', {
+    headers: fixture.headers, params: { q: body.reference },
+  });
+  expect(committedHistory.status()).toBe(200);
+  const beforeRetry: HistoryPage = await committedHistory.json();
+  expect(beforeRetry.totalElements).toBe(2);
+  expect(beforeRetry.items).toEqual([...original.transactions].reverse());
+  // Leaving the page must preserve this unresolved intent, not silently start another.
+  await page.getByRole('link', { name: 'Back to accounts', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Account overview', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Transfer between accounts', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Retry same transfer', exact: true })).toBeVisible();
+  await expect(page.getByLabel('From account', { exact: true })).toHaveValue(body.sourceAccountId);
+  await expect(page.getByLabel('From account', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('To account', { exact: true })).toHaveValue(body.destinationAccountId);
+  await expect(page.getByLabel('To account', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('Amount in units', { exact: true })).toHaveValue(body.amount);
+  await expect(page.getByLabel('Amount in units', { exact: true })).toBeDisabled();
+  await expect(page.getByLabel('Reference', { exact: true })).toHaveValue(body.reference);
+  await expect(page.getByLabel('Reference', { exact: true })).toBeDisabled();
+  const replayResponse = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/transfers'
+    && r.request().method() === 'POST');
+  await page.getByRole('button', { name: 'Retry same transfer', exact: true }).click();
+  const replay = await replayResponse;
+  expect(replay.status()).toBe(201);
+  expect(replay.request().postData()).toBe(first.postData());
+  expect(replay.request().postDataJSON()).toEqual(body);
+  expect(replay.request().headers()['idempotency-key']).toBe(key);
+  expect(replay.request().headers().authorization).toBe(first.headers().authorization);
+  expect(await replay.json()).toEqual(original); // Original reference, leg IDs and snapshots, not a new transfer.
+  const confirmation = page.getByRole('region', { name: 'Transfer confirmation', exact: true });
+  await expect(confirmation).toContainText(body.reference);
+  await expect(confirmation.getByRole('article')).toHaveCount(2);
+  for (const leg of original.transactions) {
+    const article = confirmation.getByRole('article', {
+      name: leg.type === 'TRANSFER_OUT' ? 'Outgoing transfer' : 'Incoming transfer', exact: true,
+    });
+    await expect(article).toContainText(leg.accountId);
+    await expect(article).toContainText('0.30 units');
+    await expect(article).toContainText(`Updated balance: ${units(leg.balanceAfterCents)}`);
+  }
+  const balances = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/accounts'
+    && r.request().method() === 'GET');
+  const history = page.waitForResponse(r => new URL(r.url()).pathname === '/api/v1/transactions'
+    && r.request().method() === 'GET' && new URL(r.url()).searchParams.get('accountId') === '');
+  await confirmation.getByRole('link', { name: 'View updated accounts', exact: true }).click();
+  const balanceResponse = await balances;
+  expect(balanceResponse.status()).toBe(200);
+  const overview: AccountOverview = await balanceResponse.json();
+  expect(overview.totalBalanceCents).toBe(before.totalBalanceCents);
+  for (const leg of original.transactions) {
+    expect(overview.items.find(a => a.id === leg.accountId)?.balanceCents).toBe(leg.balanceAfterCents);
+    await expect(page.getByRole('article', { name: `Account ${leg.accountId}`, exact: true })).toContainText(units(leg.balanceAfterCents));
+  }
+  const historyResponse = await history;
+  expect(historyResponse.status()).toBe(200);
+  const allHistory: HistoryPage = await historyResponse.json();
+  expect(allHistory.totalElements).toBe(3); // One fixture deposit and exactly two transfer legs.
+  expect(allHistory.items.filter(leg => leg.reference === body.reference)).toEqual([...original.transactions].reverse());
+  const recent = page.getByRole('region', { name: 'Recent activity', exact: true });
+  await expect(recent.getByRole('article')).toHaveCount(3);
+  for (const leg of original.transactions) {
+    await expect(recent.getByRole('article', { name: `Journal ${leg.id}`, exact: true })).toContainText(body.reference);
+  }
+  expect(failures).toEqual([first]);
+  expect(diagnostics.errors).toEqual([]);
 });
 
 test('creates a second owned account and rejects frozen source and destination without moving either balance', async ({ page }, testInfo) => {

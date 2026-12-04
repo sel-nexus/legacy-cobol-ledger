@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ApiError } from '../api';
+import { ApiError, SESSION_KEY } from '../api';
+import { clearPending, pendingStorageKey, restorePending } from '../transactions/pendingIntent';
 import { listAccounts } from '../accounts/accountsApi';
 import type { Account, PostingResult, TransferRequest } from '../types';
 import { postTransfer } from './transfersApi';
@@ -29,6 +30,8 @@ export default function TransferPage() {
   const [result, setResult] = useState<PostingResult | null>(null);
   const pending = useRef<{ body: TransferRequest; key: string } | null>(null);
   const inFlight = useRef(false);
+  const sessionToken = useRef(sessionStorage.getItem(SESSION_KEY));
+  const storageScope = useRef<string | null>(null);
 
   useEffect(() => {
     const previous = document.title;
@@ -39,11 +42,29 @@ export default function TransferPage() {
     let active = true;
     setLoading(true);
     setLoadError('');
-    listAccounts().then(value => {
+    (async () => {
+      if (!sessionToken.current) throw new Error('Sign in before transferring.');
+      const scope = await pendingStorageKey(sessionToken.current, 'transfer');
+      if (!active) return null;
+      storageScope.current = scope;
+      const saved = restorePending<TransferRequest>(scope, 'transfer');
+      if (saved) {
+        pending.current = saved;
+        setSource(saved.body.sourceAccountId);
+        setDestination(saved.body.destinationAccountId);
+        setAmount(saved.body.amount);
+        setReference(saved.body.reference);
+        setAmbiguous(true);
+      }
+      return listAccounts();
+    })().then(value => {
+      if (!value) return;
       if (!active) return;
       setAccounts(value.items);
-      setSource(value.items[0]?.id ?? '');
-      setDestination(value.items[1]?.id ?? '');
+      if (!pending.current) {
+        setSource(value.items[0]?.id ?? '');
+        setDestination(value.items[1]?.id ?? '');
+      }
     }).catch(failure => {
       if (active) setLoadError(failure instanceof Error ? failure.message : 'Unable to load accounts.');
     }).finally(() => { if (active) setLoading(false); });
@@ -54,6 +75,10 @@ export default function TransferPage() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (inFlight.current) return;
+    if (!storageScope.current || sessionToken.current !== sessionStorage.getItem(SESSION_KEY)) {
+      setError('Your session changed. Sign in again before starting a transfer.');
+      return;
+    }
     const next: Record<string, string> = {};
     if (!accounts.some(a => a.id === sourceAccountId)) next.sourceAccountId = 'Choose an owned source account.';
     if (!accounts.some(a => a.id === destinationAccountId)) next.destinationAccountId = 'Choose an owned destination account.';
@@ -67,7 +92,9 @@ export default function TransferPage() {
     setBusy(true);
     setError('');
     try {
+      sessionStorage.setItem(storageScope.current, JSON.stringify(pending.current));
       const confirmed = await postTransfer(pending.current.body, pending.current.key);
+      clearPending(storageScope.current, pending.current.key);
       setResult(confirmed);
       setAccounts(current => current.map(a => confirmed.accounts.find(updated => updated.id === a.id) ?? a));
       setAmbiguous(false);
@@ -77,7 +104,10 @@ export default function TransferPage() {
       setAmbiguous(uncertain);
       setError(failure instanceof Error ? failure.message : 'Unable to complete the transfer.');
       if (failure instanceof ApiError) setFields(failure.body.fields);
-      if (!uncertain) pending.current = null;
+      if (!uncertain) {
+        clearPending(storageScope.current, pending.current!.key);
+        pending.current = null;
+      }
     } finally {
       inFlight.current = false;
       setBusy(false);

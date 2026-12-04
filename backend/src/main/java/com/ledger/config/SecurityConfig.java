@@ -32,7 +32,7 @@ public class SecurityConfig {
         cors.setAllowedOrigins(Arrays.stream(env.getProperty("ledger.cors-origins", "").split(","))
                 .map(String::trim).filter(s -> !s.isEmpty()).toList());
         cors.setAllowedMethods(java.util.List.of("GET", "POST", "OPTIONS"));
-        cors.setAllowedHeaders(java.util.List.of("Content-Type", "Authorization"));
+        cors.setAllowedHeaders(java.util.List.of("Content-Type", "Authorization", "Idempotency-Key"));
         cors.setAllowCredentials(false);
         var source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/api/**", cors);
