@@ -53,6 +53,9 @@ h1 { font-size: clamp(2rem, 4vw, var(--text-title)); margin: 0 0 var(--space-4);
 p { max-width: 65ch; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 24px; max-width: 1040px; margin: auto; padding: var(--space-6) var(--space-8); border-bottom: 1px solid var(--border); }
 .site-header nav { display: flex; align-items: center; gap: 20px; }
+.demo-hints { min-width: 0; }
+.demo-hints select { width: 100%; max-width: 100%; }
+.signup-layout > section { min-width: 0; }
 .brand { font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--foreground); text-decoration: none; }
 .page { max-width: 1040px; margin: auto; padding: var(--space-16) var(--space-8); }
 .signup-layout { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); align-items: start; }

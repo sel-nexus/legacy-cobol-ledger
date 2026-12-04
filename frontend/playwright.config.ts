@@ -20,7 +20,7 @@ export default defineConfig({
     {
       command: 'mvn -f ../backend/pom.xml spring-boot:run',
       url: 'http://127.0.0.1:8080/api/health', timeout: 120000, reuseExistingServer: false,
-      env: { DB_NAME: databaseName, SEED_ON_STARTUP: 'true', PORT: '8080' },
+      env: { DB_NAME: databaseName, SEED_ON_STARTUP: 'true', PORT: '8080', CORS_ALLOWED_ORIGINS: 'http://127.0.0.1:5173' },
     },
     {
       command: 'node node_modules/vite/bin/vite.js --host 127.0.0.1',

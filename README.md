@@ -1,6 +1,6 @@
 # Modern Account Management
 
-Java 21 / Spring Boot 3.4.4, Maven, PostgreSQL and Vite/React/TypeScript replace the live COBOL ledger while preserving its fixtures and runnable parity oracle. Fictional demo funds only; no external bank or payment integration or compliance certification.
+Java 21 / Spring Boot 3.5.11, Maven, PostgreSQL and Vite/React/TypeScript replace the live COBOL ledger while preserving its fixtures and runnable parity oracle. Fictional demo funds only; no external bank or payment integration or compliance certification.
 
 ## Run the modern application
 
@@ -24,13 +24,13 @@ npm ci --no-bin-links
 node node_modules/vite/bin/vite.js --host 127.0.0.1
 ```
 
-Per-tier configuration contracts: `backend/.env.example` and `frontend/.env.example`. Vite client uses same-origin `/api/v1`; dev proxy target is `DEV_API_TARGET`. Docker nginx proxies to backend:8080 and provides SPA deep-link fallback. Set `LEDGER_PORT`, database settings, demo flags/password and explicit `CORS_ALLOWED_ORIGINS` through the host environment. Put HTTPS in front for public hosting, use secret management and database backups; no production banking guarantees are claimed.
+Per-tier configuration contracts: `backend/.env.example` and `frontend/.env.example`. Vite client uses same-origin `/api/v1`; dev proxy target is `API_PROXY_TARGET`. Docker nginx proxies to backend:8080 and provides SPA deep-link fallback. Set `LEDGER_PORT`, database settings, demo flags/password and explicit `CORS_ALLOWED_ORIGINS` through the host environment. Put HTTPS in front for public hosting, use secret management and database backups; no production banking guarantees are claimed.
 
 ### Demonstrate
 
 Register a new profile, sign in, create two accounts, deposit 250.00, withdraw 100.00, transfer 25.00 and review both statements. Attempt an overdraft and duplicate reference; neither moves funds. Sign in as Dina to demonstrate frozen rejections. Search accounts and filter activity. All amounts are fictional single-currency units with exact integer cents, no floating-point rounding. References are globally case-sensitive unique 1–24 ASCII letters/digits/underscore/hyphen. Transfers require two distinct owned active accounts.
 
-Every movement needs a UUID `Idempotency-Key`. Identical successful retries return the original 201 response without another movement; changed body with the same key or an existing reference with a new key returns 409. Retry records persist indefinitely. Failed operations roll back balance, operation and journal together. UI retains the exact key/body after an ambiguous response. Sessions use random opaque bearer tokens stored only as hashes in PostgreSQL; sign-out revokes the server session.
+Every movement needs a UUID `Idempotency-Key`. Identical successful retries return the original 201 response without another movement; changed body with the same key or an existing reference with a new key returns 409. Retry records persist indefinitely. Failed operations roll back balance, operation and journal together. UI retains the exact non-secret key/body in tab storage scoped to the current session after an ambiguous response, including navigation/reload; it never automatically reposts. Sessions use random opaque bearer tokens stored only as hashes in PostgreSQL; sign-out revokes the server session.
 
 ### Restore demo data safely
 
@@ -51,7 +51,7 @@ For native execution, build the JAR then run the same arguments with DEMO_RESET_
 ```sh
 python3 scripts/demo.py build
 python3 scripts/demo.py test  # needs Python requirements in a fresh venv
-mvn -f backend/pom.xml test   # supply test DB credentials; TEST_DB_NAME defaults ledger_test
+mvn -f backend/pom.xml test   # supply test DB credentials; the test profile fixes the isolated database as ledger_test
 cd frontend
 node node_modules/vitest/vitest.mjs run
 npm run build
@@ -59,9 +59,9 @@ npm run build
 TMPDIR=/tmp node node_modules/@playwright/test/cli.js test
 ```
 
-Playwright 1.64.1 uses full Chromium; provision its matching browser with the local CLI if absent. `scripts/parity.py` invokes actual compiled COBOL on private fixture copies; Maven LegacyParityTest compares equivalent results and complete histories. `python3 scripts/restart-proof.py verify` runs a dedicated container before/restart/after proof against localhost:8088 without duplicate movement. The Python proof stores its temporary bearer evidence outside the repository; do not publish that file.
+Playwright 1.58.2 uses full Chromium; provision its matching browser with the local CLI if absent. `scripts/parity.py` invokes actual compiled COBOL on private fixture copies; Maven LegacyParityTest compares equivalent results and complete histories. `python3 scripts/restart-proof.py verify` runs a dedicated container before/restart/after proof against localhost:8088 without duplicate movement. The Python proof stores its temporary bearer evidence outside the repository; do not publish that file.
 
-Verified during development: original 40 baseline tests; modern backend full suite, frontend component suite, 32 real desktop/mobile browser journeys, image/text visual review and compose build. See the stage test report for exact counts and command evidence. API health is `/api/health`; business routes are `/api/v1/auth`, `/accounts`, `/transactions`, `/transfers`. No admin/status-change endpoint exists.
+Verified in this revision: 40 original baseline tests; 172 modern Java tests including two cross-feature integration cases; 142 React component tests; 40 real desktop/mobile browser journeys; production Java and TypeScript/Vite builds; three-service Compose build/start; and restart persistence of user/session, balance, journal and identical retry. Captured desktop/mobile login, loading, dashboard, empty, statement and validation-error states with accessibility, font and overflow evidence; inspected representative screenshots and corrected header spacing and mobile selector overflow. Browser checks use TMPDIR=/tmp in the sandbox and the matching Chromium cache. See the stage test report for exact counts and command evidence. API health is `/api/health`; business routes are `/api/v1/auth`, `/accounts`, `/transactions`, `/transfers`. No admin/status-change endpoint exists.
 
 ## Preserved legacy application and oracle
 
