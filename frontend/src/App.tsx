@@ -1,5 +1,5 @@
 /** Own the single router and shared authenticated identity boundary. */
-import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import HomePage from './HomePage';
 import StatusPage from './StatusPage';
 import SignupPage from './auth/SignupPage';
@@ -44,15 +44,30 @@ function PublicHome() {
   return session.user ? <Navigate to="/session" replace /> : <HomePage />;
 }
 
+/** Keep account navigation and session revocation available throughout the portal. */
+function PortalHeader() {
+  const session = useSession();
+  const location = useLocation();
+  const profile = location.pathname === '/session' || location.pathname === '/home';
+  return (
+    <header className="site-header">
+      <Link className="brand" to="/">Ledger</Link>
+      <nav aria-label="Portal navigation">
+        <Link to="/status">Service status</Link>
+        {session.user && !profile && (
+          <button className="button button-secondary" onClick={session.signOut} disabled={session.loading}>Sign out</button>
+        )}
+      </nav>
+    </header>
+  );
+}
+
 /** Route only implemented pages and keep unknown URLs recoverable. */
 export default function App() {
   return (
     <BrowserRouter>
       <SessionProvider>
-        <header className="site-header">
-          <Link className="brand" to="/">Ledger</Link>
-          <Link to="/status">Service status</Link>
-        </header>
+        <PortalHeader />
         <Routes>
           <Route path="/" element={<PublicHome />} />
           <Route path="/status" element={<StatusPage />} />

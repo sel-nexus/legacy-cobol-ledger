@@ -58,6 +58,17 @@ export default function LoginPage() {
         <p className="muted">Sign in securely with your Ledger profile.</p>
         {import.meta.env.VITE_SEED_ON_STARTUP === 'true' ? (
           <div className="demo-hints">
+            <label htmlFor="demo-account">Demo account</label>
+            <select id="demo-account" defaultValue="" onChange={event => {
+              const email = event.target.value;
+              if (email) setValues({ email, password: 'LedgerDemo!2026' });
+            }}>
+              <option value="">Choose a demo customer</option>
+              {['Asha Rao', 'Ben Carter', 'Carlos Silva', 'Dina Patel', 'Emma Wilson'].map((name, index) => {
+                const email = ['asha', 'ben', 'carlos', 'dina', 'emma'][index] + '@example.com';
+                return <option key={email} value={email}>{name} · Customer · {email}</option>;
+              })}
+            </select>
             <p className="muted">
               Demo import is enabled. Use asha@example.com, ben@example.com, carlos@example.com,
               dina@example.com or emma@example.com.
