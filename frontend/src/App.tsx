@@ -7,12 +7,13 @@ import LoginPage from './auth/LoginPage';
 import DashboardPage from './accounts/DashboardPage';
 import CreateAccountPage from './accounts/CreateAccountPage';
 import MovementPage from './transactions/MovementPage';
+import TransferPage from './transfers/TransferPage';
 import { SessionProvider, useSession } from './auth/useSession';
 
 /** Deny protected rendering until saved sessions have been validated server-side. */
-function ProtectedHome({ dashboard = false, createAccount = false, movement = false }: { dashboard?: boolean; createAccount?: boolean; movement?: boolean }) {
+function ProtectedHome({ dashboard = false, createAccount = false, movement = false, transfer = false }: { dashboard?: boolean; createAccount?: boolean; movement?: boolean; transfer?: boolean }) {
   const session = useSession();
-  if (session.user) return movement ? <MovementPage /> : createAccount ? <CreateAccountPage /> : dashboard ? <DashboardPage /> : <HomePage {...session} />;
+  if (session.user) return transfer ? <TransferPage /> : movement ? <MovementPage /> : createAccount ? <CreateAccountPage /> : dashboard ? <DashboardPage /> : <HomePage {...session} />;
   if (session.loading) return <main className="page"><p role="status">Checking your session…</p></main>;
   if (session.error) {
     return (
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/dashboard" element={<ProtectedHome dashboard />} />
           <Route path="/accounts/new" element={<ProtectedHome createAccount />} />
           <Route path="/movements/new" element={<ProtectedHome movement />} />
+          <Route path="/transfers/new" element={<ProtectedHome transfer />} />
           <Route path="*" element={
             <main className="page">
               <h1>Page not found</h1>
