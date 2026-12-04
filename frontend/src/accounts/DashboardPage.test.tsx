@@ -38,7 +38,8 @@ describe('owned account overview', () => {
     expect(screen.getByRole('article', { name: 'Account ASHA-SAVINGS' })).toHaveTextContent('Separate demo savings');
     expect(screen.getByRole('region', { name: 'Total owned balance' })).toHaveTextContent('1,000.00 units');
     expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/accounts/new');
-    expect(screen.queryByRole('link', { name: /view details|deposit|transfer/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Deposit or withdraw' })).toHaveAttribute('href', '/movements/new');
+    expect(screen.queryByRole('link', { name: /view details|transfer/i })).not.toBeInTheDocument();
     expect(fetch).toHaveBeenLastCalledWith(expect.stringMatching(/\/accounts\?q=&status=$/), {
       method: 'GET', headers: { Authorization: 'Bearer owned-session' }, body: undefined,
     });

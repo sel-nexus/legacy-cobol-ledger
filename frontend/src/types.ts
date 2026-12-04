@@ -22,3 +22,13 @@ export interface AccountOverview { items: Account[]; totalBalanceCents: number }
 
 /** Submit only the display label; the server establishes ownership and opening state. */
 export interface CreateAccountRequest { label: string }
+
+/** Preserve exact decimal text and case-sensitive references for posting. */
+export interface PostingRequest { accountId: string; type: 'DEPOSIT' | 'WITHDRAW'; amount: string; reference: string }
+/** Describe a completed journal leg in the eventual history contract. */
+export interface TransactionLeg {
+  id: number; accountId: string; type: 'DEPOSIT' | 'WITHDRAW' | 'TRANSFER_IN' | 'TRANSFER_OUT';
+  amountCents: number; reference: string; date: string; status: 'COMPLETED'; balanceAfterCents: number;
+}
+/** Confirm the committed movement and updated owned snapshots. */
+export interface PostingResult { reference: string; transactions: TransactionLeg[]; accounts: Account[] }
