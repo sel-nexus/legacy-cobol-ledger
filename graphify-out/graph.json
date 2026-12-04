@@ -8862,8 +8862,8 @@
       "_origin": "ast"
     },
     {
-      "id": "changelog_modernization_in_this_run",
-      "label": "Modernization in this run",
+      "id": "changelog_modern_account_management_modernization",
+      "label": "Modern Account Management modernization",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
@@ -8871,21 +8871,39 @@
       "_origin": "ast"
     },
     {
-      "id": "changelog_compatibility_and_migration",
-      "label": "Compatibility and migration",
+      "id": "changelog_features",
+      "label": "Features",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L11",
+      "source_location": "L6",
       "_origin": "ast"
     },
     {
-      "id": "changelog_verification_so_far",
-      "label": "Verification so far",
+      "id": "changelog_modified_files_and_deployment",
+      "label": "Modified files and deployment",
       "file_type": "document",
       "node_kind": "heading",
       "source_file": "CHANGELOG.md",
-      "source_location": "L14",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_compatibility_migration_and_breaking_changes",
+      "label": "Compatibility, migration and breaking changes",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "changelog_verification",
+      "label": "Verification",
+      "file_type": "document",
+      "node_kind": "heading",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L22",
       "_origin": "ast"
     },
     {
@@ -31341,7 +31359,7 @@
     },
     {
       "source": "changelog_changelog",
-      "target": "changelog_modernization_in_this_run",
+      "target": "changelog_modern_account_management_modernization",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
@@ -31350,22 +31368,42 @@
       "_origin": "ast"
     },
     {
-      "source": "changelog_changelog",
-      "target": "changelog_compatibility_and_migration",
+      "source": "changelog_modern_account_management_modernization",
+      "target": "changelog_features",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L11",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "changelog_changelog",
-      "target": "changelog_verification_so_far",
+      "source": "changelog_modern_account_management_modernization",
+      "target": "changelog_modified_files_and_deployment",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CHANGELOG.md",
-      "source_location": "L14",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_modern_account_management_modernization",
+      "target": "changelog_compatibility_migration_and_breaking_changes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "changelog_modern_account_management_modernization",
+      "target": "changelog_verification",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "CHANGELOG.md",
+      "source_location": "L22",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46947,8 +46985,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
-      "_tgt": "backend_src_main_java_com_ledger_application_application"
+      "_src": "backend_src_main_java_com_ledger_application_application",
+      "_tgt": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest"
     },
     {
       "source": "backend_src_main_java_com_ledger_application_application",
@@ -46960,8 +46998,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest",
-      "_tgt": "backend_src_main_java_com_ledger_application_application"
+      "_src": "backend_src_main_java_com_ledger_application_application",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest"
     },
     {
       "source": "backend_src_main_java_com_ledger_application_application",
@@ -46973,8 +47011,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest",
-      "_tgt": "backend_src_main_java_com_ledger_application_application"
+      "_src": "backend_src_main_java_com_ledger_application_application",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authcontroller_java_postmapping",
@@ -47069,6 +47107,19 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "target": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/auth/SchemaIntegrityTest.java",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
+      "_tgt": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
       "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -47105,19 +47156,6 @@
       "_origin": "ast",
       "_src": "backend_src_main_java_com_ledger_auth_authservice_authservice",
       "_tgt": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest"
-    },
-    {
-      "source": "backend_src_main_java_com_ledger_auth_authservice_authservice",
-      "target": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/ledger/auth/SchemaIntegrityTest.java",
-      "source_location": "L24",
-      "weight": 1.0,
-      "context": "field",
-      "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
-      "_tgt": "backend_src_main_java_com_ledger_auth_authservice_authservice"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_authservice_identity",
@@ -47251,6 +47289,19 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "target": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/auth/SchemaIntegrityTest.java",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
+      "_tgt": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
       "target": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -47313,19 +47364,6 @@
       "_origin": "ast",
       "_src": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
       "_tgt": "backend_src_test_java_com_ledger_transfers_transfertest_transfertest"
-    },
-    {
-      "source": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice",
-      "target": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/ledger/auth/SchemaIntegrityTest.java",
-      "source_location": "L23",
-      "weight": 1.0,
-      "context": "field",
-      "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_schemaintegritytest_schemaintegritytest",
-      "_tgt": "backend_src_main_java_com_ledger_auth_registrationservice_registrationservice"
     },
     {
       "source": "backend_src_main_java_com_ledger_auth_session_session",
@@ -47740,8 +47778,8 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest_command",
-      "_tgt": "backend_src_main_java_com_ledger_demo_demoreset_demoreset"
+      "_src": "backend_src_main_java_com_ledger_demo_demoreset_demoreset",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest_command"
     },
     {
       "source": "backend_src_main_java_com_ledger_demo_demoreset_demoreset",
@@ -47753,8 +47791,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest_rejectswithoutchanges",
-      "_tgt": "backend_src_main_java_com_ledger_demo_demoreset_demoreset"
+      "_src": "backend_src_main_java_com_ledger_demo_demoreset_demoreset",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoresettest_demoresettest_rejectswithoutchanges"
     },
     {
       "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
@@ -47784,19 +47822,6 @@
     },
     {
       "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
-      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
-      "source_location": "L34",
-      "weight": 1.0,
-      "context": "field",
-      "_origin": "ast",
-      "_src": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
-      "_tgt": "backend_src_test_java_com_ledger_transactions_historytest_historytest"
-    },
-    {
-      "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
       "target": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest_command",
       "relation": "references",
       "confidence": "EXTRACTED",
@@ -47805,8 +47830,8 @@
       "weight": 1.0,
       "context": "return_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest_command",
-      "_tgt": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder"
+      "_src": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest_command"
     },
     {
       "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
@@ -47818,8 +47843,21 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest_rejectswithoutchanges",
-      "_tgt": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder"
+      "_src": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "_tgt": "backend_src_test_java_com_ledger_demo_demoseedertest_demoseedertest_rejectswithoutchanges"
+    },
+    {
+      "source": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "target": "backend_src_test_java_com_ledger_transactions_historytest_historytest",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "backend/src/test/java/com/ledger/transactions/HistoryTest.java",
+      "source_location": "L34",
+      "weight": 1.0,
+      "context": "field",
+      "_origin": "ast",
+      "_src": "backend_src_main_java_com_ledger_demo_demoseeder_demoseeder",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_historytest_historytest"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_historyservice_historyservice",
@@ -47896,8 +47934,8 @@
       "weight": 1.0,
       "context": "field",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_ledgerrepositorytest",
-      "_tgt": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository"
+      "_src": "backend_src_main_java_com_ledger_transactions_ledgerrepository_ledgerrepository",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_ledgerrepositorytest"
     },
     {
       "source": "backend_src_main_java_com_ledger_transactions_postingrequest_postingrequest",
@@ -48104,8 +48142,8 @@
       "weight": 1.0,
       "context": "attribute",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_auth_registrationtest_registrationtest_concurrentnormalizedregistrationreturnsoneidentityandsafeconflict_object_passwordencoder_l61_matches",
-      "_tgt": "backend_src_test_java_com_ledger_auth_registrationtest_java_override"
+      "_src": "backend_src_test_java_com_ledger_auth_registrationtest_java_override",
+      "_tgt": "backend_src_test_java_com_ledger_auth_registrationtest_registrationtest_concurrentnormalizedregistrationreturnsoneidentityandsafeconflict_object_passwordencoder_l61_matches"
     },
     {
       "source": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_fixture",
@@ -48117,8 +48155,8 @@
       "weight": 1.0,
       "context": "parameter_type",
       "_origin": "ast",
-      "_src": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_ledgerrepositorytest_rows",
-      "_tgt": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_fixture"
+      "_src": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_fixture",
+      "_tgt": "backend_src_test_java_com_ledger_transactions_ledgerrepositorytest_ledgerrepositorytest_rows"
     },
     {
       "source": "scripts_parity_py_path",
@@ -48148,7 +48186,7 @@
     }
   ],
   "metadata": {
-    "built_at": "2026-12-04T15:00:08.068278+00:00",
+    "built_at": "2026-12-04T15:09:42.959020+00:00",
     "version": "graph_update-v1",
     "codebase_root": "C:\\artifacts-v2\\T0132PcJVCRTV000104122609195149\\developer",
     "force": true,
