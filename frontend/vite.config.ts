@@ -17,9 +17,10 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       environment: 'jsdom',
+      setupFiles: ['./src/testSetup.ts'],
       include: ['src/**/*.test.tsx'],
       restoreMocks: true,
-      coverage: { provider: 'v8', include: ['src/StatusPage.tsx'] },
+      coverage: { provider: 'v8', include: ['src/StatusPage.tsx', 'src/api.ts', 'src/auth/**/*.tsx', 'src/auth/authApi.ts'] },
     },
   };
 });

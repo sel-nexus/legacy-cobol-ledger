@@ -61,7 +61,9 @@ export function StatusPage() {
     async function checkHealth() {
       setState({ kind: 'loading' });
       try {
-        const base = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+        const configuredBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+        // Registration uses a versioned prefix; liveness stays outside that namespace.
+        const base = configuredBase.replace(/\/api\/v1$/, '');
         if (base && (!base.startsWith('/') || base.startsWith('//') || /[?#]/.test(base))) {
           throw new Error('The API base must be a same-origin path.');
         }

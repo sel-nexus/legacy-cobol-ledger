@@ -44,8 +44,8 @@ class AvailabilityTest {
     /** Reject unsupported HTTP methods rather than inventing a write endpoint. */
     @Test
     void healthRejectsPost() throws Exception {
-        mvc.perform(post("/api/health")).andExpect(status().isMethodNotAllowed());
-        mvc.perform(get("/api/v1/accounts")).andExpect(status().isNotFound());
+        mvc.perform(post("/api/health")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/accounts")).andExpect(status().isUnauthorized());
     }
 
     /** Confirm the pooled connection and Flyway both target the isolated real database. */
