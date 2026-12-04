@@ -1,27 +1,55 @@
-/** Own the single application router and compact public shell. */
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
+/** Own the single router and shared authenticated identity boundary. */
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import HomePage from './HomePage';
 import StatusPage from './StatusPage';
 import SignupPage from './auth/SignupPage';
+import LoginPage from './auth/LoginPage';
+import { SessionProvider, useSession } from './auth/useSession';
 
-/** Route only implemented pages and give unknown URLs a working home link. */
+/** Deny protected rendering until saved sessions have been validated server-side. */
+function ProtectedHome() {
+  const session = useSession();
+  if (session.user) return <HomePage {...session} />;
+  if (session.loading) return <main className="page"><p role="status">Checking your session…</p></main>;
+  if (session.error) {
+    return (
+      <main className="page">
+        <p role="alert" className="error">{session.error}</p>
+        <button className="button button-primary" onClick={session.retry}>Retry session check</button>
+      </main>
+    );
+  }
+  return <Navigate to="/login" replace />;
+}
+
+/** Keep the root public, forwarding confirmed identities to their protected home. */
+function PublicHome() {
+  const session = useSession();
+  return session.user ? <Navigate to="/session" replace /> : <HomePage />;
+}
+
+/** Route only implemented pages and keep unknown URLs recoverable. */
 export default function App() {
   return (
     <BrowserRouter>
-      <header className="site-header">
-        <Link className="brand" to="/">Ledger</Link>
-      </header>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route path="/status" element={<StatusPage />} />
-        <Route path="*" element={
-          <main className="page">
-            <h1>Page not found</h1>
-            <Link to="/">Return to Ledger</Link>
-          </main>
-        } />
-      </Routes>
+      <SessionProvider>
+        <header className="site-header">
+          <Link className="brand" to="/">Ledger</Link>
+        </header>
+        <Routes>
+          <Route path="/" element={<PublicHome />} />
+          <Route path="/status" element={<StatusPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/session" element={<ProtectedHome />} />
+          <Route path="*" element={
+            <main className="page">
+              <h1>Page not found</h1>
+              <Link to="/">Return to Ledger</Link>
+            </main>
+          } />
+        </Routes>
+      </SessionProvider>
     </BrowserRouter>
   );
 }
