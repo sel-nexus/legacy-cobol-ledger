@@ -19,3 +19,6 @@ export interface Account {
 }
 /** Keep the owned total independent of the currently filtered cards. */
 export interface AccountOverview { items: Account[]; totalBalanceCents: number }
+
+/** Submit only the display label; the server establishes ownership and opening state. */
+export interface CreateAccountRequest { label: string }

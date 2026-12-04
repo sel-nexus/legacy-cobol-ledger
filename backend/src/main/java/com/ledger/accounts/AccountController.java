@@ -1,16 +1,25 @@
 package com.ledger.accounts;
 
 import com.ledger.auth.AuthService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-/** Expose read-only accounts using identity established by the bearer-session filter. */
+/** Expose owned accounts using identity established by the bearer-session filter. */
 @RestController
 @RequestMapping("/api/v1/accounts")
 public class AccountController {
     private final AccountService accounts;
     /** Delegate all ownership and filter decisions to the account service. */
     public AccountController(AccountService accounts) { this.accounts = accounts; }
+    /** Create only for the bearer identity, ignoring client-supplied ownership hints. */
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public AccountService.AccountResponse create(@AuthenticationPrincipal AuthService.Identity identity,
+            @Valid @RequestBody CreateAccountRequest request) {
+        return accounts.create(identity == null ? null : identity.user(), request);
+    }
     /** Return only cards belonging to the authenticated customer. */
     @GetMapping
     public AccountService.Overview list(@AuthenticationPrincipal AuthService.Identity identity,
