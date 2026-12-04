@@ -4,12 +4,13 @@ import HomePage from './HomePage';
 import StatusPage from './StatusPage';
 import SignupPage from './auth/SignupPage';
 import LoginPage from './auth/LoginPage';
+import DashboardPage from './accounts/DashboardPage';
 import { SessionProvider, useSession } from './auth/useSession';
 
 /** Deny protected rendering until saved sessions have been validated server-side. */
-function ProtectedHome() {
+function ProtectedHome({ dashboard = false }: { dashboard?: boolean }) {
   const session = useSession();
-  if (session.user) return <HomePage {...session} />;
+  if (session.user) return dashboard ? <DashboardPage /> : <HomePage {...session} />;
   if (session.loading) return <main className="page"><p role="status">Checking your session…</p></main>;
   if (session.error) {
     return (
@@ -42,6 +43,8 @@ export default function App() {
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/session" element={<ProtectedHome />} />
+          <Route path="/home" element={<ProtectedHome />} />
+          <Route path="/dashboard" element={<ProtectedHome dashboard />} />
           <Route path="*" element={
             <main className="page">
               <h1>Page not found</h1>

@@ -13,6 +13,7 @@ export default function HomePage({ user, loading, error, signOut }: HomeProps = 
         <p className="section-label">LEDGER / YOUR PROFILE</p>
         <h1>Welcome, {user.name}.</h1>
         <p className="muted">Signed in as {user.email}.</p>
+        <p><Link to="/dashboard">View your accounts</Link></p>
         <button className="button button-primary" onClick={signOut} disabled={loading}>
           {loading ? 'Signing out…' : 'Sign out'}
         </button>

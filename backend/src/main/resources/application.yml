@@ -35,3 +35,5 @@ ledger:
   database:
     maintenance-url: ${DATABASE_URL}
     name: ${DB_NAME}
+  seed-on-startup: ${SEED_ON_STARTUP:false}
+  demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
