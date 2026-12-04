@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-ledger}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-demo-change-me}
+      POSTGRES_DB: ${DB_NAME:-ledger_demo}
+    volumes:
+      - modern-ledger-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://db:5432/postgres
+      DB_NAME: ${DB_NAME:-ledger_demo}
+      DB_USERNAME: ${DB_USERNAME:-ledger}
+      DB_PASSWORD: ${DB_PASSWORD:-local-demo-change-me}
+      PORT: 8080
+      SEED_ON_STARTUP: ${SEED_ON_STARTUP:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-LedgerDemo!2026}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8088}
+    depends_on:
+      db:
+        condition: service_healthy
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_SEED_ON_STARTUP: ${SEED_ON_STARTUP:-true}
+    ports:
+      - '${LEDGER_PORT:-8088}:80'
+    depends_on:
+      - backend
+volumes:
+  modern-ledger-data:

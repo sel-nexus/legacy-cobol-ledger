@@ -29,8 +29,26 @@ test('registers through navigation, signs in, restores identity and revokes the 
   await page.getByRole('link', { name: 'Sign in', exact: true }).click();
   await page.getByLabel('Email', { exact: true }).fill(email.toUpperCase());
   await page.getByLabel('Password', { exact: true }).fill(password);
+  let releaseLogin!: () => void;
+  let loginIntercepted!: () => void;
+  const loginGate = new Promise<void>(resolve => { releaseLogin = resolve; });
+  const loginPending = new Promise<void>(resolve => { loginIntercepted = resolve; });
+  await page.route('**/api/v1/auth/login', async route => {
+    loginIntercepted();
+    await loginGate;
+    await route.continue();
+  }, { times: 1 });
   const signedIn = page.waitForResponse(response => response.url().endsWith('/api/v1/auth/login') && response.request().method() === 'POST');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await loginPending;
+  try {
+    await expect(page.locator('form')).toHaveAttribute('aria-busy', 'true');
+    await expect(page.getByRole('button', { name: 'Signing in…', exact: true })).toBeDisabled();
+    await expect(page.getByLabel('Email', { exact: true })).toBeDisabled();
+    await expect(page.getByLabel('Password', { exact: true })).toBeDisabled();
+    await expect(page.getByRole('status')).toHaveText('Checking your credentials securely…');
+    expect(await page.evaluate(() => sessionStorage.getItem('ledger.session'))).toBeNull();
+  } finally { releaseLogin(); }
   const login = await signedIn;
   expect(login.status()).toBe(200);
   const session = await login.json();
@@ -139,4 +157,35 @@ test('blocks invalid login fields with accessible corrections before submission'
   expect(loginRequests).toEqual([]);
   expect(await page.evaluate(() => sessionStorage.getItem('ledger.session'))).toBeNull();
   expect(errors).toEqual([]);
+});
+
+test('redirects a fresh anonymous dashboard visit without exposing personal UI or successful personal responses', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, storageState: { cookies: [], origins: [] } });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  const personalResponses: string[] = [];
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('response', response => {
+    if (response.ok() && /^\/api\/v1\/(?:auth\/me|accounts(?:\/|$)|transactions(?:\/|$)|transfers(?:\/|$))/.test(new URL(response.url()).pathname)) {
+      personalResponses.push(response.url());
+    }
+  });
+  try {
+    await page.goto('/dashboard');
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByRole('heading', { name: 'Welcome back.', exact: true })).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem('ledger.session'))).toBeNull();
+    await expect(page.getByRole('article', { name: /^Account / })).toHaveCount(0);
+    await expect(page.getByRole('article', { name: /^Journal / })).toHaveCount(0);
+    for (const name of ['Account snapshot', 'Recent activity', 'Account statement']) {
+      await expect(page.getByRole('region', { name, exact: true })).toHaveCount(0);
+    }
+    for (const label of ['Account label', 'Account', 'From account', 'To account', 'Amount in units', 'Reference']) {
+      await expect(page.getByLabel(label, { exact: true })).toHaveCount(0);
+    }
+    await expect(page.getByRole('heading', { name: 'Account overview', exact: true })).toHaveCount(0);
+    expect(personalResponses).toEqual([]);
+    expect(errors).toEqual([]);
+  } finally { await context.close(); }
 });

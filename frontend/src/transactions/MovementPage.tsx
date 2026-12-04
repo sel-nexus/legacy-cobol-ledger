@@ -118,15 +118,24 @@ export default function MovementPage() {
             <select id="movement-account" value={accountId} disabled={locked} aria-required="true"
               aria-invalid={Boolean(fields.accountId)} aria-describedby={fields.accountId ? 'account-error' : 'account-hint'}
               onChange={e => setAccountId(e.target.value)}>
-              {accounts.map(a => <option key={a.id} value={a.id}>{a.label} — {a.id} — {a.status === 'FROZEN' ? 'Frozen' : 'Active'}</option>)}
+              {accounts.map(a => (
+                <option key={a.id} value={a.id}>
+                  {a.label} — {a.id} — {a.status === 'FROZEN' ? 'Frozen' : 'Active'}
+                </option>
+              ))}
             </select>
-            <p id="account-hint" className="hint">Current balance: {units(selected?.balanceCents ?? 0)}. {selected?.status === 'FROZEN' && 'Frozen: both deposits and withdrawals will be rejected.'}</p>
+            <p id="account-hint" className="hint">
+              Current balance: {units(selected?.balanceCents ?? 0)}.{' '}
+              {selected?.status === 'FROZEN' && 'Frozen: both deposits and withdrawals will be rejected.'}
+            </p>
             {fields.accountId && <p id="account-error" role="alert" className="field-error">{fields.accountId}</p>}
           </div>
           <div className="field">
             <label htmlFor="movement-type">Movement</label>
             <select id="movement-type" name="type" value={type} disabled={locked} aria-required="true"
-              aria-invalid={Boolean(fields.type)} aria-describedby={fields.type ? 'type-error' : undefined} onChange={e => setType(e.target.value as PostingRequest['type'])}>
+              aria-invalid={Boolean(fields.type)}
+              aria-describedby={fields.type ? 'type-error' : undefined}
+              onChange={e => setType(e.target.value as PostingRequest['type'])}>
               <option value="DEPOSIT">Deposit</option>
               <option value="WITHDRAW">Withdrawal</option>
             </select>
@@ -134,21 +143,48 @@ export default function MovementPage() {
           </div>
           <div className="field">
             <label htmlFor="movement-amount">Amount in units</label>
-            <input id="movement-amount" name="amount" type="text" inputMode="decimal" autoComplete="off" value={amount} disabled={locked} aria-required="true"
-              aria-invalid={Boolean(fields.amount)} aria-describedby={fields.amount ? 'amount-error' : 'amount-hint'} onChange={e => setAmount(e.target.value)} />
+            <input
+              id="movement-amount"
+              name="amount"
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              value={amount}
+              disabled={locked}
+              aria-required="true"
+              aria-invalid={Boolean(fields.amount)}
+              aria-describedby={fields.amount ? 'amount-error' : 'amount-hint'}
+              onChange={e => setAmount(e.target.value)}
+            />
             <p id="amount-hint" className="hint">Positive decimal text, up to two decimal places. No rounding.</p>
             {fields.amount && <p id="amount-error" role="alert" className="field-error">{fields.amount}</p>}
           </div>
           <div className="field">
             <label htmlFor="movement-reference">Reference</label>
-            <input id="movement-reference" name="reference" type="text" value={reference} disabled={locked} aria-required="true" autoComplete="off"
-              aria-invalid={Boolean(fields.reference)} aria-describedby={fields.reference ? 'reference-error' : 'reference-hint'} onChange={e => setReference(e.target.value)} />
+            <input
+              id="movement-reference"
+              name="reference"
+              type="text"
+              value={reference}
+              disabled={locked}
+              aria-required="true"
+              autoComplete="off"
+              aria-invalid={Boolean(fields.reference)}
+              aria-describedby={fields.reference ? 'reference-error' : 'reference-hint'}
+              onChange={e => setReference(e.target.value)}
+            />
             <p id="reference-hint" className="hint">1–24 ASCII letters, digits, underscores or hyphens. Case-sensitive and globally unique.</p>
             {fields.reference && <p id="reference-error" role="alert" className="field-error">{fields.reference}</p>}
           </div>
           {error && <p role="alert" className="error">{error}</p>}
-          {ambiguous && <p role="status" className="hint">The outcome is not confirmed. Retry this exact request safely; do not start a second movement.</p>}
-          <button className="button button-primary" disabled={busy} type="submit">{busy ? 'Posting…' : ambiguous ? 'Retry same movement' : 'Post movement'}</button>
+          {ambiguous && (
+            <p role="status" className="hint">
+              The outcome is not confirmed. Retry this exact request safely; do not start a second movement.
+            </p>
+          )}
+          <button className="button button-primary" disabled={busy} type="submit">
+            {busy ? 'Posting…' : ambiguous ? 'Retry same movement' : 'Post movement'}
+          </button>
         </form>
       )}
       {result && (
@@ -163,7 +199,9 @@ export default function MovementPage() {
             </article>
           ))}
           <button className="button button-secondary" onClick={newMovement}>New movement</button>
-          <p><Link to="/dashboard">View updated accounts</Link></p>
+          <p>
+            <Link to="/dashboard">View updated accounts</Link>
+          </p>
         </section>
       )}
     </main>

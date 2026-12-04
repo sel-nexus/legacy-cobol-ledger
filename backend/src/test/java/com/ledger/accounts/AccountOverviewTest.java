@@ -66,7 +66,7 @@ class AccountOverviewTest {
                     .containsEntry("customer_name", names[i]).containsEntry("status", i == 3 ? "FROZEN" : "ACTIVE")
                     .containsEntry("opening_cents", openings[i]).containsEntry("balance_cents", balances[i]);
         }
-        var journals = jdbc.queryForList("select o.reference,j.account_id,j.type,j.amount_cents,j.date,j.status,j.balance_after_cents from journal j join operations o on o.id=j.operation_id where o.is_seed order by j.id");
+        var journals = jdbc.queryForList("select o.reference,j.account_id,j.type,j.amount_cents,j.date,j.status,j.balance_after_cents from journal j join operations o on o.id=j.operation_id where o.is_seed and j.account_id in ('A1001','A1002','A1003','A1004','A1005') order by j.id");
         assertThat(journals).hasSize(8);
         String[] expected = fixture("transactions.dat").stripTrailing().split("\\R");
         long[] after = {120000,100000,300000,275000,85000,80000,510000,500000};

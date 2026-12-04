@@ -37,3 +37,4 @@ ledger:
     name: ${DB_NAME}
   seed-on-startup: ${SEED_ON_STARTUP:false}
   demo-password: ${DEMO_PASSWORD:LedgerDemo!2026}
+  demo-reset-enabled: ${DEMO_RESET_ENABLED:false}

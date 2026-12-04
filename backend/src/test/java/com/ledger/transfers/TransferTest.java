@@ -47,6 +47,14 @@ class TransferTest {
     private long balance(String id) { return jdbc.queryForObject("select balance_cents from accounts where id=?", Long.class, id); }
     /** Count only this test owner's operations. */
     private int operations(UUID owner) { return jdbc.queryForObject("select count(*) from operations where owner_id=?", Integer.class, owner); }
+    /** Snapshot all committed owned rows, including stored results and physical journal identities. */
+    private Map<String, List<String>> ledgerState(UUID owner) {
+        Map<String, List<String>> state = new LinkedHashMap<>();
+        for (String table : List.of("accounts", "operations", "journal")) {
+            state.put(table, jdbc.queryForList("select to_jsonb(t)::text from " + table + " t where owner_id=? order by id", String.class, owner));
+        }
+        return state;
+    }
     /** Assert explicit safe service rejection status and code. */
     private void rejected(UUID owner, String retry, TransferRequest body, int status, String code) {
         assertThatThrownBy(() -> transfers.transfer(owner, retry, body)).isInstanceOfSatisfying(ApiException.class, failure -> {
@@ -190,6 +198,110 @@ class TransferTest {
         assertThat(balance(a)).isEqualTo(100);
         assertThat(balance(b)).isZero();
         assertThat(operations(owner.id())).isEqualTo(1);
+    }
+    /** Reject each independently omitted required field without changing any committed ledger row. */
+    @Test void authenticatedMissingRequiredFieldsLeaveAccountsOperationsAndJournalUntouched() throws Exception {
+        var owner = user();
+        String a = account(owner, "2"), b = account(owner, "0"), token = bearer(owner);
+        var body = new TransferRequest(a, b, "1", ref());
+        var before = ledgerState(owner.id());
+        for (String field : List.of("sourceAccountId", "destinationAccountId", "amount", "reference")) {
+            var node = (com.fasterxml.jackson.databind.node.ObjectNode) json.valueToTree(body);
+            assertThat(node.remove(field)).isNotNull();
+            assertThat(node.has(field)).isFalse();
+            assertThat(node.size()).isEqualTo(3);
+            mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", key())
+                    .contentType("application/json").content(json.writeValueAsString(node)))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.fields." + field).isString())
+                    .andExpect(content().json(json.writeValueAsString(Map.of(
+                            "code", "VALIDATION_ERROR", "message", "Check the highlighted fields.",
+                            "fields", Map.of(field, "must not be null"))), true));
+            assertThat(ledgerState(owner.id())).as("Ledger after omitted %s", field).isEqualTo(before);
+        }
+    }
+    /** Treat SQL, script and path text as invalid input, never executable requests or money. */
+    @Test void authenticatedSqlScriptAndPathPayloadsCannotChangeLedgerState() throws Exception {
+        var owner = user();
+        String a = account(owner, "2"), b = account(owner, "0"), token = bearer(owner);
+        var body = new TransferRequest(a, b, "1", ref());
+        var before = ledgerState(owner.id());
+        for (String field : List.of("sourceAccountId", "destinationAccountId", "reference", "amount")) {
+            for (String payload : List.of("' OR '1'='1", "1; DROP TABLE accounts--", "<script>1</script>", "../../etc/passwd")) {
+                var node = json.valueToTree(body);
+                ((com.fasterxml.jackson.databind.node.ObjectNode) node).put(field, payload);
+                String response = mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", key())
+                        .contentType("application/json").content(json.writeValueAsString(node)))
+                        .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("VALIDATION_ERROR"))
+                        .andExpect(jsonPath("$.fields." + field).isString())
+                        .andReturn().getResponse().getContentAsString();
+                assertThat(response).doesNotContain(payload);
+                assertThat(ledgerState(owner.id())).as("Ledger after %s payload %s", field, payload).isEqualTo(before);
+            }
+        }
+        // ASCII identifier-shaped text is valid syntax, but must resolve only to an actual owned account.
+        for (String field : List.of("sourceAccountId", "destinationAccountId")) {
+            for (String missing : List.of("DROP_TABLE_" + ref(), "etc_passwd_" + ref())) {
+                assertThat(jdbc.queryForObject("select count(*) from accounts where id=?", Integer.class, missing)).isZero();
+                var node = json.valueToTree(body);
+                ((com.fasterxml.jackson.databind.node.ObjectNode) node).put(field, missing);
+                mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", key())
+                        .contentType("application/json").content(json.writeValueAsString(node)))
+                        .andExpect(status().isNotFound())
+                        .andExpect(content().json("{\"code\":\"ACCOUNT_NOT_FOUND\",\"message\":\"Account not found.\",\"fields\":{}}", true));
+                assertThat(ledgerState(owner.id())).as("Ledger after nonexistent %s %s", field, missing).isEqualTo(before);
+            }
+        }
+        assertThat(balance(a)).isEqualTo(200);
+        assertThat(balance(b)).isZero();
+        assertThat(operations(owner.id())).isEqualTo(1);
+        assertThat(jdbc.queryForObject("select count(*) from journal where owner_id=?", Integer.class, owner.id())).isEqualTo(1);
+    }
+    /** Fail closed on structurally unreadable JSONB replay, then recover the original response without moving twice. */
+    @Test void unreadableStoredReplayReturnsSafe500AndRestoredReplayNeverMovesAgain() throws Exception {
+        var owner = user();
+        String a = account(owner, "2"), b = account(owner, "0"), token = bearer(owner), retry = key();
+        var body = new TransferRequest(a, b, "0.25", ref());
+        String encoded = json.writeValueAsString(body);
+        String originalResponse = mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", retry)
+                .contentType("application/json").content(encoded))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        String saved = jdbc.queryForObject("select result::text from operations where owner_id=? and idempotency_key=?",
+                String.class, owner.id(), UUID.fromString(retry));
+        assertThat(json.readValue(saved, PostingService.Result.class)).isEqualTo(json.readValue(originalResponse, PostingService.Result.class));
+        var committed = ledgerState(owner.id());
+        var corrupt = (com.fasterxml.jackson.databind.node.ObjectNode) json.readTree(saved);
+        corrupt.set("transactions", json.createObjectNode().put("corruption", "unreadable"));
+        String unreadable = json.writeValueAsString(corrupt);
+        assertThat(json.readTree(unreadable).isObject()).isTrue();
+        assertThatThrownBy(() -> json.readValue(unreadable, PostingService.Result.class))
+                .isInstanceOf(com.fasterxml.jackson.core.JsonProcessingException.class);
+        try {
+            assertThat(jdbc.update("update operations set result=cast(? as jsonb) where owner_id=? and idempotency_key=?",
+                    unreadable, owner.id(), UUID.fromString(retry))).isEqualTo(1);
+            var corruptedState = ledgerState(owner.id());
+            assertThatThrownBy(() -> transfers.transfer(owner.id(), retry, body))
+                    .isInstanceOf(IllegalStateException.class).hasMessage("Stored transfer response is unreadable.")
+                    .hasCauseInstanceOf(com.fasterxml.jackson.core.JsonProcessingException.class);
+            assertThat(ledgerState(owner.id())).isEqualTo(corruptedState);
+            mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", retry)
+                    .contentType("application/json").content(encoded))
+                    .andExpect(status().isInternalServerError())
+                    .andExpect(content().json("{\"code\":\"INTERNAL_ERROR\",\"message\":\"Unable to complete the request. Try again later.\",\"fields\":{}}", true));
+            assertThat(ledgerState(owner.id())).isEqualTo(corruptedState);
+            assertThat(balance(a)).isEqualTo(175);
+            assertThat(balance(b)).isEqualTo(25);
+            assertThat(operations(owner.id())).isEqualTo(2);
+            assertThat(jdbc.queryForObject("select count(*) from journal where owner_id=?", Integer.class, owner.id())).isEqualTo(3);
+        } finally {
+            assertThat(jdbc.update("update operations set result=cast(? as jsonb) where owner_id=? and idempotency_key=?",
+                    saved, owner.id(), UUID.fromString(retry))).isEqualTo(1);
+        }
+        assertThat(ledgerState(owner.id())).isEqualTo(committed);
+        mvc.perform(post("/api/v1/transfers").header("Authorization", token).header("Idempotency-Key", retry)
+                .contentType("application/json").content(encoded))
+                .andExpect(status().isCreated()).andExpect(content().json(originalResponse, true));
+        assertThat(ledgerState(owner.id())).isEqualTo(committed);
     }
     /** Persist original replay and reject changed payloads, global references and cross-endpoint keys. */
     @Test void durableReplayAndSharedPostingNamespaceNeverConfuseOperations() throws Exception {

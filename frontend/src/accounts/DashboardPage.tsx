@@ -68,8 +68,12 @@ export default function DashboardPage() {
         </div>
         <Link to="/session">Your profile</Link>
       </div>
-      <p><Link to="/movements/new">Deposit or withdraw</Link></p>
-      <p><Link to="/transfers/new">Transfer between accounts</Link></p>
+      <p>
+        <Link to="/movements/new">Deposit or withdraw</Link>
+      </p>
+      <p>
+        <Link to="/transfers/new">Transfer between accounts</Link>
+      </p>
       <section className="balance-summary" aria-label="Total owned balance" aria-busy={loading}>
         <p className="muted">Total across your accounts</p>
         <p className="balance-number">{overview ? units(overview.totalBalanceCents) : '—'}</p>
@@ -112,7 +116,11 @@ export default function DashboardPage() {
         {!loading && overview && overview.items.length === 0 && (
           <div className="account-state" role="status">
             <h2>{filtered ? 'No matching accounts' : 'Your first account starts here'}</h2>
-            <p className="muted">{filtered ? 'Try a different search or clear the filters.' : 'Create your first account with a label of your choice and a zero opening balance.'}</p>
+            <p className="muted">
+              {filtered
+                ? 'Try a different search or clear the filters.'
+                : 'Create your first account with a label of your choice and a zero opening balance.'}
+            </p>
             {!filtered && <Link className="button button-primary" to="/accounts/new">Create account</Link>}
           </div>
         )}
@@ -122,21 +130,27 @@ export default function DashboardPage() {
               <article className="account-card" key={account.id} aria-label={`Account ${account.id}`}>
                 <div className="account-card-heading">
                   <span className="account-id">{account.id}</span>
-                  <span role="status" className={`status-badge status-${account.status.toLowerCase()}`}>{account.status === 'FROZEN' ? 'Frozen' : 'Active'}</span>
+                  <span role="status" className={`status-badge status-${account.status.toLowerCase()}`}>
+                    {account.status === 'FROZEN' ? 'Frozen' : 'Active'}
+                  </span>
                 </div>
                 <h2>{account.label}</h2>
                 <p className="muted">{account.customerName}</p>
                 <p className="account-balance">{units(account.balanceCents)}</p>
                 <p className="hint">Opening balance: {units(account.openingCents)}</p>
                 {account.status === 'FROZEN' && <p className="hint">Frozen account. Money movements are unavailable.</p>}
-                <p><Link to={`/accounts/${encodeURIComponent(account.id)}`}>View details for {account.id}</Link></p>
+                <p>
+                  <Link to={`/accounts/${encodeURIComponent(account.id)}`}>View details for {account.id}</Link>
+                </p>
               </article>
             ))}
           </div>
         )}
       </section>
       {!loading && overview && (overview.items.length > 0 || filtered) && (
-        <p><Link className="button button-primary" to="/accounts/new">Create account</Link></p>
+        <p>
+          <Link className="button button-primary" to="/accounts/new">Create account</Link>
+        </p>
       )}
       {!loading && overview && <ActivityList title="Recent activity" prefix="activity_" timeline />}
     </main>

@@ -27,6 +27,7 @@ test('each seeded customer sees only their own balances and Asha has separate ze
     expect(login.status()).toBe(200);
     const session = await login.json();
     expect(session.user.email).toBe(customer.email);
+    const activityResponse = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/api/v1/transactions') && response.request().method() === 'GET');
     const accountsResponse = page.waitForResponse(response => new URL(response.url()).pathname.endsWith('/api/v1/accounts') && response.request().method() === 'GET');
     await page.getByRole('link', { name: 'View your accounts', exact: true }).click();
     const accounts = await accountsResponse;
@@ -38,8 +39,10 @@ test('each seeded customer sees only their own balances and Asha has separate ze
     expect(overview.items.map((item: { id: string }) => item.id)).toEqual(customer.count === 2 ? ['A1001', 'ASHA-SAVINGS'] : [customer.id]);
     expect(overview.items[0]).toEqual(expect.objectContaining({ id: customer.id, status: customer.status, balanceCents: customer.balance }));
     expect(overview.items[0]).not.toHaveProperty('ownerId');
+    expect((await activityResponse).status()).toBe(200);
+    await expect(page.getByRole('region', { name: 'Recent activity', exact: true })).toHaveAttribute('aria-busy', 'false');
     await expect(page.getByRole('region', { name: 'Total owned balance' })).toContainText(customer.display);
-    await expect(page.getByRole('article')).toHaveCount(customer.count);
+    await expect(page.getByRole('region', { name: 'Owned accounts', exact: true }).getByRole('article')).toHaveCount(customer.count);
     await expect(page.getByRole('article', { name: `Account ${customer.id}`, exact: true })).toContainText(customer.display);
     if (customer.count === 2) {
       expect(overview.items[1]).toEqual(expect.objectContaining({ openingCents: 0, balanceCents: 0, label: 'Separate demo savings' }));
@@ -63,15 +66,15 @@ test('each seeded customer sees only their own balances and Asha has separate ze
     expect(await filtered.json()).toEqual({ items: [], totalBalanceCents: customer.balance });
     await expect(page.getByRole('heading', { name: 'No matching accounts' })).toBeVisible();
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    await expect(page.getByRole('article')).toHaveCount(customer.count);
+    await expect(page.getByRole('region', { name: 'Owned accounts', exact: true }).getByRole('article')).toHaveCount(customer.count);
     const statusResponse = page.waitForResponse(response => new URL(response.url()).searchParams.get('status') === customer.status && new URL(response.url()).pathname.endsWith('/accounts'));
     await page.getByLabel('Status', { exact: true }).selectOption(customer.status);
     expect((await (await statusResponse).json()).items).toHaveLength(customer.count);
-    await expect(page.getByRole('article')).toHaveCount(customer.count);
+    await expect(page.getByRole('region', { name: 'Owned accounts', exact: true }).getByRole('article')).toHaveCount(customer.count);
     await page.getByRole('link', { name: 'Your profile', exact: true }).click();
     await page.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('article')).toHaveCount(0);
+    await expect(page.getByRole('article', { name: /^Account / })).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });
@@ -100,6 +103,6 @@ test('a newly registered customer receives an empty owned overview', async ({ pa
   expect(await overview.json()).toEqual({ items: [], totalBalanceCents: 0 });
   await expect(page.getByRole('heading', { name: 'Your first account starts here' })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Total owned balance' })).toContainText('0.00 units');
-  await expect(page.getByRole('article')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Owned accounts', exact: true }).getByRole('article')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

@@ -116,6 +116,66 @@ class AccountCreationTest {
         }
         assertThat(accounts.list(owner.id(), "", "").items()).hasSize(2);
     }
+    /** Persist SQL expressions and markup as bound display text without changing existing rows or ownership. */
+    @Test void httpPersistsSqlAndMarkupLabelsAsInertOwnedText() throws Exception {
+        var owner = user();
+        var other = user();
+        accounts.create(owner, new CreateAccountRequest("Owner sentinel"));
+        accounts.create(other, new CreateAccountRequest("Other sentinel"));
+        String token = bearer(owner);
+        String otherToken = bearer(other);
+        var usersBefore = jdbc.queryForList("select * from users order by id");
+        var otherAccountsBefore = jdbc.queryForList("select * from accounts where owner_id=? order by id", other.id());
+        for (String label : List.of("' OR '1'='1", "x'); DROP TABLE users;--", "' || (SELECT current_user) || '",
+                "<script>alert(1)</script>", "<img src=x onerror=alert(1)>")) {
+            assertThat(label.length()).isBetween(1, 40);
+            var accountsBefore = jdbc.queryForList("select * from accounts order by id");
+            var result = mvc.perform(post("/api/v1/accounts").header("Authorization", token)
+                    .header("X-User-Id", other.id()).param("ownerId", other.id().toString())
+                    .contentType("application/json").content(json.writeValueAsString(Map.of("label", label))))
+                    .andExpect(status().isCreated()).andExpect(jsonPath("$.label").value(label)).andReturn();
+            var created = json.readTree(result.getResponse().getContentAsString());
+            String id = created.get("id").asText();
+            assertThat(jdbc.queryForObject("select label from accounts where id=?", String.class, id)).isEqualTo(label);
+            assertThat(jdbc.queryForObject("select owner_id from accounts where id=?", UUID.class, id)).isEqualTo(owner.id());
+            assertThat(jdbc.queryForObject("select customer_id from accounts where id=?", String.class, id)).isEqualTo(owner.id().toString());
+            assertThat(jdbc.queryForList("select * from accounts where id<>? order by id", id)).isEqualTo(accountsBefore);
+            assertThat(jdbc.queryForList("select * from users order by id")).isEqualTo(usersBefore);
+            assertThat(jdbc.queryForList("select * from accounts where owner_id=? order by id", other.id())).isEqualTo(otherAccountsBefore);
+            mvc.perform(get("/api/v1/accounts/" + id).header("Authorization", token))
+                    .andExpect(status().isOk()).andExpect(content().json(created.toString(), true));
+            mvc.perform(get("/api/v1/accounts/" + id).header("Authorization", otherToken))
+                    .andExpect(status().isNotFound());
+            String foreignList = mvc.perform(get("/api/v1/accounts").header("Authorization", otherToken))
+                    .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+            assertThat(json.readTree(foreignList).get("items").size()).isEqualTo(1);
+            assertThat(json.readTree(foreignList).get("items").get(0).get("label").asText()).isEqualTo("Other sentinel");
+        }
+    }
+    /** Reject overlength SQL and markup labels before any account, user or journal row changes. */
+    @Test void httpRejectsOverlengthSqlAndMarkupLabelsWithoutWrites() throws Exception {
+        var owner = user();
+        var other = user();
+        accounts.create(owner, new CreateAccountRequest("Owner sentinel"));
+        accounts.create(other, new CreateAccountRequest("Other sentinel"));
+        String token = bearer(owner);
+        var accountsBefore = jdbc.queryForList("select * from accounts order by id");
+        var usersBefore = jdbc.queryForList("select * from users order by id");
+        var journalBefore = jdbc.queryForList("select * from journal order by id");
+        var operationsBefore = jdbc.queryForList("select * from operations order by id");
+        for (String prefix : List.of("' OR '1'='1", "x'); DROP TABLE users;--", "' || (SELECT current_user) || '",
+                "<script>alert(1)</script>", "<img src=x onerror=alert(1)>")) {
+            String label = prefix + "x".repeat(41 - prefix.length());
+            assertThat(label).hasSize(41);
+            mvc.perform(post("/api/v1/accounts").header("Authorization", token).contentType("application/json")
+                    .content(json.writeValueAsString(Map.of("label", label))))
+                    .andExpect(status().isBadRequest()).andExpect(jsonPath("$.fields.label").exists());
+            assertThat(jdbc.queryForList("select * from accounts order by id")).isEqualTo(accountsBefore);
+            assertThat(jdbc.queryForList("select * from users order by id")).isEqualTo(usersBefore);
+            assertThat(jdbc.queryForList("select * from journal order by id")).isEqualTo(journalBefore);
+            assertThat(jdbc.queryForList("select * from operations order by id")).isEqualTo(operationsBefore);
+        }
+    }
     /** Reject missing, unknown, malformed and mistyped JSON without accepting ownership overrides. */
     @Test void httpRejectsInvalidBodiesAndUnauthenticatedCreation() throws Exception {
         var owner = user();

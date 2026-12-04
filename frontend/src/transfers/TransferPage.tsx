@@ -128,31 +128,59 @@ export default function TransferPage() {
                   aria-invalid={Boolean(fields[field])} aria-describedby={fields[field] ? `${field}-error` : `${field}-hint`}
                   onChange={e => (source ? setSource : setDestination)(e.target.value)}>
                   {accounts.map(a => (
-                    <option key={a.id} value={a.id}>{a.label} — {a.id} — {a.status === 'FROZEN' ? 'Frozen' : 'Active'}</option>
+                    <option key={a.id} value={a.id}>
+                      {a.label} — {a.id} — {a.status === 'FROZEN' ? 'Frozen' : 'Active'}
+                    </option>
                   ))}
                 </select>
-                <p id={`${field}-hint`} className="hint">Current balance: {units(selected?.balanceCents ?? 0)}. {selected?.status === 'FROZEN' && 'Frozen: transfers will be rejected.'}</p>
+                <p id={`${field}-hint`} className="hint">
+                  Current balance: {units(selected?.balanceCents ?? 0)}.{' '}
+                  {selected?.status === 'FROZEN' && 'Frozen: transfers will be rejected.'}
+                </p>
                 {fields[field] && <p id={`${field}-error`} role="alert" className="field-error">{fields[field]}</p>}
               </div>
             );
           })}
           <div className="field">
             <label htmlFor="transfer-amount">Amount in units</label>
-            <input id="transfer-amount" name="amount" type="text" inputMode="decimal" autoComplete="off" value={amount} disabled={locked} aria-required="true"
-              aria-invalid={Boolean(fields.amount)} aria-describedby={fields.amount ? 'amount-error' : 'amount-hint'} onChange={e => setAmount(e.target.value)} />
+            <input
+              id="transfer-amount"
+              name="amount"
+              type="text"
+              inputMode="decimal"
+              autoComplete="off"
+              value={amount}
+              disabled={locked}
+              aria-required="true"
+              aria-invalid={Boolean(fields.amount)}
+              aria-describedby={fields.amount ? 'amount-error' : 'amount-hint'}
+              onChange={e => setAmount(e.target.value)}
+            />
             <p id="amount-hint" className="hint">Positive decimal text, up to two decimal places. No rounding.</p>
             {fields.amount && <p id="amount-error" role="alert" className="field-error">{fields.amount}</p>}
           </div>
           <div className="field">
             <label htmlFor="transfer-reference">Reference</label>
-            <input id="transfer-reference" name="reference" type="text" autoComplete="off" value={reference} disabled={locked} aria-required="true"
-              aria-invalid={Boolean(fields.reference)} aria-describedby={fields.reference ? 'reference-error' : 'reference-hint'} onChange={e => setReference(e.target.value)} />
+            <input
+              id="transfer-reference"
+              name="reference"
+              type="text"
+              autoComplete="off"
+              value={reference}
+              disabled={locked}
+              aria-required="true"
+              aria-invalid={Boolean(fields.reference)}
+              aria-describedby={fields.reference ? 'reference-error' : 'reference-hint'}
+              onChange={e => setReference(e.target.value)}
+            />
             <p id="reference-hint" className="hint">1–24 ASCII letters, digits, underscores or hyphens. Case-sensitive and globally unique.</p>
             {fields.reference && <p id="reference-error" role="alert" className="field-error">{fields.reference}</p>}
           </div>
           {error && <p role="alert" className="error">{error}</p>}
           {ambiguous && <p role="status">The outcome is not confirmed. Retry this exact transfer safely; do not start another transfer.</p>}
-          <button className="button button-primary" type="submit" disabled={busy}>{busy ? 'Transferring…' : ambiguous ? 'Retry same transfer' : 'Transfer funds'}</button>
+          <button className="button button-primary" type="submit" disabled={busy}>
+            {busy ? 'Transferring…' : ambiguous ? 'Retry same transfer' : 'Transfer funds'}
+          </button>
         </form>
       )}
       {result && (
@@ -167,7 +195,9 @@ export default function TransferPage() {
             </article>
           ))}
           <button className="button button-secondary" onClick={newTransfer}>New transfer</button>
-          <p><Link to="/dashboard">View updated accounts</Link></p>
+          <p>
+            <Link to="/dashboard">View updated accounts</Link>
+          </p>
         </section>
       )}
     </main>
