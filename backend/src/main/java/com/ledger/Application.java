@@ -24,14 +24,18 @@ public class Application {
     @Bean
     static BeanFactoryPostProcessor databaseProvisioning(ConfigurableEnvironment environment) {
         return factory -> {
-            String base = environment.getRequiredProperty("ledger.database.maintenance-url");
+            var database = DatabaseConnection.resolve(
+                    environment.getRequiredProperty("ledger.database.maintenance-url"),
+                    environment.getProperty("spring.datasource.username", ""),
+                    environment.getProperty("spring.datasource.password", ""));
+            String base = database.jdbcUrl();
             String name = environment.getRequiredProperty("ledger.database.name");
             String target = datasourceUrl(base, name);
-            provision(base, name,
-                    environment.getRequiredProperty("spring.datasource.username"),
-                    environment.getRequiredProperty("spring.datasource.password"));
+            provision(base, name, database.username(), database.password());
             environment.getPropertySources().addFirst(new MapPropertySource(
-                    "provisionedDatabase", Map.of("spring.datasource.url", target)));
+                    "provisionedDatabase", Map.of("spring.datasource.url", target,
+                            "spring.datasource.username", database.username(),
+                            "spring.datasource.password", database.password())));
         };
     }
 
