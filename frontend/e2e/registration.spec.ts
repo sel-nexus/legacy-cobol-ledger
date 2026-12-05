@@ -6,7 +6,7 @@ test('registers an identity and rejects a normalized duplicate after navigation'
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
     // Exclude only the resource diagnostic for the duplicate endpoint asserted below.
-    const expectedConflict = message.text() === 'Failed to load resource: the server responded with a status of 409 (Conflict)'
+    const expectedConflict = [ 'Failed to load resource: the server responded with a status of 409 (Conflict)', 'Failed to load resource: the server responded with a status of 409 ()' ].includes(message.text())
       && message.location().url.endsWith('/api/v1/auth/register');
     if (message.type() === 'error' && !expectedConflict) errors.push(message.text());
   });

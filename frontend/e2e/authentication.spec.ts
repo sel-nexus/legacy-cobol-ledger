@@ -105,7 +105,7 @@ test('rejects invalid credentials through the real login API without storing ide
   page.on('console', message => {
     // As in registration.spec, exclude only Chromium's expected HTTP status
     // diagnostic for the explicitly asserted rejection, not application errors.
-    const expectedDenial = message.text() === 'Failed to load resource: the server responded with a status of 401 (Unauthorized)'
+    const expectedDenial = [ 'Failed to load resource: the server responded with a status of 401 (Unauthorized)', 'Failed to load resource: the server responded with a status of 401 ()' ].includes(message.text())
       && message.location().url.endsWith('/api/v1/auth/login');
     if (message.type() === 'error' && !expectedDenial) errors.push(message.text());
   });

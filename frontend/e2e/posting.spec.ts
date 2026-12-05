@@ -11,7 +11,7 @@ function errorsFor(page: Page) {
   page.on('console', message => {
     if (message.type() !== 'error') return;
     if (rejection?.remaining && message.location().url === rejection.url
-      && message.text() === 'Failed to load resource: the server responded with a status of 409 (Conflict)') {
+      && [ 'Failed to load resource: the server responded with a status of 409 (Conflict)', 'Failed to load resource: the server responded with a status of 409 ()' ].includes(message.text())) {
       rejection.remaining--;
     } else if (deliveryLoss?.remaining && message.location().url === deliveryLoss.url
       && message.text() === 'Failed to load resource: net::ERR_FAILED') {
