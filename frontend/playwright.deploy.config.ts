@@ -1,0 +1,2 @@
+import { defineConfig, devices } from '@playwright/test';
+export default defineConfig({metadata:{databaseName:process.env.LEDGER_E2E_DB_NAME},testDir:'./e2e',workers:1,fullyParallel:false,use:{baseURL:process.env.DEPLOYMENT_BASE_URL || 'http://127.0.0.1:18088',channel:'chromium',trace:'off'},projects:[{name:'desktop',use:{...devices['Desktop Chrome'],channel:'chromium'}},{name:'mobile',use:{viewport:{width:390,height:844},channel:'chromium'}}]});

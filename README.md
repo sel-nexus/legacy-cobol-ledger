@@ -1,3 +1,72 @@
+# Modern Account Management
+
+Java 21 / Spring Boot 3.5.11, Maven, PostgreSQL and Vite/React/TypeScript replace the live COBOL ledger while preserving its fixtures and runnable parity oracle. Fictional demo funds only; no external bank or payment integration or compliance certification.
+
+## Run the modern application
+
+```sh
+docker compose -f docker-compose.yml up --build -d
+```
+
+Open http://localhost:8088. The explicit compose filename is important: `compose.yaml` still describes the legacy application. Modern data persists in the separate `modern-ledger-data` named volume. Do not delete volumes to reset a demo.
+
+Demo users: `asha@example.com`, `ben@example.com`, `carlos@example.com`, `dina@example.com`, `emma@example.com`. Local demo password: `LedgerDemo!2026`. Each sees only their own original account/history; Asha also owns separate zero-opening demo savings. Original balances are 1000.00, 2750.00, 800.00, 5000.00 (frozen), and 0.00 units; original eight historical records retain dates and references. Change demo/database passwords before hosting. Disable `SEED_ON_STARTUP` for non-demo environments; frontend hint build flag must match.
+
+### Native development
+
+Install Java 21, Maven, Node 24 and PostgreSQL 16. Supply `DATABASE_URL=jdbc:postgresql://localhost:5432/postgres`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, `CORS_ALLOWED_ORIGINS=http://127.0.0.1:5173`, and optionally `SEED_ON_STARTUP=true` in the process environment. Java reads `backend/src/main/resources/application.yml`, not `.env`. The startup datasource provisions DB_NAME if absent (requires CREATE DATABASE), then Flyway applies schema migrations. For production, preprovision with separate migration authority and least-privilege runtime credentials.
+
+```sh
+mvn -f backend/pom.xml spring-boot:run
+# separate terminal
+cd frontend
+npm ci --no-bin-links
+node node_modules/vite/bin/vite.js --host 127.0.0.1
+```
+
+Per-tier configuration contracts: `backend/.env.example` and `frontend/.env.example`. Vite client uses same-origin `/api/v1`; dev proxy target is `API_PROXY_TARGET`. Docker nginx proxies to backend:8080 and provides SPA deep-link fallback. Set `LEDGER_PORT`, database settings, demo flags/password and explicit `CORS_ALLOWED_ORIGINS` through the host environment. Put HTTPS in front for public hosting, use secret management and database backups; no production banking guarantees are claimed.
+
+### Demonstrate
+
+Register a new profile, sign in, create two accounts, deposit 250.00, withdraw 100.00, transfer 25.00 and review both statements. Attempt an overdraft and duplicate reference; neither moves funds. Sign in as Dina to demonstrate frozen rejections. Search accounts and filter activity. All amounts are fictional single-currency units with exact integer cents, no floating-point rounding. References are globally case-sensitive unique 1–24 ASCII letters/digits/underscore/hyphen. Transfers require two distinct owned active accounts.
+
+Every movement needs a UUID `Idempotency-Key`. Identical successful retries return the original 201 response without another movement; changed body with the same key or an existing reference with a new key returns 409. Retry records persist indefinitely. Failed operations roll back balance, operation and journal together. UI retains the exact non-secret key/body in tab storage scoped to the current session after an ambiguous response, including navigation/reload; it never automatically reposts. Sessions use random opaque bearer tokens stored only as hashes in PostgreSQL; sign-out revokes the server session.
+
+### Restore demo data safely
+
+Stop application writers first. This command deletes only data owned by the five marked demo identities, including their newly created accounts and sessions; independently registered customers remain untouched. It requires the completed import marker and five known owners and refuses ambiguous ownership.
+
+```sh
+docker compose -f docker-compose.yml stop backend
+# rebuild images after pulling source changes
+# run offline; set SEED_ON_STARTUP=false to avoid a concurrent bootstrap
+ docker compose -f docker-compose.yml run --rm -e SEED_ON_STARTUP=false -e DEMO_RESET_ENABLED=true backend --spring.main.web-application-type=none --reset-demo --confirm-demo-reset
+docker compose -f docker-compose.yml up -d backend
+```
+
+For native execution, build the JAR then run the same arguments with DEMO_RESET_ENABLED=true and database env settings. Never reset while another app instance writes. Back up PostgreSQL before intentional restoration. Rollback of modernization uses the preserved legacy compose and fixtures; PostgreSQL updates are not synchronized back to COBOL file journals.
+
+### Verify
+
+```sh
+python3 scripts/demo.py build
+python3 scripts/demo.py test  # needs Python requirements in a fresh venv
+mvn -f backend/pom.xml test   # supply test DB credentials; the test profile fixes the isolated database as ledger_test
+cd frontend
+node node_modules/vitest/vitest.mjs run
+npm run build
+# real Postgres and credentials required, disposable ledger_e2e database per run
+TMPDIR=/tmp node node_modules/@playwright/test/cli.js test
+```
+
+Playwright 1.58.2 uses full Chromium; provision its matching browser with the local CLI if absent. `scripts/parity.py` invokes actual compiled COBOL on private fixture copies; Maven LegacyParityTest compares equivalent results and complete histories. `python3 scripts/restart-proof.py verify` runs a dedicated container before/restart/after proof against localhost:8088 without duplicate movement. The Python proof stores its temporary bearer evidence outside the repository; do not publish that file.
+
+Verified in this revision: 40 original baseline tests; 172 modern Java tests including two cross-feature integration cases; 142 React component tests; 40 real desktop/mobile browser journeys; production Java and TypeScript/Vite builds; three-service Compose build/start; and restart persistence of user/session, balance, journal and identical retry. Captured desktop/mobile login, loading, dashboard, empty, statement and validation-error states with accessibility, font and overflow evidence; inspected representative screenshots and corrected header spacing and mobile selector overflow. Browser checks use TMPDIR=/tmp in the sandbox and the matching Chromium cache. See the stage test report for exact counts and command evidence. API health is `/api/health`; business routes are `/api/v1/auth`, `/accounts`, `/transactions`, `/transfers`. No admin/status-change endpoint exists.
+
+## Preserved legacy application and oracle
+
+The following original operating notes apply only to the preserved COBOL application. Use `docker compose -f compose.yaml` for every legacy compose command below to avoid the modern services.
+
 # Ledger account workspace
 
 A fictional banking demonstration with a browser interface, a COBOL account
